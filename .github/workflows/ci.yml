@@ -1,0 +1,51 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "23 7 * * 1"  # weekly: catch node, hardfork or contract changes with the live tests
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: offline tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          allow-prereleases: true
+      - name: unit tests (recorded mainnet fixtures, no network)
+        run: PYTHONPATH=src:tests python -m unittest discover -s tests -t . -v
+      - name: install and smoke test the CLI
+        run: |
+          python -m pip install .
+          n3-conform --version
+          n3-conform check gas --replay tests/fixtures/gas.json > gas.txt
+          grep -q "verdict: CONFORMS " gas.txt
+          set +e
+          n3-conform check 5 --replay tests/fixtures/nep17_unsafe_throws.json > bad.txt
+          test $? -eq 1 && grep -q "Insufficient balance" bad.txt
+          n3-conform check --nef tests/fixtures/panda_kisses.nef --manifest tests/fixtures/panda_kisses.manifest.json > local.txt
+          test $? -eq 1 && grep -q "decimals/0 is not marked safe" local.txt
+
+  live:
+    name: live tests (public mainnet and testnet RPC)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    continue-on-error: true  # public nodes can be down; that is not a code failure
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: N3_LIVE=1 PYTHONPATH=src:tests python -m unittest tests.test_live -v

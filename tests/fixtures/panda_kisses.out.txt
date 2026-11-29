@@ -1,0 +1,44 @@
+Panda Kisses (id 50)  0xbff82785912d37e3fd4ac54e789acf210e08829a
+  mainnet at block 15,311,879 · compiled by Neo.Compiler.CSharp 3.0.3 · declares NEP-17 · update counter 0
+  verdict: DOES NOT CONFORM  (1 fail, 1 warn, 6 info, 15 pass)
+
+Standards (manifest against the NEP interfaces)
+  FAIL  NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  WARN  NEP-17: balanceOf/1 parameter 0 is named 'owner', the standard says 'account'
+  INFO  NEP-27 (NEP-17 receiver): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-29 (_deploy callback): implemented but not declared in supportedstandards (matches it)
+
+Manifest
+  INFO  permissions: may call any method of any contract
+
+NEF
+  INFO  compiled by Neo.Compiler.CSharp 3.0.3, no source link in the NEF
+
+Bytecode (every path from each ABI method)
+  INFO  upgradeable: update/2 can call ContractManagement.update; a witness/caller check (CheckWitness) is on its paths
+  INFO  destroyable: destroy/3 can call ContractManagement.destroy; a witness/caller check (CheckWitness) is on its paths
+  PASS  walked 872 instructions from 17 ABI method(s); 3 method token(s), 10 distinct syscall(s)
+
+Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
+  PASS  symbol() = 'PKSS'
+  PASS  decimals() = 8
+  PASS  totalSupply() = 10000000000000000000
+  PASS  balanceOf(unused account) = 0
+  PASS  balanceOf(19-byte value) throws
+  PASS  transfer without the sender's witness returns false
+  PASS  transfer of 1 unit returns true and emits exactly Transfer(from, to, 1)
+  PASS  balances move by exactly the amount (+1 / -1)
+  PASS  totalSupply is unchanged by a transfer
+  PASS  transfer amount 0 returns true and emits Transfer
+  PASS  transfer to itself returns true and emits Transfer
+  PASS  transfer of more than the balance returns false
+  PASS  transfer of a negative amount throws
+  PASS  transfer to a contract calls its onNEP17Payment (it FAULTs when the receiver has none)
+
+Calls out (constant targets found in the code)
+  ContractManagement.destroy  <- destroy/3
+  ContractManagement.getContract  <- blackhole/2, init/7, transfer/4
+  ContractManagement.update  <- update/2
+
+Notes
+  - holder used for simulated transfers: NTWenuagnSyYRfgDWvQCUfJJXVfmLN3ENm (balance 9713420000000000000)

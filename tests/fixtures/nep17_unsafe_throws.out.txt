@@ -1,0 +1,51 @@
+Nep17Contract (id 5)  0x1302152aa39cbe37048569b17fb50e5756fc54a4
+  mainnet at block 15,311,879 · compiled by Neo.Compiler.CSharp 3.0.0 · declares nothing · update counter 0
+  verdict: DOES NOT CONFORM  (8 fail, 2 warn, 8 info, 10 pass)
+
+Standards (manifest against the NEP interfaces)
+  FAIL  NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-17: symbol/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-17: totalSupply/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-17: balanceOf/1 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  WARN  NEP-17 (fungible token): implemented but not declared in supportedstandards (has 4 signature problem(s)); wallets and explorers that read supportedstandards will not list it as one
+  INFO  NEP-22 (contract update): implemented but not declared in supportedstandards (has 1 signature problem(s))
+  INFO  NEP-29 (_deploy callback): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-30 (contract witness verification): implemented but not declared in supportedstandards (has 1 signature problem(s))
+  INFO  NEP-31 (contract destroy): implemented but not declared in supportedstandards (matches it)
+
+Manifest
+  INFO  permissions: may call any method of any contract
+
+NEF
+  INFO  compiled by Neo.Compiler.CSharp 3.0.0, no source link in the NEF
+
+Bytecode (every path from each ABI method)
+  INFO  upgradeable: update/3 can call ContractManagement.update; a witness/caller check (CheckWitness) is on its paths
+  INFO  destroyable: destroy/0 can call ContractManagement.destroy; a witness/caller check (CheckWitness) is on its paths
+  PASS  walked 560 instructions from 14 ABI method(s); 5 method token(s), 8 distinct syscall(s)
+
+Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
+  PASS  symbol() = 'PMU'
+  PASS  decimals() = 6
+  PASS  totalSupply() = 1000000000000000
+  PASS  balanceOf(unused account) = 0
+  WARN  balanceOf(19-byte value) returned 0; NEP-17 says it SHOULD throw for anything but a 20-byte address
+  FAIL  transfer without the sender's witness: FAULT (at instruction 695 (THROW): unhandled exception: "No authorization."); NEP-17: "If the transfer is not processed, the function MUST return false"
+  PASS  transfer of 1 unit returns true and emits exactly Transfer(from, to, 1)
+  PASS  balances move by exactly the amount (+1 / -1)
+  PASS  totalSupply is unchanged by a transfer
+  FAIL  transfer amount 0 signed by the holder: FAULT (at instruction 695 (THROW): unhandled exception: "The parameter amount must be greater than 0."); NEP-17 allows this transfer, and "if the transfer is not processed, the function MUST return false" (only a negative amount or a malformed address may throw)
+  FAIL  transfer to itself returned true but emitted no Transfer event; NEP-17: it MUST fire Transfer "even if the amount is 0, or from and to are the same address"
+  FAIL  transfer of balance+1 signed by the holder: FAULT (at instruction 695 (THROW): unhandled exception: "Insufficient balance."); NEP-17: it MUST return false
+  PASS  transfer of a negative amount throws
+  PASS  transfer to a contract calls its onNEP17Payment (it FAULTs when the receiver has none)
+
+Calls out (constant targets found in the code)
+  ContractManagement.destroy  <- destroy/0
+  ContractManagement.getContract  <- transfer/4
+  ContractManagement.update  <- update/3
+  StdLib.deserialize  <- destroy/0, getOwner/0, init/2, mint/2 …
+  StdLib.serialize  <- _deploy/2, transferOwnership/1
+
+Notes
+  - holder used for simulated transfers: NaXrdJ486bKWVHEazP6NPhYe7bg9G31RLG (balance 999000000000000)

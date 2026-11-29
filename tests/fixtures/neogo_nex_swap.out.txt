@@ -1,0 +1,26 @@
+NEX Swap to ETH contract (id 324)  0x07144df2f69906009443c8b8bfa075f26d67a9e9
+  mainnet at block 15,311,882 · compiled by neo-go-0.99.4-pre-1-gb27e6918 · declares nothing · update counter 0
+  verdict: CONFORMS  (0 fail, 0 warn, 6 info, 1 pass)
+
+Standards (manifest against the NEP interfaces)
+  INFO  NEP-27 (NEP-17 receiver): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-29 (_deploy callback): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-31 (contract destroy): implemented but not declared in supportedstandards (matches it)
+
+NEF
+  INFO  compiled by neo-go-0.99.4-pre-1-gb27e6918, source https://github.com/nspcc-dev/nex-contracts
+
+Bytecode (every path from each ABI method)
+  INFO  upgradeable: update/2 can call ContractManagement.update; a witness/caller check (CheckWitness) is on its paths
+  INFO  destroyable: destroy/0 can call ContractManagement.destroy; a witness/caller check (CheckWitness) is on its paths
+  PASS  walked 865 instructions from 14 ABI method(s); 5 method token(s), 12 distinct syscall(s)
+
+Calls out (constant targets found in the code)
+  ContractManagement.destroy  <- destroy/0
+  ContractManagement.update  <- update/2
+  CryptoLib.sha256  <- swapFromEth/5
+  CryptoLib.verifyWithECDsa  <- swapFromEth/5
+  StdLib.serialize  <- swapFromEth/5
+
+Notes
+  - not a NEP-17 or NEP-11 token: no behaviour probes to run

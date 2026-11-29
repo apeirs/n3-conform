@@ -1,0 +1,222 @@
+{
+"[\"getblockcount\",[]]": 15311883,
+"[\"getcontractstate\",[27]]": {
+"hash": "0xca2d20610d7982ebe0bed124ee7e9b2d580a6efc",
+"id": 27,
+"manifest": {
+"abi": {
+"events": [
+{
+"name": "CreateExchange",
+"parameters": [
+{
+"name": "tokenA",
+"type": "Hash160"
+},
+{
+"name": "tokenB",
+"type": "Hash160"
+},
+{
+"name": "exchangeContractHash",
+"type": "Hash160"
+}
+]
+},
+{
+"name": "RemoveExchange",
+"parameters": [
+{
+"name": "tokenA",
+"type": "Hash160"
+},
+{
+"name": "tokenB",
+"type": "Hash160"
+}
+]
+},
+{
+"name": "Fault",
+"parameters": [
+{
+"name": "message",
+"type": "String"
+},
+{
+"name": "paras",
+"type": "Array"
+}
+]
+}
+],
+"methods": [
+{
+"name": "verify",
+"offset": 47,
+"parameters": [],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "getAdmin",
+"offset": 61,
+"parameters": [],
+"returntype": "Hash160",
+"safe": false
+},
+{
+"name": "setAdmin",
+"offset": 139,
+"parameters": [
+{
+"name": "admin",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "update",
+"offset": 260,
+"parameters": [
+{
+"name": "nefFile",
+"type": "ByteArray"
+},
+{
+"name": "manifest",
+"type": "String"
+},
+{
+"name": "data",
+"type": "Any"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "getExchangePair",
+"offset": 300,
+"parameters": [
+{
+"name": "tokenA",
+"type": "Hash160"
+},
+{
+"name": "tokenB",
+"type": "Hash160"
+}
+],
+"returntype": "ByteArray",
+"safe": false
+},
+{
+"name": "createExchangePair",
+"offset": 428,
+"parameters": [
+{
+"name": "tokenA",
+"type": "Hash160"
+},
+{
+"name": "tokenB",
+"type": "Hash160"
+},
+{
+"name": "exchangeContractHash",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "registerExchangePair",
+"offset": 649,
+"parameters": [
+{
+"name": "exchangeContractHash",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "removeExchangePair",
+"offset": 844,
+"parameters": [
+{
+"name": "tokenA",
+"type": "Hash160"
+},
+{
+"name": "tokenB",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "getAllExchangePair",
+"offset": 1002,
+"parameters": [],
+"returntype": "Array",
+"safe": false
+},
+{
+"name": "_initialize",
+"offset": 1249,
+"parameters": [],
+"returntype": "Void",
+"safe": false
+}
+]
+},
+"extra": {
+"Author": "Flamingo Finance",
+"Description": "This is a Flamingo Contract",
+"Email": "developer@flamingo.finance"
+},
+"features": {},
+"groups": [],
+"name": "FlamingoSwapFactory",
+"permissions": [
+{
+"contract": "*",
+"methods": "*"
+}
+],
+"supportedstandards": [],
+"trusts": []
+},
+"nef": {
+"checksum": 2962741568,
+"compiler": "Neo.Compiler.CSharp 3.1.0",
+"magic": 860243278,
+"script": "DAEAi9shQFcAAXhK2ShQygAUs6skBxDbICIGeBCzqiICQErZKFDKABSzq0AQs0A0DkH4J+yMQEH4J+yMQFcBAAwKc3VwZXJBZG1pbjQgcGhK2CQDygAUlyYQaErYJAlKygAUKAM6IgNYIgJAVwABeEGb9mfOQZJd6DEiAkBBkl3oMUBBm/ZnzkDKQFcAAQwPSW52YWxpZCBBZGRyZXNzeDVn////NCsMCUZvcmJpZGRlbjSLQfgn7Iw0F3gMCnN1cGVyQWRtaW40JhHbICICQFcAAniqJhbCSnnPDAVGYXVsdEGVAW9hENsgOUA5QFcAAnl4QZv2Z85B5j8YhEBB5j8YhEBXAAMMEU5vIGF1dGhvcml6YXRpb24uNRX///80sXp5eDcAAEA3AABAVwACeAwRSWRlbnRpY2FsIEFkZHJlc3N4eZg0C3l4ND00JCICQFcAA3iqJhnCSnnPSnrPDAVGYXVsdEGVAW9hENsgOUBXAAF4QZv2Z85Bkl3oMSICQEGSXegxQFcAAngMAQCL2yF5DAEAi9shtSYJWXiLeYsiB1l5i3iLIgJAi0BXAgMMCUZvcmJpZGRlbjWD/v//Qfgn7Iw1DP///wwPSW52YWxpZCBBZGRyZXNzeDUs/v//JAcQ2yAiCHk1H/7//zXj/v//eAwRSWRlbnRpY2FsIEFkZHJlc3N4eZg1SP///3l4NXf///9waDVZ////cQwYRXhjaGFuZ2UgQWxyZWFkeSBFeGlzdGVkaQuXJgcR2yAiBmnKEJc1i/7//3poNCfCSnjPSnnPSnrPDA5DcmVhdGVFeGNoYW5nZUGVAW9hEdsgIgJAVwACeXhBm/ZnzkHmPxiEQEHmPxiEQFcEAQwJRm9yYmlkZGVuNab9//9B+CfsjDUv/v//eDcBAHAMDE5vdCBEZXBsb3llZGgLmDUU/v//EMQAFQwJZ2V0VG9rZW4weEFifVtScRDEABUMCWdldFRva2VuMXhBYn1bUnIMDVRva2VuIEludmFsaWRpC5gkBxDbICIFaguYNcf9//9qaTV3/v//c3hrNVv////CSmnPSmrPSnjPDA5DcmVhdGVFeGNoYW5nZUGVAW9hEdsgIgJANwEAQEFifVtSQFcCAgwPSW52YWxpZCBBZGRyZXNzeDWm/P//JAcQ2yAiCHk1mfz//zVd/f//DAlGb3JiaWRkZW41uvz//0H4J+yMNUP9//95eDXz/f//cGg11f3//3FpStgkA8oQtyYhaDQkwkp4z0p5zwwOUmVtb3ZlRXhjaGFuZ2VBlQFvYRHbICICQFcAAXjbKEGb9mfOQS9Yxe1AQS9Yxe1A2yhAVwcAWTRscBDEAHFoQZwI7ZwmW2hB81S/HXJqEc4LmCZLahHOc2oQzgAUjXRqEM4AFI51xUoLz0oLz0oLz0o0WkoQbNsoStgkCUrKABQoAzrQShFt2yhK2CQJSsoAFCgDOtBKEmvQdmluzyKhaSICQFcAARJ4QZv2Z85B3zC4miICQEHfMLiaQEGcCO2cQEHzVL8dQI1AjkBXAAFA2yhK2CQJSsoAFCgDOkDPQM9AVwACedsoeEGb9mfOQeY/GIRAVwACedsoeEGb9mfOQeY/GIRAVwACeXhBm/ZnzkHmPxiEQEHmPxiEQFcAAXhBm/ZnzkEvWMXtQFYCDBS930CY+HjJ+zPAP882gqYEPNU1hmAMAf/bMGFA",
+"source": "",
+"tokens": [
+{
+"callflags": "All",
+"hash": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"hasreturnvalue": false,
+"method": "update",
+"paramcount": 3
+},
+{
+"callflags": "All",
+"hash": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"hasreturnvalue": true,
+"method": "getContract",
+"paramcount": 1
+}
+]
+},
+"updatecounter": 1
+}
+}

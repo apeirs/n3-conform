@@ -1,0 +1,6 @@
+{
+"[\"getcontractstate\",[999999]]": {
+"__error__": "getcontractstate: Unknown contract",
+"code": -102
+}
+}

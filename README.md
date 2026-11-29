@@ -1,0 +1,259 @@
+# n3-conform
+
+Does a Neo N3 contract really conform to the NEP standards it claims? Check any deployed contract, or a `.nef` +
+manifest before you deploy it, from public RPC only.
+
+```
+pip install git+https://github.com/apeirs/n3-conform
+n3-conform check gas                       # a deployed contract: hash, N… address, id or native name
+n3-conform check --nef out/Token.nef --manifest out/Token.manifest.json --strict   # before deploy, in CI
+n3-conform scan --ids 1-900 --tokens       # every token on mainnet, one line each, plus totals
+```
+
+It checks three things:
+
+1. **The manifest against the NEP interfaces.** NEP-17, NEP-11 (both variants), NEP-22, NEP-24, NEP-26, NEP-27,
+   NEP-29, NEP-30 and NEP-31: every method, parameter type, return type, `safe` flag and event. It reports every
+   mismatch, not only the first, and it also finds standards a contract implements without declaring them.
+2. **The bytecode, path by path.** From each ABI method it walks every reachable instruction, including jumps,
+   calls and try/catch. It reports:
+   - every `Runtime.Notify` whose event is undeclared or has the wrong number of arguments. These FAULT since the
+     Basilisk hardfork.
+   - calls to other contracts that the manifest `permissions` do not allow. Called contracts are resolved over RPC,
+     so calls to safe methods are not flagged.
+   - `safe` methods that can write storage.
+   - `update`/`destroy` paths with no witness or caller check.
+   - a NEF checksum that ContractManagement would reject, and ABI offsets that are not instructions.
+3. **Behaviour, simulated on the live chain.** For NEP-17 and NEP-11 tokens it runs real transfers with
+   `invokefunction`/`invokescript`. A signer without a signature makes `CheckWitness` pass, so it can transfer
+   from a real holder. Nothing is signed and nothing is sent. The probes test the MUSTs in the standard:
+   - `false` (not a FAULT) for an unauthorised transfer or one over the balance;
+   - `true` and a `Transfer` event for an amount of 0 and for a self-transfer;
+   - exact balance deltas;
+   - `onNEP17Payment`/`onNEP11Payment` called on contract receivers;
+   - `ownerOf`, `tokensOf` and `properties` for NFTs.
+
+No keys, no indexer, no dependencies beyond the Python standard library (3.10+). Exit code 0 means it conforms and
+1 means it does not (with `--strict`, warnings count too). Exit code 2 is an error. `--json` gives machine-readable
+output.
+
+## Why
+
+Conformance checks for NEP standards exist only inside compilers, and only for the manifest:
+
+- NeoGo (`pkg/smartcontract/manifest/standard`) checks the manifest of a Go contract it is compiling. Since
+  June 2026 the C# compiler does the same
+  ([neo-devpack-dotnet#1751](https://github.com/neo-project/neo-devpack-dotnet/pull/1751)). Both check only the
+  standards the contract declares. Neither looks at the bytecode or at what the contract does.
+- neo3-boa has no such check. Adding one is an open request:
+  [CityOfZion/neo-mamba#372](https://github.com/CityOfZion/neo-mamba/issues/372), "compiler: check for known
+  standards compliance".
+- Nothing checks a contract that is already deployed. Explorers, wallets and integrators have to trust what it
+  declares, whichever compiler built it and whenever.
+- A token that throws where NEP-17 says "MUST return false" breaks every caller that branches on the return value
+  (routers, vaults, batch payers): the whole transaction FAULTs instead.
+- Since the Basilisk hardfork, a `Runtime.Notify` with an undeclared event name, or with the wrong argument count
+  or types, FAULTs the whole call. Older contracts can carry such a path without anyone noticing.
+
+A scan of every deployed mainnet contract (ids 1–900, around block 15,311,900, 29 November 2026) found:
+
+```
+758 contract(s) checked, 142 id(s) not found (destroyed or not yet deployed)
+  CONFORMS                470
+  CONFORMS WITH WARNINGS  128
+  DOES NOT CONFORM        160
+most common failures:
+    87  nep17.method.safe
+    41  nep11.method.safe
+    20  nep11.event.type
+    10  nep17.event.type
+     5  event.arity
+     2  nep17.param.type
+     2  nep11.method.missing
+     2  event.undeclared
+```
+
+That scan covers 272 NEP-17/NEP-11 tokens. 153 of them have at least one hard failure, and only 13 pass with no
+warning at all.
+
+## Output (real, mainnet, 2026-11-29)
+
+### A NEP-17 token that throws where it must return false
+
+`n3-conform check 5` checks the first user contract on mainnet: a NEP-17 token deployed with the C# compiler 3.0.0
+and never updated. Its manifest does not declare NEP-17, but the tool sees that it implements NEP-17. It then
+simulates transfers from a real holder that it finds in the token's storage.
+
+```
+Nep17Contract (id 5)  0x1302152aa39cbe37048569b17fb50e5756fc54a4
+  mainnet at block 15,311,879 · compiled by Neo.Compiler.CSharp 3.0.0 · declares nothing · update counter 0
+  verdict: DOES NOT CONFORM  (8 fail, 2 warn, 8 info, 10 pass)
+
+Standards (manifest against the NEP interfaces)
+  FAIL  NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-17: symbol/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-17: totalSupply/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-17: balanceOf/1 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  WARN  NEP-17 (fungible token): implemented but not declared in supportedstandards (has 4 signature problem(s)); wallets and explorers that read supportedstandards will not list it as one
+  INFO  NEP-22 (contract update): implemented but not declared in supportedstandards (has 1 signature problem(s))
+  INFO  NEP-29 (_deploy callback): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-30 (contract witness verification): implemented but not declared in supportedstandards (has 1 signature problem(s))
+  INFO  NEP-31 (contract destroy): implemented but not declared in supportedstandards (matches it)
+
+Manifest
+  INFO  permissions: may call any method of any contract
+
+NEF
+  INFO  compiled by Neo.Compiler.CSharp 3.0.0, no source link in the NEF
+
+Bytecode (every path from each ABI method)
+  INFO  upgradeable: update/3 can call ContractManagement.update; a witness/caller check (CheckWitness) is on its paths
+  INFO  destroyable: destroy/0 can call ContractManagement.destroy; a witness/caller check (CheckWitness) is on its paths
+  PASS  walked 560 instructions from 14 ABI method(s); 5 method token(s), 8 distinct syscall(s)
+
+Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
+  PASS  symbol() = 'PMU'
+  PASS  decimals() = 6
+  PASS  totalSupply() = 1000000000000000
+  PASS  balanceOf(unused account) = 0
+  WARN  balanceOf(19-byte value) returned 0; NEP-17 says it SHOULD throw for anything but a 20-byte address
+  FAIL  transfer without the sender's witness: FAULT (at instruction 695 (THROW): unhandled exception: "No authorization."); NEP-17: "If the transfer is not processed, the function MUST return false"
+  PASS  transfer of 1 unit returns true and emits exactly Transfer(from, to, 1)
+  PASS  balances move by exactly the amount (+1 / -1)
+  PASS  totalSupply is unchanged by a transfer
+  FAIL  transfer amount 0 signed by the holder: FAULT (at instruction 695 (THROW): unhandled exception: "The parameter amount must be greater than 0."); NEP-17 allows this transfer, and "if the transfer is not processed, the function MUST return false" (only a negative amount or a malformed address may throw)
+  FAIL  transfer to itself returned true but emitted no Transfer event; NEP-17: it MUST fire Transfer "even if the amount is 0, or from and to are the same address"
+  FAIL  transfer of balance+1 signed by the holder: FAULT (at instruction 695 (THROW): unhandled exception: "Insufficient balance."); NEP-17: it MUST return false
+  PASS  transfer of a negative amount throws
+  PASS  transfer to a contract calls its onNEP17Payment (it FAULTs when the receiver has none)
+
+Calls out (constant targets found in the code)
+  ContractManagement.destroy  <- destroy/0
+  ContractManagement.getContract  <- transfer/4
+  ContractManagement.update  <- update/3
+  StdLib.deserialize  <- destroy/0, getOwner/0, init/2, mint/2 …
+  StdLib.serialize  <- _deploy/2, transferOwnership/1
+
+Notes
+  - holder used for simulated transfers: NaXrdJ486bKWVHEazP6NPhYe7bg9G31RLG (balance 999000000000000)
+```
+
+### An NFT whose code calls contracts its manifest does not allow
+
+`n3-conform check 334` checks a neo3-boa NFT. On two of its paths, the manifest is enough to make the call FAULT:
+
+- four `Contract.Call` targets are missing from `permissions`. They are not safe methods, so a permission is
+  required;
+- one event is emitted but was never declared.
+
+`tokens()` returns an empty iterator although 795 tokens exist.
+
+```
+lizard (id 334)  0xa6f144d552cc96103393b9ca4e34cc8fd384f4bf
+  mainnet at block 15,311,881 · compiled by neo3-boa by COZ-0.12.3 · declares NEP-11 · update counter 1
+  verdict: DOES NOT CONFORM  (7 fail, 6 warn, 5 info, 4 pass)
+
+Standards (manifest against the NEP interfaces)
+  FAIL  NEP-11: event Transfer parameter 0 (from_addr) is Any, the standard says Hash160
+  FAIL  NEP-11: event Transfer parameter 1 (to_addr) is Any, the standard says Hash160
+  WARN  NEP-11: transfer/3 parameter 1 is named 'token_id', the standard says 'tokenId'
+  ...
+Manifest
+  FAIL  getLizardWithItem/1 calls 0x904deb56fdd9a87b48d89e0cc0ac3415f9207840.getAssetItemJSON (Contract.Call at 2008) but the manifest permissions do not allow it, so that call FAULTs
+  FAIL  offlineMintBound/3 calls 0x904deb56fdd9a87b48d89e0cc0ac3415f9207840.offlineMint (Contract.Call at 2722) but the manifest permissions do not allow it, so that call FAULTs
+  FAIL  sighting/3 calls 0x904deb56fdd9a87b48d89e0cc0ac3415f9207840.auth (Contract.Call at 2259) but the manifest permissions do not allow it, so that call FAULTs
+  FAIL  sighting/3 calls 0x4380f2c1de98bb267d3ea821897ec571a04fe3e0.rand_between (Contract.Call at 7175) but the manifest permissions do not allow it, so that call FAULTs
+
+Bytecode (every path from each ABI method)
+  FAIL  Runtime.Notify('Update') at offset 2836 (reachable from sighting/3): 'Update' is not declared in the manifest, so that path FAULTs (enforced since the Basilisk hardfork)
+  WARN  update/3 can call ContractManagement.update and no witness or caller check (CheckWitness, CheckSig, GetCallingScriptHash) is reachable from it: verify who can replace this contract
+  PASS  walked 2911 instructions from 31 ABI method(s); 5 method token(s), 13 distinct syscall(s)
+
+Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
+  PASS  symbol() = 'LIZARD'
+  PASS  decimals() = 0
+  PASS  totalSupply() = 795
+  WARN  tokens() yields nothing although totalSupply() = 795; NEP-11 says it returns every token minted, so indexers and marketplaces see no tokens
+```
+
+### GAS, and a well-formed NFT
+
+`n3-conform check gas -q` (`-q` hides PASS lines) passes all 14 NEP-17 probes. For a native contract the
+bytecode checks are skipped, because its code lives in the node:
+
+```
+GasToken (id -6)  0xd2a4cff31913016155e38e474a2c06d08be276cf
+  mainnet at block 15,311,875 · compiled by neo-core-v3.0 · declares NEP-17 · update counter 0
+  verdict: CONFORMS  (0 fail, 0 warn, 2 info, 15 pass)
+```
+
+`n3-conform check 7` checks GhostMarket's NFT contract. It passes every NEP-11 probe: it finds a token through
+`tokens()` and checks its owner, `balanceOf` and `tokensOf`. A simulated transfer by the owner then moves it and
+calls `onNEP11Payment`. The only remarks are event parameter names (`from_addr`/`to_addr`):
+
+```
+GhostMarket.NFT (id 7)  0x577a51f7d39162c9de1db12a6b319c848e4c54e5
+  mainnet at block 15,311,876 · compiled by neo3-boa by COZ-1.2.0 · declares NEP-24, NEP-11 · update counter 16
+  verdict: CONFORMS WITH WARNINGS  (0 fail, 2 warn, 8 info, 14 pass)
+...
+Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
+  PASS  ownerOf(first token) = Ndr9zZP9R2bzHN62skQMEpQufLYuGXBucV
+  PASS  transfer without the owner's witness returns false
+  PASS  transfer by the owner returns true and emits exactly Transfer(owner, to, 1, tokenId)
+  PASS  after the transfer ownerOf = receiver and balanceOf(receiver) = 1
+  PASS  transfer to a contract calls its onNEP11Payment
+```
+
+## Before you deploy
+
+Point `check` at the compiler's output to get the manifest and bytecode checks before the contract is on chain.
+Use `--strict` to fail the build on warnings too:
+
+```
+n3-conform check --nef bin/sc/Token.nef --manifest bin/sc/Token.manifest.json --strict
+```
+
+The behaviour probes need a deployed contract. Run `check <hash> --network testnet` after a testnet deploy.
+`--holder N…` picks the account used for the simulated transfers. By default the tool reads candidate accounts
+from the token's storage and uses the one with the highest balance.
+
+## What each finding means
+
+| Level | Meaning |
+| --- | --- |
+| FAIL | Breaks a MUST of the standard, or a call path that FAULTs on chain today |
+| WARN | Breaks a SHOULD, or something you need to verify by hand (for example, an update with no visible witness check) |
+| INFO | A fact worth knowing: undeclared standards it implements, wildcard permissions, who can update it |
+| PASS | A check that ran and held |
+
+Every finding has a stable code (`nep17.method.safe`, `event.arity`, `transfer.insufficient`, …) in `--json`
+output, so CI can allow-list a known one.
+
+## Limits
+
+- The bytecode analysis follows constant targets. A `Runtime.Notify` whose event name is computed at run time,
+  or a `Contract.Call` whose target hash comes from storage, is listed as dynamic and not judged.
+- "A witness check is reachable" means a `CheckWitness`/`CheckSig`/caller check is on some path from the method.
+  It does not mean the check guards the right account.
+- The probes need a holder with a balance (NEP-17) or a token found through `tokens()`/`tokensOf()` (NEP-11). If
+  none is found, the tool says so and skips those probes. Transfer probes for divisible NEP-11 are not
+  implemented yet; their `ownerOf` is still checked.
+- Native contracts are checked through their manifest and the probes only.
+
+## Development
+
+```
+PYTHONPATH=src:tests python -m unittest discover -s tests -t . -v      # offline, recorded mainnet fixtures
+N3_LIVE=1 PYTHONPATH=src:tests python -m unittest tests.test_live -v   # live mainnet and testnet
+```
+
+`tests/fixtures/` holds the recorded RPC answers for eight mainnet contracts and a 60-id scan, together with the
+expected text output. The CLI tests replay them and compare the output byte for byte. Record a new one with
+`--record FILE`, and replay it with `--replay FILE`.
+
+Related tools from the same author: [n3-trace](https://github.com/apeirs/n3-trace) (transactions like a debugger),
+[n3-lineage](https://github.com/apeirs/n3-lineage) and [n3-snapshot](https://github.com/apeirs/n3-snapshot).
+
+## License
+
+Apache-2.0

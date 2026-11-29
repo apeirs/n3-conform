@@ -1,0 +1,140 @@
+"""Run every check on one contract: manifest vs NEPs, bytecode, and live behaviour probes."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from typing import Any
+
+from . import standards, static
+from .codec import address_to_le, le_to_hash, to_hash
+from .nef import Nef
+from .probes import Prober
+from .report import FAIL, INFO, LEVELS, Finding
+from .rpc import RpcError
+
+NATIVES = {
+    "contractmanagement": -1, "stdlib": -2, "cryptolib": -3, "ledger": -4, "ledgercontract": -4,
+    "neo": -5, "neotoken": -5, "gas": -6, "gastoken": -6, "policy": -7, "policycontract": -7,
+    "rolemanagement": -8, "oracle": -9, "oraclecontract": -9, "notary": -10, "treasury": -11,
+}
+
+
+@dataclass
+class Result:
+    name: str
+    hash: str | None
+    id: int | None
+    updatecounter: int | None
+    compiler: str
+    declared: list[str]
+    findings: list[Finding] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+    calls: list[str] = field(default_factory=list)
+    probed: list[str] = field(default_factory=list)
+    height: int | None = None
+
+    def to_json(self) -> dict[str, Any]:
+        from .report import counts, verdict
+        return {
+            "name": self.name, "hash": self.hash, "id": self.id, "updatecounter": self.updatecounter,
+            "compiler": self.compiler, "supportedstandards": self.declared, "height": self.height,
+            "verdict": verdict(self.findings), "counts": counts(self.findings), "probed": self.probed,
+            "findings": [f.to_json() for f in self.findings], "notes": self.notes, "calls": self.calls,
+        }
+
+
+def resolve(ref: str) -> str | int:
+    """A contract reference for getcontractstate: 0x hash, N… address of the contract, id, or native name."""
+    r = ref.strip()
+    if r.lower() in NATIVES:
+        return NATIVES[r.lower()]
+    if r.lstrip("-").isdigit():
+        return int(r)
+    if r.startswith("N") and len(r) == 34:
+        return le_to_hash(address_to_le(r))
+    return to_hash(r)
+
+
+def holder_hash(ref: str | None) -> str | None:
+    if not ref:
+        return None
+    if ref.startswith("N") and len(ref) == 34:
+        return le_to_hash(address_to_le(ref))
+    return to_hash(ref)
+
+
+def manifest_lookup(rpc: Any) -> Any:
+    """lookup(hash) -> manifest of a deployed contract, cached; None when it is not deployed or RPC fails."""
+    cache: dict[str, Any] = {}
+
+    def lookup(h: str) -> Any:
+        if h not in cache:
+            try:
+                cache[h] = rpc.call("getcontractstate", [h]).get("manifest")
+            except (RpcError, AttributeError):
+                cache[h] = None
+        return cache[h]
+    return lookup
+
+
+def analyse_state(nef: Nef, manifest: dict[str, Any], local: bool = False,
+                  lookup: Any = None) -> tuple[list[Finding], list[str], list[str]]:
+    """Offline part: standards + bytecode. Returns findings, token standards to probe, outgoing calls."""
+    std_findings, tokens = standards.check_manifest(manifest)
+    st_findings, analysis = static.check(nef, manifest, local=local, lookup=lookup)
+    return std_findings + st_findings, tokens, static.describe_calls(analysis)
+
+
+def check_deployed(rpc: Any, ref: str, probe: bool = True, holder: str | None = None) -> Result:
+    st = rpc.call("getcontractstate", [resolve(ref)])
+    nef = Nef.from_json(st["nef"])
+    manifest = st["manifest"]
+    res = Result(manifest.get("name", "?"), st.get("hash"), st.get("id"), st.get("updatecounter"), nef.compiler,
+                 list(manifest.get("supportedstandards") or []))
+    try:
+        res.height = int(rpc.call("getblockcount", [])) - 1
+    except (RpcError, KeyError, ValueError, TypeError):
+        res.height = None
+    findings, tokens, res.calls = analyse_state(nef, manifest, lookup=manifest_lookup(rpc))
+    res.findings += findings
+    if st.get("id", 0) < 0:
+        res.notes.append("native contract: its code lives in the node, not in this NEF, so the bytecode checks are skipped")
+        res.findings = [f for f in res.findings if f.area != "bytecode"]
+        res.calls = []
+    if probe and tokens:
+        p = Prober(rpc, st["hash"], manifest, holder_hash(holder))
+        for t in tokens:
+            try:
+                if t == "NEP-17":
+                    p.nep17()
+                else:
+                    p.nep11()
+                res.probed.append(t)
+            except RpcError as exc:
+                p.notes.append(f"{t} probes stopped: RPC error {exc}")
+        res.findings += p.findings
+        res.notes += p.notes
+    elif not tokens:
+        res.notes.append("not a NEP-17 or NEP-11 token: no behaviour probes to run")
+    return res
+
+
+def check_local(nef_path: str, manifest_path: str) -> Result:
+    with open(nef_path, "rb") as fh:
+        nef = Nef.from_bytes(fh.read())
+    with open(manifest_path, encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    res = Result(manifest.get("name", "?"), None, None, None, nef.compiler, list(manifest.get("supportedstandards") or []))
+    findings, tokens, res.calls = analyse_state(nef, manifest, local=True)
+    res.findings = findings
+    if tokens:
+        res.notes.append("local files: behaviour probes need a deployed contract (run `check` on its hash after deploy)")
+    return res
+
+
+def sort_key(f: Finding) -> int:
+    return LEVELS.index(f.level)
+
+
+__all__ = ["Result", "check_deployed", "check_local", "resolve", "analyse_state", "FAIL", "INFO"]

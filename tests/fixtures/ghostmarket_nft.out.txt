@@ -1,0 +1,52 @@
+GhostMarket.NFT (id 7)  0x577a51f7d39162c9de1db12a6b319c848e4c54e5
+  mainnet at block 15,311,881 · compiled by neo3-boa by COZ-1.2.0 · declares NEP-24, NEP-11 · update counter 16
+  verdict: CONFORMS WITH WARNINGS  (0 fail, 2 warn, 8 info, 14 pass)
+
+Standards (manifest against the NEP interfaces)
+  WARN  NEP-11: event Transfer parameter 0 is named 'from_addr', the standard says 'from'
+  WARN  NEP-11: event Transfer parameter 1 is named 'to_addr', the standard says 'to'
+  INFO  NEP-26 (NEP-11 receiver): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-29 (_deploy callback): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-30 (contract witness verification): implemented but not declared in supportedstandards (has 1 signature problem(s))
+  INFO  NEP-31 (contract destroy): implemented but not declared in supportedstandards (matches it)
+  PASS  NEP-24: declared, every required method and event matches the standard
+  PASS  NEP-11 (non-divisible): declared, every required method and event matches the standard
+
+Manifest
+  INFO  permissions: may call any method of any contract
+
+NEF
+  INFO  compiled by neo3-boa by COZ-1.2.0, source https://github.com/OnBlockIO/n3-tokens-contracts/blob/master/contracts/NEP11/GhostMarket.NFT.py
+
+Bytecode (every path from each ABI method)
+  INFO  upgradeable: update/2 can call ContractManagement.update; a witness/caller check (CheckWitness) is on its paths
+  INFO  destroyable: destroy/0 can call ContractManagement.destroy; a witness/caller check (CheckWitness) is on its paths
+  PASS  walked 1387 instructions from 27 ABI method(s); 10 method token(s), 10 distinct syscall(s)
+
+Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
+  PASS  symbol() = 'GHOST'
+  PASS  decimals() = 0
+  PASS  totalSupply() = 9254
+  PASS  ownerOf(first token) = Ndr9zZP9R2bzHN62skQMEpQufLYuGXBucV
+  PASS  balanceOf(owner) = 1742
+  PASS  tokensOf(owner) yields at least one token
+  PASS  properties(token) returns a Map with "name"
+  PASS  transfer without the owner's witness returns false
+  PASS  transfer by the owner returns true and emits exactly Transfer(owner, to, 1, tokenId)
+  PASS  after the transfer ownerOf = receiver and balanceOf(receiver) = 1
+  PASS  transfer to a contract calls its onNEP11Payment
+
+Calls out (constant targets found in the code)
+  ContractManagement.destroy  <- destroy/0
+  ContractManagement.getContract  <- burn/1, mint/4, multiBurn/1, multiMint/4 …
+  ContractManagement.update  <- update/2
+  CryptoLib.ripemd160  <- royaltyInfo/3
+  CryptoLib.sha256  <- royaltyInfo/3
+  StdLib.atoi  <- royaltyInfo/3
+  StdLib.base58Decode  <- royaltyInfo/3
+  StdLib.deserialize  <- destroy/0, getAuthorizedAddress/0, setAuthorizedAddress/2, update/2 …
+  StdLib.jsonDeserialize  <- mint/4, multiMint/4, properties/1, royaltyInfo/3
+  StdLib.serialize  <- _deploy/2, setAuthorizedAddress/2
+
+Notes
+  - token id used: 0x0001

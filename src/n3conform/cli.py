@@ -1,0 +1,253 @@
+"""Command line interface: n3-conform check | scan."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from typing import Any
+
+from . import __version__
+from .conform import Result, analyse_state, check_deployed, check_local, manifest_lookup, sort_key
+from .codec import to_hash
+from .nef import Nef, NefError
+from .report import FAIL, INFO, PASS, WARN, counts, verdict
+from .rpc import RecordingRpc, ReplayRpc, Rpc, RpcError
+
+EXIT_OK, EXIT_FAIL, EXIT_ERROR = 0, 1, 2
+
+AREAS = (
+    ("standard", "Standards (manifest against the NEP interfaces)"),
+    ("manifest", "Manifest"),
+    ("nef", "NEF"),
+    ("bytecode", "Bytecode (every path from each ABI method)"),
+    ("probe", "Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)"),
+)
+
+
+def _rpc(args: argparse.Namespace) -> Any:
+    if getattr(args, "replay", None):
+        return ReplayRpc.load(args.replay)
+    inner = Rpc.for_network(args.network, args.rpc or [], timeout=args.timeout)
+    return RecordingRpc(inner) if getattr(args, "record", None) else inner
+
+
+def _save(rpc: Any, args: argparse.Namespace) -> None:
+    if getattr(args, "record", None) and isinstance(rpc, RecordingRpc):
+        rpc.save(args.record)
+
+
+def render(res: Result, network: str, show_pass: bool = True) -> str:
+    c = counts(res.findings)
+    out = []
+    where = f"{network}" + (f" at block {res.height:,}" if res.height is not None else "")
+    title = f"{res.name}" + (f" (id {res.id})" if res.id is not None else "")
+    out.append(f"{title}  {res.hash or '(local files)'}")
+    std = ", ".join(res.declared) if res.declared else "nothing"
+    meta = f"  {where} · compiled by {res.compiler or '?'} · declares {std}"
+    if res.updatecounter is not None:
+        meta += f" · update counter {res.updatecounter}"
+    out.append(meta)
+    out.append(f"  verdict: {verdict(res.findings)}  ({c[FAIL]} fail, {c[WARN]} warn, {c[INFO]} info, {c[PASS]} pass)")
+    for area, label in AREAS:
+        items = [f for f in res.findings if f.area == area and (show_pass or f.level != PASS)]
+        if area != "probe":
+            items.sort(key=sort_key)
+        if not items:
+            continue
+        out.append("")
+        out.append(label)
+        for f in items:
+            out.append(f"  {f.level:<4}  {f.message}")
+    if res.calls:
+        out.append("")
+        out.append("Calls out (constant targets found in the code)")
+        for line in res.calls[:25]:
+            out.append(f"  {line}")
+        if len(res.calls) > 25:
+            out.append(f"  … {len(res.calls) - 25} more")
+    if res.notes:
+        out.append("")
+        out.append("Notes")
+        for n in res.notes:
+            out.append(f"  - {n}")
+    return "\n".join(out) + "\n"
+
+
+def _exit(res_findings: list, strict: bool) -> int:
+    c = counts(res_findings)
+    if c[FAIL] or (strict and c[WARN]):
+        return EXIT_FAIL
+    return EXIT_OK
+
+
+def cmd_check(args: argparse.Namespace) -> int:
+    if args.nef or args.manifest:
+        if not (args.nef and args.manifest):
+            print("error: local mode needs both --nef and --manifest", file=sys.stderr)
+            return EXIT_ERROR
+        try:
+            res = check_local(args.nef, args.manifest)
+        except (OSError, NefError, ValueError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return EXIT_ERROR
+        network = "local"
+    else:
+        if not args.contract:
+            print("error: give a contract (hash, address, id or native name) or --nef/--manifest", file=sys.stderr)
+            return EXIT_ERROR
+        rpc = _rpc(args)
+        try:
+            res = check_deployed(rpc, args.contract, probe=not args.no_probe, holder=args.holder)
+        except RpcError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return EXIT_ERROR
+        except (ValueError, NefError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return EXIT_ERROR
+        finally:
+            _save(rpc, args)
+        network = args.network if not args.rpc else "custom RPC"
+    if args.json:
+        json.dump({"tool": f"n3-conform {__version__}", "network": network, **res.to_json()}, sys.stdout, indent=2)
+        sys.stdout.write("\n")
+    else:
+        sys.stdout.write(render(res, network, show_pass=not args.quiet))
+    return _exit(res.findings, args.strict)
+
+
+def _parse_ids(spec: str) -> list[int]:
+    """'1-800', '5,50,300', '-11--1' (natives) -> ids."""
+    ids: list[int] = []
+    for part in spec.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        m = re.fullmatch(r"(-?\d+)(?:-(-?\d+))?", part)
+        if not m:
+            raise ValueError(part)
+        lo = int(m.group(1))
+        hi = int(m.group(2)) if m.group(2) is not None else lo
+        if hi < lo or hi - lo > 100000:
+            raise ValueError(part)
+        ids.extend(range(lo, hi + 1))
+    return ids
+
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    """Offline checks (no probes unless --probe) over a range of contract ids, one line each plus totals."""
+    rpc = _rpc(args)
+    try:
+        ids = _parse_ids(args.ids)
+    except ValueError:
+        print(f"error: bad --ids {args.ids!r} (use e.g. 1-800 or 5,50,300)", file=sys.stderr)
+        return EXIT_ERROR
+    rows: list[dict[str, Any]] = []
+    missing = 0
+    lookup = manifest_lookup(rpc)
+    try:
+        for start in range(0, len(ids), 40):
+            chunk = ids[start : start + 40]
+            states = rpc.batch([("getcontractstate", [i]) for i in chunk])
+            for cid, st in zip(chunk, states):
+                if isinstance(st, Exception) or not isinstance(st, dict):
+                    missing += 1
+                    continue
+                manifest = st["manifest"]
+                nef = Nef.from_json(st["nef"])
+                findings, tokens, _calls = analyse_state(nef, manifest, lookup=lookup)
+                if args.tokens and not tokens:
+                    continue
+                res = None
+                if args.probe and tokens:
+                    try:
+                        res = check_deployed(rpc, str(cid), probe=True)
+                        findings = res.findings
+                    except RpcError as exc:
+                        print(f"  id {cid}: probes failed: {exc}", file=sys.stderr)
+                rows.append({
+                    "id": cid, "hash": st.get("hash"), "name": manifest.get("name"),
+                    "compiler": nef.compiler, "supportedstandards": manifest.get("supportedstandards") or [],
+                    "tokens": tokens, "verdict": verdict(findings), "counts": counts(findings),
+                    "fail": sorted({f.code for f in findings if f.level == FAIL}),
+                    "warn": sorted({f.code for f in findings if f.level == WARN}),
+                    "first_fail": next((f.message for f in sorted(findings, key=sort_key) if f.level == FAIL), None),
+                })
+    except RpcError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        _save(rpc, args)
+        return EXIT_ERROR
+    _save(rpc, args)
+    total_fail = Counter(code for r in rows for code in r["fail"])
+    total_warn = Counter(code for r in rows for code in r["warn"])
+    verdicts = Counter(r["verdict"] for r in rows)
+    if args.json:
+        json.dump({"tool": f"n3-conform {__version__}", "network": args.network, "ids": args.ids, "missing": missing,
+                   "contracts": rows, "verdicts": verdicts, "fail_codes": total_fail, "warn_codes": total_warn},
+                  sys.stdout, indent=2)
+        sys.stdout.write("\n")
+        return EXIT_OK
+    print(f"{'id':>5}  {'name':<28} {'standards':<16} {'verdict':<23} first failure")
+    for r in rows:
+        std = ",".join(r["tokens"]) or "-"
+        ff = (r["first_fail"] or "")[:90]
+        print(f"{r['id']:>5}  {str(r['name'])[:28]:<28} {std:<16} {r['verdict']:<23} {ff}".rstrip())
+    print()
+    print(f"{len(rows)} contract(s) checked, {missing} id(s) not found (destroyed or not yet deployed)")
+    for v in ("CONFORMS", "CONFORMS WITH WARNINGS", "DOES NOT CONFORM"):
+        print(f"  {v:<23} {verdicts.get(v, 0)}")
+    if total_fail:
+        print("most common failures:")
+        for code, n in total_fail.most_common(8):
+            print(f"  {n:>4}  {code}")
+    if total_warn:
+        print("most common warnings:")
+        for code, n in total_warn.most_common(8):
+            print(f"  {n:>4}  {code}")
+    return EXIT_OK
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="n3-conform",
+        description="Does a Neo N3 contract really conform to the NEP standards it claims? Manifest, bytecode and "
+                    "live behaviour checks from public RPC; read-only.")
+    p.add_argument("--version", action="version", version=f"n3-conform {__version__}")
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--network", default="mainnet", help="mainnet (default) or testnet")
+    common.add_argument("--rpc", action="append", help="RPC URL (repeat for failover); overrides --network nodes")
+    common.add_argument("--timeout", type=float, default=30.0)
+    common.add_argument("--json", action="store_true", help="machine-readable output")
+    common.add_argument("--record", metavar="FILE", help="save every RPC answer to FILE (for offline tests)")
+    common.add_argument("--replay", metavar="FILE", help="answer RPC calls from a recorded FILE instead of the network")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    c = sub.add_parser("check", parents=[common], help="check one contract (deployed, or local .nef + manifest)")
+    c.add_argument("contract", nargs="?", help="contract hash, its N… address, its id, or a native name (gas, neo)")
+    c.add_argument("--nef", help="local .nef file (pre-deploy mode, with --manifest)")
+    c.add_argument("--manifest", help="local .manifest.json file")
+    c.add_argument("--holder", help="account to use for the simulated transfers (default: found in storage)")
+    c.add_argument("--no-probe", action="store_true", help="skip the behaviour probes")
+    c.add_argument("--strict", action="store_true", help="exit 1 on warnings too (for CI)")
+    c.add_argument("--quiet", "-q", action="store_true", help="hide PASS lines")
+    c.set_defaults(func=cmd_check)
+
+    s = sub.add_parser("scan", parents=[common], help="offline checks over a range of contract ids")
+    s.add_argument("--ids", required=True, help="e.g. 1-800, or 5,50,300")
+    s.add_argument("--tokens", action="store_true", help="only list NEP-17 / NEP-11 tokens")
+    s.add_argument("--probe", action="store_true", help="also run the behaviour probes on tokens (slower)")
+    s.set_defaults(func=cmd_scan)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        return args.func(args)
+    except KeyboardInterrupt:
+        return EXIT_ERROR
+
+
+__all__ = ["main", "to_hash"]

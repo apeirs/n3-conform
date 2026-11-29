@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "n3-conform"
+version = "0.1.0"
+description = "Does a Neo N3 contract really conform to the NEP standards it claims? Manifest, bytecode and live behaviour checks from public RPC"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "apeir" }]
+keywords = ["neo", "neo3", "n3", "nep-17", "nep-11", "smart-contract", "conformance", "linter", "blockchain"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/apeirs/n3-conform"
+
+[project.scripts]
+n3-conform = "n3conform.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,299 @@
+{
+"[\"getblockcount\",[]]": 15311883,
+"[\"getcontractstate\",[324]]": {
+"hash": "0x07144df2f69906009443c8b8bfa075f26d67a9e9",
+"id": 324,
+"manifest": {
+"abi": {
+"events": [
+{
+"name": "OnSwapToEth",
+"parameters": [
+{
+"name": "neoAddr",
+"type": "Hash160"
+},
+{
+"name": "ethAddr",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+},
+{
+"name": "id",
+"type": "Integer"
+}
+]
+},
+{
+"name": "OnSwapFromEth",
+"parameters": [
+{
+"name": "neoAddr",
+"type": "Hash160"
+},
+{
+"name": "ethAddr",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+},
+{
+"name": "id",
+"type": "Integer"
+}
+]
+}
+],
+"methods": [
+{
+"name": "_initialize",
+"offset": 0,
+"parameters": [],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "_deploy",
+"offset": 3,
+"parameters": [
+{
+"name": "data",
+"type": "Any"
+},
+{
+"name": "isUpdate",
+"type": "Boolean"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "changeAdmin",
+"offset": 1994,
+"parameters": [
+{
+"name": "newAdmin",
+"type": "Hash160"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "changeOwner",
+"offset": 1975,
+"parameters": [
+{
+"name": "newOwner",
+"type": "Hash160"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "changeSwapAdmin",
+"offset": 2046,
+"parameters": [
+{
+"name": "newSwapAdmin",
+"type": "PublicKey"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "destroy",
+"offset": 791,
+"parameters": [],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "getAdmin",
+"offset": 2032,
+"parameters": [],
+"returntype": "Hash160",
+"safe": true
+},
+{
+"name": "getOwner",
+"offset": 1987,
+"parameters": [],
+"returntype": "Hash160",
+"safe": true
+},
+{
+"name": "getSwapAdmin",
+"offset": 2039,
+"parameters": [],
+"returntype": "PublicKey",
+"safe": true
+},
+{
+"name": "onNEP17Payment",
+"offset": 829,
+"parameters": [
+{
+"name": "from",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+},
+{
+"name": "data",
+"type": "Any"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "swapFromEth",
+"offset": 1231,
+"parameters": [
+{
+"name": "neoAddr",
+"type": "Hash160"
+},
+{
+"name": "ethAddr",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+},
+{
+"name": "id",
+"type": "Integer"
+},
+{
+"name": "signature",
+"type": "Signature"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "totalSwapped",
+"offset": 1905,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "update",
+"offset": 807,
+"parameters": [
+{
+"name": "nef",
+"type": "ByteArray"
+},
+{
+"name": "manifest",
+"type": "ByteArray"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "withdrawNex",
+"offset": 1728,
+"parameters": [
+{
+"name": "neoAddr",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+}
+],
+"returntype": "Void",
+"safe": false
+}
+]
+},
+"extra": null,
+"features": {},
+"groups": [],
+"name": "NEX Swap to ETH contract",
+"permissions": [
+{
+"contract": "*",
+"methods": [
+"symbol",
+"balanceOf",
+"transfer"
+]
+},
+{
+"contract": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"methods": [
+"update",
+"destroy"
+]
+}
+],
+"supportedstandards": [],
+"trusts": []
+},
+"nef": {
+"checksum": 2843558852,
+"compiler": "neo-go-0.99.4-pre-1-gb27e6918",
+"magic": 860243278,
+"script": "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",
+"source": "https://github.com/nspcc-dev/nex-contracts",
+"tokens": [
+{
+"callflags": "States, AllowNotify",
+"hash": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"hasreturnvalue": false,
+"method": "destroy",
+"paramcount": 0
+},
+{
+"callflags": "All",
+"hash": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"hasreturnvalue": false,
+"method": "update",
+"paramcount": 2
+},
+{
+"callflags": "None",
+"hash": "0x726cb6e0cd8628a1350a611384688911ab75f51b",
+"hasreturnvalue": true,
+"method": "verifyWithECDsa",
+"paramcount": 4
+},
+{
+"callflags": "None",
+"hash": "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0",
+"hasreturnvalue": true,
+"method": "serialize",
+"paramcount": 1
+},
+{
+"callflags": "None",
+"hash": "0x726cb6e0cd8628a1350a611384688911ab75f51b",
+"hasreturnvalue": true,
+"method": "sha256",
+"paramcount": 1
+}
+]
+},
+"updatecounter": 0
+}
+}

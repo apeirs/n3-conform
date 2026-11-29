@@ -1,0 +1,270 @@
+{
+ "abi": {
+  "events": [
+   {
+    "name": "Transfer",
+    "parameters": [
+     {
+      "name": "from",
+      "type": "Hash160"
+     },
+     {
+      "name": "to",
+      "type": "Hash160"
+     },
+     {
+      "name": "amount",
+      "type": "Integer"
+     }
+    ]
+   }
+  ],
+  "methods": [
+   {
+    "name": "symbol",
+    "offset": 2228,
+    "parameters": [],
+    "returntype": "String",
+    "safe": true
+   },
+   {
+    "name": "decimals",
+    "offset": 2243,
+    "parameters": [],
+    "returntype": "Integer",
+    "safe": false
+   },
+   {
+    "name": "totalSupply",
+    "offset": 159,
+    "parameters": [],
+    "returntype": "Integer",
+    "safe": true
+   },
+   {
+    "name": "balanceOf",
+    "offset": 189,
+    "parameters": [
+     {
+      "name": "owner",
+      "type": "Hash160"
+     }
+    ],
+    "returntype": "Integer",
+    "safe": true
+   },
+   {
+    "name": "transfer",
+    "offset": 549,
+    "parameters": [
+     {
+      "name": "from",
+      "type": "Hash160"
+     },
+     {
+      "name": "to",
+      "type": "Hash160"
+     },
+     {
+      "name": "amount",
+      "type": "Integer"
+     },
+     {
+      "name": "data",
+      "type": "Any"
+     }
+    ],
+    "returntype": "Boolean",
+    "safe": false
+   },
+   {
+    "name": "owner",
+    "offset": 1076,
+    "parameters": [],
+    "returntype": "Hash160",
+    "safe": true
+   },
+   {
+    "name": "name",
+    "offset": 1118,
+    "parameters": [],
+    "returntype": "String",
+    "safe": true
+   },
+   {
+    "name": "author",
+    "offset": 1142,
+    "parameters": [],
+    "returntype": "String",
+    "safe": true
+   },
+   {
+    "name": "description",
+    "offset": 1168,
+    "parameters": [],
+    "returntype": "String",
+    "safe": true
+   },
+   {
+    "name": "init",
+    "offset": 1199,
+    "parameters": [
+     {
+      "name": "contractOwner",
+      "type": "Hash160"
+     },
+     {
+      "name": "name",
+      "type": "String"
+     },
+     {
+      "name": "author",
+      "type": "String"
+     },
+     {
+      "name": "description",
+      "type": "String"
+     },
+     {
+      "name": "symbol",
+      "type": "String"
+     },
+     {
+      "name": "totalSupply",
+      "type": "Integer"
+     },
+     {
+      "name": "decimals",
+      "type": "Integer"
+     }
+    ],
+    "returntype": "Void",
+    "safe": false
+   },
+   {
+    "name": "_deploy",
+    "offset": 1640,
+    "parameters": [
+     {
+      "name": "data",
+      "type": "Any"
+     },
+     {
+      "name": "update",
+      "type": "Boolean"
+     }
+    ],
+    "returntype": "Void",
+    "safe": false
+   },
+   {
+    "name": "update",
+    "offset": 1657,
+    "parameters": [
+     {
+      "name": "nefFile",
+      "type": "ByteArray"
+     },
+     {
+      "name": "manifest",
+      "type": "String"
+     }
+    ],
+    "returntype": "Void",
+    "safe": false
+   },
+   {
+    "name": "blackhole",
+    "offset": 1779,
+    "parameters": [
+     {
+      "name": "account",
+      "type": "Hash160"
+     },
+     {
+      "name": "amount",
+      "type": "Integer"
+     }
+    ],
+    "returntype": "Void",
+    "safe": false
+   },
+   {
+    "name": "destroy",
+    "offset": 1914,
+    "parameters": [
+     {
+      "name": "from",
+      "type": "Hash160"
+     },
+     {
+      "name": "amount",
+      "type": "Integer"
+     },
+     {
+      "name": "data",
+      "type": "Any"
+     }
+    ],
+    "returntype": "Void",
+    "safe": false
+   },
+   {
+    "name": "onNEP17Payment",
+    "offset": 2027,
+    "parameters": [
+     {
+      "name": "from",
+      "type": "Hash160"
+     },
+     {
+      "name": "amount",
+      "type": "Integer"
+     },
+     {
+      "name": "data",
+      "type": "Any"
+     }
+    ],
+    "returntype": "Void",
+    "safe": false
+   },
+   {
+    "name": "withdrawFee",
+    "offset": 2046,
+    "parameters": [
+     {
+      "name": "contractHash",
+      "type": "Hash160"
+     }
+    ],
+    "returntype": "Void",
+    "safe": false
+   },
+   {
+    "name": "_initialize",
+    "offset": 2212,
+    "parameters": [],
+    "returntype": "Void",
+    "safe": false
+   }
+  ]
+ },
+ "extra": {
+  "Author": "Panda",
+  "Description": "Panda Love NEO"
+ },
+ "features": {},
+ "groups": [],
+ "name": "Panda Kisses",
+ "permissions": [
+  {
+   "contract": "*",
+   "methods": "*"
+  }
+ ],
+ "supportedstandards": [
+  "NEP-17"
+ ],
+ "trusts": []
+}

@@ -1,0 +1,25 @@
+FlamingoSwapFactory (id 27)  0xca2d20610d7982ebe0bed124ee7e9b2d580a6efc
+  mainnet at block 15,311,882 · compiled by Neo.Compiler.CSharp 3.1.0 · declares nothing · update counter 1
+  verdict: DOES NOT CONFORM  (1 fail, 0 warn, 5 info, 1 pass)
+
+Standards (manifest against the NEP interfaces)
+  INFO  NEP-22 (contract update): implemented but not declared in supportedstandards (has 1 signature problem(s))
+  INFO  NEP-30 (contract witness verification): implemented but not declared in supportedstandards (has 1 signature problem(s))
+
+Manifest
+  INFO  permissions: may call any method of any contract
+
+NEF
+  INFO  compiled by Neo.Compiler.CSharp 3.1.0, no source link in the NEF
+
+Bytecode (every path from each ABI method)
+  FAIL  Runtime.Notify('Fault') at offset 226 (reachable from createExchangePair/3, registerExchangePair/1, removeExchangePair/2) passes 1 argument(s); the manifest declares 2, so that path FAULTs
+  INFO  upgradeable: update/3 can call ContractManagement.update; a witness/caller check (CheckWitness) is on its paths
+  PASS  walked 532 instructions from 10 ABI method(s); 2 method token(s), 10 distinct syscall(s)
+
+Calls out (constant targets found in the code)
+  ContractManagement.getContract  <- registerExchangePair/1
+  ContractManagement.update  <- update/3
+
+Notes
+  - not a NEP-17 or NEP-11 token: no behaviour probes to run

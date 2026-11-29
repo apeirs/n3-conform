@@ -1,0 +1,79 @@
+   id  name                         standards        verdict                 first failure
+    1  CommitteeInfoContract        -                CONFORMS
+    2  CCMC                         -                CONFORMS
+    3  Proxy                        -                CONFORMS
+    4  NeoFS                        -                CONFORMS WITH WARNINGS
+    5  Nep17Contract                NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+    6  HashPuppies                  -                CONFORMS WITH WARNINGS
+    7  GhostMarket.NFT              NEP-11           CONFORMS WITH WARNINGS
+    8  GhostMarket                  -                CONFORMS
+    9  LadyBug                      NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   10  GASEater                     -                CONFORMS
+   11  OKexProvider                 -                CONFORMS
+   12  BurgerNEO                    NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   13  BurgerAgent0                 -                CONFORMS
+   14  Neoverse                     NEP-11           DOES NOT CONFORM        NEP-11: decimals/0 is not marked safe as the standard requires; every contract that calls
+   15  RevaliaTokenContract         NEP-11           DOES NOT CONFORM        NEP-11: decimals/0 is not marked safe as the standard requires; every contract that calls
+   16  GMManifestProxy              -                CONFORMS
+   17  BurgerAgent1                 -                CONFORMS
+   19  FTWContract                  NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   20  FlamingoWrapper              -                CONFORMS
+   21  Nep17Contract                NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   22  Nep17Contract                NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   23  Nep17Contract                NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   24  Nep17Contract                NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   25  Staking                      -                CONFORMS
+   26  FLM                          NEP-17           CONFORMS WITH WARNINGS
+   27  FlamingoSwapFactory          -                DOES NOT CONFORM        Runtime.Notify('Fault') at offset 226 (reachable from createExchangePair/3, registerExchan
+   28  FlamingoSwapPairWhiteList    -                CONFORMS WITH WARNINGS
+   29  FlamingoSwapRouter           -                CONFORMS
+   30  FlamingoSwapPair             NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   31  FlamingoSwapPair             NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   32  FlamingoSwapPair             NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   33  FlamingoSwapPair             NEP-17           CONFORMS WITH WARNINGS
+   34  FlamingoSwapPair             NEP-17           CONFORMS WITH WARNINGS
+   35  FlamingoSwapPair             NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   36  FlamingoSwapPair             NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   37  FlamingoSwapPair             NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   38  FlamingoSwapPair             NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   39  FlamingoSwapPair             NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   40  FlamingoSwapPair             NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   41  BurgerAgent2                 -                CONFORMS
+   42  BurgerAgent3                 -                CONFORMS
+   43  N3Trader                     -                CONFORMS
+   44  HumswapBowls                 NEP-11           CONFORMS WITH WARNINGS
+   45  NeoCandy                     NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   46  PolyWrapper                  -                CONFORMS
+   47  FTWRune                      NEP-11           DOES NOT CONFORM        NEP-11: decimals/0 is not marked safe as the standard requires; every contract that calls
+   48  FTWSmith                     -                CONFORMS
+   49  EM family token              NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   50  Panda Kisses                 NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   51  CatToken                     NEP-17           CONFORMS WITH WARNINGS
+   52  WCAContract                  -                CONFORMS
+   54  Sky                          NEP-11           DOES NOT CONFORM        NEP-11: decimals/0 is not marked safe as the standard requires; every contract that calls
+   55  NeoBurgerGovernanceToken     NEP-17           DOES NOT CONFORM        NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls
+   56  TTMMarket                    -                CONFORMS
+   57  TTMCycle1                    NEP-11           DOES NOT CONFORM        NEP-11: decimals/0 is not marked safe as the standard requires; every contract that calls
+   58  FLM-HODLER-PROGRAM           -                CONFORMS
+   59  VolunteerDeployer            -                CONFORMS
+   60  BurgerAgent3                 -                CONFORMS
+
+58 contract(s) checked, 2 id(s) not found (destroyed or not yet deployed)
+  CONFORMS                22
+  CONFORMS WITH WARNINGS  9
+  DOES NOT CONFORM        27
+most common failures:
+    21  nep17.method.safe
+     5  nep11.method.safe
+     1  nep17.event.type
+     1  event.arity
+     1  nep17.param.type
+most common warnings:
+    11  nep17.param.name
+    11  safe.writes
+     7  nep17.event.name
+     2  update.unguarded
+     2  nep11.event.name
+     1  nep29.param.name
+     1  nep17.undeclared
+     1  nep11.param.name

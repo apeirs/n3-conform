@@ -1,0 +1,49 @@
+lizard (id 334)  0xa6f144d552cc96103393b9ca4e34cc8fd384f4bf
+  mainnet at block 15,311,881 · compiled by neo3-boa by COZ-0.12.3 · declares NEP-11 · update counter 1
+  verdict: DOES NOT CONFORM  (7 fail, 6 warn, 5 info, 4 pass)
+
+Standards (manifest against the NEP interfaces)
+  FAIL  NEP-11: event Transfer parameter 0 (from_addr) is Any, the standard says Hash160
+  FAIL  NEP-11: event Transfer parameter 1 (to_addr) is Any, the standard says Hash160
+  WARN  NEP-11: transfer/3 parameter 1 is named 'token_id', the standard says 'tokenId'
+  WARN  NEP-11: ownerOf/1 parameter 0 is named 'token_id', the standard says 'tokenId'
+  WARN  NEP-11: event Transfer parameter 3 is named 'token_id', the standard says 'tokenId'
+  WARN  NEP-11: properties/1 parameter 0 is named 'token_id', the standard says 'tokenId'
+  INFO  NEP-22 (contract update): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-26 (NEP-11 receiver): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-27 (NEP-17 receiver): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-29 (_deploy callback): implemented but not declared in supportedstandards (matches it)
+
+Manifest
+  FAIL  getLizardWithItem/1 calls 0x904deb56fdd9a87b48d89e0cc0ac3415f9207840.getAssetItemJSON (Contract.Call at 2008) but the manifest permissions do not allow it, so that call FAULTs
+  FAIL  offlineMintBound/3 calls 0x904deb56fdd9a87b48d89e0cc0ac3415f9207840.offlineMint (Contract.Call at 2722) but the manifest permissions do not allow it, so that call FAULTs
+  FAIL  sighting/3 calls 0x904deb56fdd9a87b48d89e0cc0ac3415f9207840.auth (Contract.Call at 2259) but the manifest permissions do not allow it, so that call FAULTs
+  FAIL  sighting/3 calls 0x4380f2c1de98bb267d3ea821897ec571a04fe3e0.rand_between (Contract.Call at 7175) but the manifest permissions do not allow it, so that call FAULTs
+
+NEF
+  INFO  compiled by neo3-boa by COZ-0.12.3, no source link in the NEF
+
+Bytecode (every path from each ABI method)
+  FAIL  Runtime.Notify('Update') at offset 2836 (reachable from sighting/3): 'Update' is not declared in the manifest, so that path FAULTs (enforced since the Basilisk hardfork)
+  WARN  update/3 can call ContractManagement.update and no witness or caller check (CheckWitness, CheckSig, GetCallingScriptHash) is reachable from it: verify who can replace this contract
+  PASS  walked 2911 instructions from 31 ABI method(s); 5 method token(s), 13 distinct syscall(s)
+
+Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
+  PASS  symbol() = 'LIZARD'
+  PASS  decimals() = 0
+  PASS  totalSupply() = 795
+  WARN  tokens() yields nothing although totalSupply() = 795; NEP-11 says it returns every token minted, so indexers and marketplaces see no tokens
+
+Calls out (constant targets found in the code)
+  ContractManagement.getContract  <- offlineMint/2, offlineMintBound/3, transfer/3
+  ContractManagement.update  <- update/3
+  StdLib.deserialize  <- balanceOf/1, createEpoch/6, getEpoch/1, getEpochJSON/1 …
+  StdLib.itoa  <- getLizardJSON/1, getLizardJSONFlat/1, getLizardWithItem/1, offlineMint/2 …
+  StdLib.serialize  <- _deploy/2, createEpoch/6, offlineMint/2, offlineMintBound/3 …
+  0x4380f2c1de98bb267d3ea821897ec571a04fe3e0.rand_between  <- sighting/3
+  0x904deb56fdd9a87b48d89e0cc0ac3415f9207840.auth  <- sighting/3
+  0x904deb56fdd9a87b48d89e0cc0ac3415f9207840.getAssetItemJSON  <- getLizardWithItem/1, sighting/3
+  0x904deb56fdd9a87b48d89e0cc0ac3415f9207840.offlineMint  <- offlineMintBound/3
+
+Notes
+  - no token id found (tokens() empty or absent and no --holder): ownership and transfer probes skipped

@@ -1,0 +1,32 @@
+GasToken (id -6)  0xd2a4cff31913016155e38e474a2c06d08be276cf
+  mainnet at block 15,311,875 · compiled by neo-core-v3.0 · declares NEP-17 · update counter 0
+  verdict: CONFORMS  (0 fail, 0 warn, 2 info, 15 pass)
+
+Standards (manifest against the NEP interfaces)
+  PASS  NEP-17: declared, every required method and event matches the standard
+
+Manifest
+  INFO  permissions: may call any method of any contract
+
+NEF
+  INFO  compiled by neo-core-v3.0, no source link in the NEF
+
+Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
+  PASS  symbol() = 'GAS'
+  PASS  decimals() = 8
+  PASS  totalSupply() = 9254500502851824
+  PASS  balanceOf(unused account) = 0
+  PASS  balanceOf(19-byte value) throws
+  PASS  transfer without the sender's witness returns false
+  PASS  transfer of 1 unit returns true and emits exactly Transfer(from, to, 1)
+  PASS  balances move by exactly the amount (+1 / -1)
+  PASS  totalSupply is unchanged by a transfer
+  PASS  transfer amount 0 returns true and emits Transfer
+  PASS  transfer to itself returns true and emits Transfer
+  PASS  transfer of more than the balance returns false
+  PASS  transfer of a negative amount throws
+  PASS  transfer to a contract calls its onNEP17Payment (it FAULTs when the receiver has none)
+
+Notes
+  - native contract: its code lives in the node, not in this NEF, so the bytecode checks are skipped
+  - holder used for simulated transfers: NKvKqGs9yPGct37ybza71DsgLSPAKn34ko (balance 16591157333414)

@@ -1,0 +1,608 @@
+{
+"[\"findstorage\",[\"0x1302152aa39cbe37048569b17fb50e5756fc54a4\",\"\",0]]": {
+"next": 7,
+"results": [
+{
+"key": "AQEhzaeRgSRMJE65hDESydNP69B8+A==",
+"value": "hhgyDAE="
+},
+{
+"key": "AQFkCS+IQS0Gobo6/agapxlglCm+qg==",
+"value": "AGlYBw=="
+},
+{
+"key": "AQGgW0KF/fu9ZugOrQDXMvjU9gUjBA==",
+"value": "AHAh0JWMAw=="
+},
+{
+"key": "AQHgc5BkvByshVTZkIdQVvUXOwcgpw==",
+"value": "ONXbRwE="
+},
+{
+"key": "AQHtzqs2noHFYpWOSDCkOjNZ6NJZpA==",
+"value": "Qrk+eeYA"
+},
+{
+"key": "AQJvd25lcg==",
+"value": "KBSgW0KF/fu9ZugOrQDXMvjU9gUjBA=="
+},
+{
+"key": "AQJzaw==",
+"value": "AIDGpH6NAw=="
+}
+],
+"truncated": false
+},
+"[\"getblockcount\",[]]": 15311880,
+"[\"getcontractstate\",[5]]": {
+"hash": "0x1302152aa39cbe37048569b17fb50e5756fc54a4",
+"id": 5,
+"manifest": {
+"abi": {
+"events": [
+{
+"name": "Transfer",
+"parameters": [
+{
+"name": "arg1",
+"type": "Hash160"
+},
+{
+"name": "arg2",
+"type": "Hash160"
+},
+{
+"name": "arg3",
+"type": "Integer"
+}
+]
+},
+{
+"name": "Notify",
+"parameters": [
+{
+"name": "arg1",
+"type": "String"
+},
+{
+"name": "arg2",
+"type": "Any"
+}
+]
+}
+],
+"methods": [
+{
+"name": "_deploy",
+"offset": 0,
+"parameters": [
+{
+"name": "data",
+"type": "Any"
+},
+{
+"name": "update",
+"type": "Boolean"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "getOwner",
+"offset": 71,
+"parameters": [],
+"returntype": "Hash160",
+"safe": false
+},
+{
+"name": "verify",
+"offset": 118,
+"parameters": [],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "symbol",
+"offset": 349,
+"parameters": [],
+"returntype": "String",
+"safe": false
+},
+{
+"name": "decimals",
+"offset": 355,
+"parameters": [],
+"returntype": "Integer",
+"safe": false
+},
+{
+"name": "balanceOf",
+"offset": 248,
+"parameters": [
+{
+"name": "address",
+"type": "Hash160"
+}
+],
+"returntype": "Integer",
+"safe": false
+},
+{
+"name": "totalSupply",
+"offset": 167,
+"parameters": [],
+"returntype": "Integer",
+"safe": false
+},
+{
+"name": "transfer",
+"offset": 357,
+"parameters": [
+{
+"name": "from",
+"type": "Hash160"
+},
+{
+"name": "to",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+},
+{
+"name": "data",
+"type": "Any"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "init",
+"offset": 715,
+"parameters": [
+{
+"name": "addr",
+"type": "Hash160"
+},
+{
+"name": "supply",
+"type": "Integer"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "mint",
+"offset": 937,
+"parameters": [
+{
+"name": "addr",
+"type": "Hash160"
+},
+{
+"name": "increase",
+"type": "Integer"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "transferOwnership",
+"offset": 1129,
+"parameters": [
+{
+"name": "newOwner",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "update",
+"offset": 1241,
+"parameters": [
+{
+"name": "nefFile",
+"type": "ByteArray"
+},
+{
+"name": "manifest",
+"type": "String"
+},
+{
+"name": "data",
+"type": "Any"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "destroy",
+"offset": 1292,
+"parameters": [],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "_initialize",
+"offset": 1337,
+"parameters": [],
+"returntype": "Void",
+"safe": false
+}
+]
+},
+"extra": {
+"Author": "Neo",
+"Description": "This is a nep17 contract on Neo",
+"Email": "dev@neo.org"
+},
+"features": {},
+"groups": [],
+"name": "Nep17Contract",
+"permissions": [
+{
+"contract": "*",
+"methods": "*"
+}
+],
+"supportedstandards": [],
+"trusts": []
+},
+"nef": {
+"checksum": 590391527,
+"compiler": "Neo.Compiler.CSharp 3.0.0",
+"magic": 860243278,
+"script": "VwACeSYEIgdYWVo0A0BXAAN4eXo3AAASTRHOUYtREM5B5j8YhEASTRHOUYtREM5B5j8YhEA3AABANA5B+CfsjEBB+CfsjEBZWjQDQFcAAnh5SxHOUItQEM5Bkl3oMTcBACICQDcBAEBLEc5Qi1AQzkGSXegxQDTDQFcAAVpbeBJNEc5Ri1EQzkHmPxiEQBJNEc5Ri1EQzkHmPxiEQFcAATQHeJ401UBaW0sRzlCLUBDOQZJd6DFK2CYERRDbIUBK2CYERRDbIUBXAAJceHkSTRHOUYtREM5B5j8YhEASTRHOUYtREM5B5j8YhEBXAAJ4NAh5nng000BXAAFceEsRzlCLUBDOQZJd6DFK2CYERRDbIUBLEc5Qi1AQzkGSXegxQFcAAVx4SxHOUItQEM5BL1jF7UBLEc5Qi1AQzkEvWMXtQFcBAng0snBoeZcmB3g00iILaHmfeDVx////QAwDUE1VQBZAVwAEDAVFcnJvcgsMHFRoZSBmcm9tIGFkZHJlc3MgaXMgaW52YWxpZC54ygAUlyQHENsgIgd5ygAUlzX8AAAADAVFcnJvcgsMLFRoZSBwYXJhbWV0ZXIgYW1vdW50IG11c3QgYmUgZ3JlYXRlciB0aGFuIDAuehC3Nb4AAAAMBUVycm9yCwwRTm8gYXV0aG9yaXphdGlvbi54Qfgn7IwmBxHbICIJeEE5U248lzWKAAAADAVFcnJvcgsMFUluc3VmZmljaWVudCBiYWxhbmNlLng1wv7//3q4NF54eZcmBxHbICJTeng19/7//3p5NZr+///CSnjPSnnPSnrPDAhUcmFuc2ZlckGVAW9heTcCAAuYJh97engTwB8MDm9uTkVQMTdQYXltZW50eUFifVtSRRHbICICQFcABHiqJhjCSnvPSnrPDAZOb3RpZnlBlQFvYXk6QMpAQTlTbjxANwIAQEFifVtSQFcAAgwFRXJyb3ILDCFUaGUgcHJveHlIYXNoIGFkZHJlc3MgaXMgaW52YWxpZC54StkoUMoAFLOrNJgMBUVycm9yCwwRTm8gYXV0aG9yaXphdGlvbi41Gf3//zV2////DAVFcnJvcgsMJkluaXRTdXBwbHkgY2FuIG9ubHkgYmUgc2V0IHVwIG9uZSB0aW1lWltLEc5Qi1AQzkGSXegxStgmBEUQ2yEQlzUo////eTUA/f//eXg1SP3//8JKC89KeM9Kec8MCFRyYW5zZmVyQZUBb2FAStkoUMoAFLOrQFcAAgwFRXJyb3ILDCFUaGUgcHJveHlIYXNoIGFkZHJlc3MgaXMgaW52YWxpZC54StkoUMoAFLOrNbr+//8MBUVycm9yCwwPTmVlZCBpbml0IGZpcnN0WltLEc5Qi1AQzkGSXegxStgmBEUQ2yEQtzWD/v//DAVFcnJvcgsMEU5vIGF1dGhvcml6YXRpb24uNQH8//81Xv7//3k1Wvz//3l4NaL8///CSgvPSnjPSnnPDAhUcmFuc2ZlckGVAW9hQFcAAQwFRXJyb3ILDCFUaGUgbmV3IG93bmVyIGFkZHJlc3MgaXMgaW52YWxpZC54StkoUMoAFLOrNfr9//8MBUVycm9yCwwRTm8gYXV0aG9yaXphdGlvbi41ePv//zXV/f//eFlaNUD7//8R2yAiAkBXAAMMBUVycm9yCwwRTm8gYXV0aG9yaXphdGlvbi41Qvv//zWf/f//enl4NwMAQDcDAEAMBUVycm9yCwwRTm8gYXV0aG9yaXphdGlvbi41Evv//zVv/f//NwQAQDcEAEBWBwwUoFtChf37vWboDq0A1zL41PYFIwRgDAJza9swYwwCAQHbMGUMAgEC2zBmDAVvd25lctswYV1Bm/ZnzhLAZF5Bm/ZnzhLAYkDbMEASwEBBm/ZnzkA=",
+"source": "",
+"tokens": [
+{
+"callflags": "All",
+"hash": "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0",
+"hasreturnvalue": true,
+"method": "serialize",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0",
+"hasreturnvalue": true,
+"method": "deserialize",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"hasreturnvalue": true,
+"method": "getContract",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"hasreturnvalue": false,
+"method": "update",
+"paramcount": 3
+},
+{
+"callflags": "All",
+"hash": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"hasreturnvalue": false,
+"method": "destroy",
+"paramcount": 0
+}
+]
+},
+"updatecounter": 0
+},
+"[\"invokefunction\",[\"0x1302152aa39cbe37048569b17fb50e5756fc54a4\",\"balanceOf\",[{\"type\":\"ByteArray\",\"value\":\"AQEBAQEBAQEBAQEBAQEBAQEBAQ==\"}]]]": {
+"exception": null,
+"gasconsumed": "115035",
+"notifications": [],
+"stack": [
+{
+"type": "Integer",
+"value": "0"
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x1302152aa39cbe37048569b17fb50e5756fc54a4\",\"balanceOf\",[{\"type\":\"Hash160\",\"value\":\"0xa2efa4f2e38949360d1d5bdcf73bdfe10b004085\"}]]]": {
+"exception": null,
+"gasconsumed": "115035",
+"notifications": [],
+"stack": [
+{
+"type": "Integer",
+"value": "0"
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x1302152aa39cbe37048569b17fb50e5756fc54a4\",\"decimals\",[]]]": {
+"exception": null,
+"gasconsumed": "69774",
+"notifications": [],
+"stack": [
+{
+"type": "Integer",
+"value": "6"
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x1302152aa39cbe37048569b17fb50e5756fc54a4\",\"symbol\",[]]]": {
+"exception": null,
+"gasconsumed": "69781",
+"notifications": [],
+"stack": [
+{
+"type": "ByteString",
+"value": "UE1V"
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x1302152aa39cbe37048569b17fb50e5756fc54a4\",\"totalSupply\",[]]]": {
+"exception": null,
+"gasconsumed": "112927",
+"notifications": [],
+"stack": [
+{
+"type": "Integer",
+"value": "1000000000000000"
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x1302152aa39cbe37048569b17fb50e5756fc54a4\",\"transfer\",[{\"type\":\"Hash160\",\"value\":\"0x042305f6d4f832d700ad0ee866bdfbfd85425ba0\"},{\"type\":\"Hash160\",\"value\":\"0x042305f6d4f832d700ad0ee866bdfbfd85425ba0\"},{\"type\":\"Integer\",\"value\":\"1\"},{\"type\":\"Any\"}],[{\"account\":\"0x042305f6d4f832d700ad0ee866bdfbfd85425ba0\",\"scopes\":\"CalledByEntry\"}]]]": {
+"exception": null,
+"gasconsumed": "135581",
+"notifications": [],
+"stack": [
+{
+"type": "Boolean",
+"value": true
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x1302152aa39cbe37048569b17fb50e5756fc54a4\",\"transfer\",[{\"type\":\"Hash160\",\"value\":\"0x042305f6d4f832d700ad0ee866bdfbfd85425ba0\"},{\"type\":\"Hash160\",\"value\":\"0x0b18ff269cc18b2b549fc997cad3a5bf477b65a7\"},{\"type\":\"Integer\",\"value\":\"-1\"},{\"type\":\"Any\"}],[{\"account\":\"0x042305f6d4f832d700ad0ee866bdfbfd85425ba0\",\"scopes\":\"CalledByEntry\"}]]]": {
+"exception": "at instruction 695 (THROW): unhandled exception: \"The parameter amount must be greater than 0.\"",
+"gasconsumed": "122879",
+"notifications": [
+{
+"contract": "0x1302152aa39cbe37048569b17fb50e5756fc54a4",
+"eventname": "Notify",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "RXJyb3I="
+},
+{
+"type": "Any"
+}
+]
+}
+}
+],
+"stack": [],
+"state": "FAULT"
+},
+"[\"invokefunction\",[\"0x1302152aa39cbe37048569b17fb50e5756fc54a4\",\"transfer\",[{\"type\":\"Hash160\",\"value\":\"0x042305f6d4f832d700ad0ee866bdfbfd85425ba0\"},{\"type\":\"Hash160\",\"value\":\"0x0b18ff269cc18b2b549fc997cad3a5bf477b65a7\"},{\"type\":\"Integer\",\"value\":\"0\"},{\"type\":\"Any\"}],[{\"account\":\"0x042305f6d4f832d700ad0ee866bdfbfd85425ba0\",\"scopes\":\"CalledByEntry\"}]]]": {
+"exception": "at instruction 695 (THROW): unhandled exception: \"The parameter amount must be greater than 0.\"",
+"gasconsumed": "122879",
+"notifications": [
+{
+"contract": "0x1302152aa39cbe37048569b17fb50e5756fc54a4",
+"eventname": "Notify",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "RXJyb3I="
+},
+{
+"type": "Any"
+}
+]
+}
+}
+],
+"stack": [],
+"state": "FAULT"
+},
+"[\"invokefunction\",[\"0x1302152aa39cbe37048569b17fb50e5756fc54a4\",\"transfer\",[{\"type\":\"Hash160\",\"value\":\"0x042305f6d4f832d700ad0ee866bdfbfd85425ba0\"},{\"type\":\"Hash160\",\"value\":\"0x0b18ff269cc18b2b549fc997cad3a5bf477b65a7\"},{\"type\":\"Integer\",\"value\":\"1\"},{\"type\":\"Any\"}]]]": {
+"exception": "at instruction 695 (THROW): unhandled exception: \"No authorization.\"",
+"gasconsumed": "124558",
+"notifications": [
+{
+"contract": "0x1302152aa39cbe37048569b17fb50e5756fc54a4",
+"eventname": "Notify",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "RXJyb3I="
+},
+{
+"type": "Any"
+}
+]
+}
+}
+],
+"stack": [],
+"state": "FAULT"
+},
+"[\"invokefunction\",[\"0x1302152aa39cbe37048569b17fb50e5756fc54a4\",\"transfer\",[{\"type\":\"Hash160\",\"value\":\"0x042305f6d4f832d700ad0ee866bdfbfd85425ba0\"},{\"type\":\"Hash160\",\"value\":\"0x0b18ff269cc18b2b549fc997cad3a5bf477b65a7\"},{\"type\":\"Integer\",\"value\":\"999000000000001\"},{\"type\":\"Any\"}],[{\"account\":\"0x042305f6d4f832d700ad0ee866bdfbfd85425ba0\",\"scopes\":\"CalledByEntry\"}]]]": {
+"exception": "at instruction 695 (THROW): unhandled exception: \"Insufficient balance.\"",
+"gasconsumed": "177046",
+"notifications": [
+{
+"contract": "0x1302152aa39cbe37048569b17fb50e5756fc54a4",
+"eventname": "Notify",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "RXJyb3I="
+},
+{
+"type": "Any"
+}
+]
+}
+}
+],
+"stack": [],
+"state": "FAULT"
+},
+"[\"invokefunction\",[\"0x1302152aa39cbe37048569b17fb50e5756fc54a4\",\"transfer\",[{\"type\":\"Hash160\",\"value\":\"0x042305f6d4f832d700ad0ee866bdfbfd85425ba0\"},{\"type\":\"Hash160\",\"value\":\"0x726cb6e0cd8628a1350a611384688911ab75f51b\"},{\"type\":\"Integer\",\"value\":\"1\"},{\"type\":\"Any\"}],[{\"account\":\"0x042305f6d4f832d700ad0ee866bdfbfd85425ba0\",\"scopes\":\"CalledByEntry\"}]]]": {
+"exception": "at instruction 655 (SYSCALL): System.Contract.Call failed: method not found: onNEP17Payment/3",
+"gasconsumed": "469937",
+"notifications": [
+{
+"contract": "0x1302152aa39cbe37048569b17fb50e5756fc54a4",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "oFtChf37vWboDq0A1zL41PYFIwQ="
+},
+{
+"type": "ByteString",
+"value": "G/V1qxGJaIQTYQo1oSiGzeC2bHI="
+},
+{
+"type": "Integer",
+"value": "1"
+}
+]
+}
+}
+],
+"stack": [],
+"state": "FAULT"
+},
+"[\"invokescript\",[\"DBQhzaeRgSRMJE65hDESydNP69B8+BHAHwwJYmFsYW5jZU9mDBSkVPxWVw61f7FphQQ3vpyjKhUCE0FifVtSDBQBIc2nkYEkTCROuYQxEsnTT+vQfBHAHwwJYmFsYW5jZU9mDBSkVPxWVw61f7FphQQ3vpyjKhUCE0FifVtSDBRkCS+IQS0Gobo6/agapxlglCm+qhHAHwwJYmFsYW5jZU9mDBSkVPxWVw61f7FphQQ3vpyjKhUCE0FifVtSDBQBZAkviEEtBqG6Ov2oGqcZYJQpvhHAHwwJYmFsYW5jZU9mDBSkVPxWVw61f7FphQQ3vpyjKhUCE0FifVtSDBSgW0KF/fu9ZugOrQDXMvjU9gUjBBHAHwwJYmFsYW5jZU9mDBSkVPxWVw61f7FphQQ3vpyjKhUCE0FifVtSDBQBoFtChf37vWboDq0A1zL41PYFIxHAHwwJYmFsYW5jZU9mDBSkVPxWVw61f7FphQQ3vpyjKhUCE0FifVtSDBTgc5BkvByshVTZkIdQVvUXOwcgpxHAHwwJYmFsYW5jZU9mDBSkVPxWVw61f7FphQQ3vpyjKhUCE0FifVtSDBQB4HOQZLwcrIVU2ZCHUFb1FzsHIBHAHwwJYmFsYW5jZU9mDBSkVPxWVw61f7FphQQ3vpyjKhUCE0FifVtSDBTtzqs2noHFYpWOSDCkOjNZ6NJZpBHAHwwJYmFsYW5jZU9mDBSkVPxWVw61f7FphQQ3vpyjKhUCE0FifVtSDBQB7c6rNp6BxWKVjkgwpDozWejSWRHAHwwJYmFsYW5jZU9mDBSkVPxWVw61f7FphQQ3vpyjKhUCE0FifVtS\"]]": {
+"exception": null,
+"gasconsumed": "1150335",
+"notifications": [],
+"stack": [
+{
+"type": "Integer",
+"value": "4499576966"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "123234560"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "999000000000000"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "5500556600"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "989876631874"
+},
+{
+"type": "Integer",
+"value": "0"
+}
+],
+"state": "HALT"
+},
+"[\"invokescript\",[\"wh8MC3RvdGFsU3VwcGx5DBSkVPxWVw61f7FphQQ3vpyjKhUCE0FifVtSDBSnZXtHv6XTypfJn1Qri8GcJv8YCxHAHwwJYmFsYW5jZU9mDBSkVPxWVw61f7FphQQ3vpyjKhUCE0FifVtSDBSgW0KF/fu9ZugOrQDXMvjU9gUjBBHAHwwJYmFsYW5jZU9mDBSkVPxWVw61f7FphQQ3vpyjKhUCE0FifVtSCxEMFKdle0e/pdPKl8mfVCuLwZwm/xgLDBSgW0KF/fu9ZugOrQDXMvjU9gUjBBTAHwwIdHJhbnNmZXIMFKRU/FZXDrV/sWmFBDe+nKMqFQITQWJ9W1IMFKdle0e/pdPKl8mfVCuLwZwm/xgLEcAfDAliYWxhbmNlT2YMFKRU/FZXDrV/sWmFBDe+nKMqFQITQWJ9W1IMFKBbQoX9+71m6A6tANcy+NT2BSMEEcAfDAliYWxhbmNlT2YMFKRU/FZXDrV/sWmFBDe+nKMqFQITQWJ9W1LCHwwLdG90YWxTdXBwbHkMFKRU/FZXDrV/sWmFBDe+nKMqFQITQWJ9W1I=\",[{\"account\":\"0x042305f6d4f832d700ad0ee866bdfbfd85425ba0\",\"scopes\":\"CalledByEntry\"}]]]": {
+"exception": null,
+"gasconsumed": "1129283",
+"notifications": [
+{
+"contract": "0x1302152aa39cbe37048569b17fb50e5756fc54a4",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "oFtChf37vWboDq0A1zL41PYFIwQ="
+},
+{
+"type": "ByteString",
+"value": "p2V7R7+l08qXyZ9UK4vBnCb/GAs="
+},
+{
+"type": "Integer",
+"value": "1"
+}
+]
+}
+}
+],
+"stack": [
+{
+"type": "Integer",
+"value": "1000000000000000"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "999000000000000"
+},
+{
+"type": "Boolean",
+"value": true
+},
+{
+"type": "Integer",
+"value": "1"
+},
+{
+"type": "Integer",
+"value": "998999999999999"
+},
+{
+"type": "Integer",
+"value": "1000000000000000"
+}
+],
+"state": "HALT"
+}
+}
