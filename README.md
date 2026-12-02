@@ -45,7 +45,7 @@ Conformance checks for NEP standards exist only inside compilers, and only for t
   June 2026 the C# compiler does the same
   ([neo-devpack-dotnet#1751](https://github.com/neo-project/neo-devpack-dotnet/pull/1751)). Both check only the
   standards the contract declares. Neither looks at the bytecode or at what the contract does.
-- neo3-boa and neo-mamba's new Python compiler (`neo3.compiler`, 3.3) have no such check. Adding one is an open
+- neo3-boa and neo-mamba's new Python compiler (`neo3.compiler`, on master) have no such check. Adding one is an open
   request: [CityOfZion/neo-mamba#372](https://github.com/CityOfZion/neo-mamba/issues/372), "compiler: check for
   known standards compliance". n3-conform does it today as a library call on the compiler's output; see
   [With neo-mamba](#with-neo-mamba-python-library).
@@ -249,9 +249,12 @@ if res.failed(strict=False):                    # the CLI's exit-code rule
 print(implemented_standards(manifest))          # ['NEP-17', 'NEP-29']
 ```
 
-[`examples/neo-mamba/`](examples/neo-mamba) has a NEP-17 token written for neo-mamba 3.3 and `gate.py`, which
-compiles it and refuses the build if it does not conform (`--strict`, and `--add-standards` to merge the undeclared
-standards into the manifest). CI compiles it with neo-mamba 3.3.0 on every push. Real output:
+[`examples/neo-mamba/`](examples/neo-mamba) has a NEP-17 token written for neo-mamba's compiler and `gate.py`,
+which compiles it and refuses the build if it does not conform (`--strict`, and `--add-standards` to merge the
+undeclared standards into the manifest). The compiler is on neo-mamba master and not in a PyPI release yet; CI
+compiles the token with master at
+[`dbdd4fa`](https://github.com/CityOfZion/neo-mamba/commit/dbdd4fa32148327371513784270a234733fbc27e) (2026-11-25)
+on every push. Real output:
 
 ```
 $ python gate.py mamba_token.py
@@ -265,7 +268,7 @@ Standards (manifest against the NEP interfaces)
   PASS  NEP-17: declared, every required method and event matches the standard
 ```
 
-The warning is real for every neo-mamba 3.3 token: `@event` can rename a parameter to `from`, `@public` cannot,
+The warning is real for every neo-mamba token today: `@event` can rename a parameter to `from`, `@public` cannot,
 so `transfer` ships with `from_` in its ABI. Calls still work (arguments are positional); tools that match the
 standard's parameter names will not.
 
@@ -306,7 +309,7 @@ N3_LIVE=1 PYTHONPATH=src:tests python -m unittest tests.test_live -v   # live ma
 ```
 
 `tests/fixtures/` holds the recorded RPC answers for eight mainnet contracts and a 60-id scan, plus a token
-compiled by neo-mamba 3.3.0, together with the expected text output. The CLI tests replay them and compare the
+compiled by neo-mamba, together with the expected text output. The CLI tests replay them and compare the
 output byte for byte. Record a new one with `--record FILE`, and replay it with `--replay FILE`.
 
 Related tools from the same author: [n3-trace](https://github.com/apeirs/n3-trace) (transactions like a debugger),

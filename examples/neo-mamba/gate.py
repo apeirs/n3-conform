@@ -1,6 +1,8 @@
 """Compile a contract with neo-mamba, then refuse the build if it does not conform to its NEPs.
 
-    pip install neo-mamba n3-conform      # neo-mamba needs Python 3.13+
+    pip install "neo-mamba @ git+https://github.com/CityOfZion/neo-mamba" n3-conform   # Python 3.13+
+
+(neo3.compiler is on neo-mamba master; the PyPI release 3.3.0 predates it.)
     python gate.py mamba_token.py [--strict] [--add-standards]
 
 Writes <stem>.nef and <stem>.manifest.json next to the source (neo-mamba's own `neo3 compile` output),

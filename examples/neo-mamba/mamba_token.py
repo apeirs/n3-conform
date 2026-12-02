@@ -1,4 +1,5 @@
-"""A minimal NEP-17 token written for the neo-mamba compiler (neo3.compiler, neo-mamba >= 3.3).
+"""A minimal NEP-17 token written for the neo-mamba compiler (neo3.compiler, on neo-mamba master;
+not yet in a PyPI release).
 
 Compile and check it in one step with `python gate.py mamba_token.py`.
 """
@@ -17,7 +18,7 @@ ContractManifest(
     supported_standards=["NEP-17"],
     permissions=[
         Permission(contract="*", methods=["onNEP17Payment"]),
-        # getContract is safe, so NeoVM does not need this entry; the neo-mamba 3.3 compiler asks for it
+        # getContract is safe, so NeoVM does not need this entry; the neo-mamba compiler asks for it
         Permission(contract="0xfffdc93764dbaddd97c48f252a53ea4643faa3fd", methods=["getContract"]),
     ],
 )

@@ -79,7 +79,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: python -m pip install neo-mamba==3.3.0 .
+      - run: python -m pip install "neo-mamba @ git+https://github.com/CityOfZion/neo-mamba@dbdd4fa32148327371513784270a234733fbc27e" .  # neo3.compiler is not on PyPI yet
       - name: compile the example token and gate it
         working-directory: examples/neo-mamba
         run: |

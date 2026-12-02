@@ -64,7 +64,7 @@ class CheckArtifacts(unittest.TestCase):
 
 
 class NeoMambaOutput(unittest.TestCase):
-    """examples/neo-mamba/mamba_token.py compiled by neo-mamba 3.3.0 (the fixture is its real output)."""
+    """examples/neo-mamba/mamba_token.py compiled by neo-mamba master dbdd4fa (its real output)."""
 
     def test_golden(self):
         code, out, err = run_cli("check", "--nef", MAMBA_NEF, "--manifest", MAMBA_MANIFEST)
