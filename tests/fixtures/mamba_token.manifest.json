@@ -18,21 +18,21 @@
                 "name": "symbol",
                 "parameters": [],
                 "returntype": "String",
-                "offset": 75,
+                "offset": 14,
                 "safe": true
             },
             {
                 "name": "decimals",
                 "parameters": [],
                 "returntype": "Integer",
-                "offset": 83,
+                "offset": 22,
                 "safe": true
             },
             {
                 "name": "totalSupply",
                 "parameters": [],
                 "returntype": "Integer",
-                "offset": 86,
+                "offset": 77,
                 "safe": true
             },
             {
@@ -44,7 +44,7 @@
                     }
                 ],
                 "returntype": "Integer",
-                "offset": 89,
+                "offset": 80,
                 "safe": true
             },
             {
@@ -68,7 +68,7 @@
                     }
                 ],
                 "returntype": "Boolean",
-                "offset": 136,
+                "offset": 125,
                 "safe": false
             },
             {
@@ -84,7 +84,7 @@
                     }
                 ],
                 "returntype": "Void",
-                "offset": 483,
+                "offset": 464,
                 "safe": false
             }
         ],

@@ -9,7 +9,7 @@ from typing import Any, Optional
 from neo3.sc.compiletime import ContractManifest, Permission, event, public
 from neo3.sc.contracts.management import ContractManagement
 from neo3.sc.runtime import check_witness, get_script_container
-from neo3.sc.storage import get_int, put_int
+from neo3.sc.storage import get, put
 from neo3.sc.types import UInt160
 from neo3.sc.utils import abort, call_contract
 
@@ -41,6 +41,18 @@ def decimals() -> int:
     return 8
 
 
+def _balance(account: UInt160) -> int:
+    value = get(account.to_array())
+    if value is None:
+        return 0
+    return int(value)
+
+
+def _set_balance(account: UInt160, amount: int) -> None:
+    # bytes(int) is the NeoVM integer encoding; storage.put_int() stores one byte only
+    put(account.to_array(), bytes(amount))
+
+
 @public(name="totalSupply", safe=True)
 def total_supply() -> int:
     return SUPPLY
@@ -50,7 +62,7 @@ def total_supply() -> int:
 def balance_of(account: UInt160) -> int:
     if len(account) != 20:
         abort("invalid account")
-    return get_int(account.to_array())
+    return _balance(account)
 
 
 @public
@@ -61,12 +73,12 @@ def transfer(from_: UInt160, to: UInt160, amount: int, data: Any) -> bool:
         abort("amount must not be negative")
     if not check_witness(from_):
         return False
-    balance = get_int(from_.to_array())
+    balance = _balance(from_)
     if balance < amount:
         return False
     if from_ != to and amount != 0:
-        put_int(from_.to_array(), balance - amount)
-        put_int(to.to_array(), get_int(to.to_array()) + amount)
+        _set_balance(from_, balance - amount)
+        _set_balance(to, _balance(to) + amount)
     on_transfer(from_, to, amount)
     if ContractManagement.get_contract(to) is not None:
         call_contract(to, "onNEP17Payment", [from_, amount, data])
@@ -78,5 +90,5 @@ def _deploy(data: Any, update: bool) -> None:
     if update:
         return
     owner = get_script_container().sender  # the deployer gets the whole supply
-    put_int(owner.to_array(), SUPPLY)
+    _set_balance(owner, SUPPLY)
     on_transfer(None, owner, SUPPLY)

@@ -86,6 +86,11 @@ jobs:
           python gate.py mamba_token.py | tee report.txt
           grep -q "verdict: CONFORMS WITH WARNINGS" report.txt
           cmp mamba_token.nef ../../tests/fixtures/mamba_token.nef
+      - name: the example token deploys and transfers on a neo-go test node
+        working-directory: examples/neo-mamba
+        run: |
+          python -m pip install PyYAML "neo-go-node==0.120.0"  # neo-mamba's sctesting extra
+          python test_deploy.py
       - name: a token whose decimals is not safe is refused
         working-directory: examples/neo-mamba
         run: |
