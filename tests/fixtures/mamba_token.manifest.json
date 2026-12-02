@@ -1,0 +1,127 @@
+{
+    "name": "MambaToken",
+    "groups": [],
+    "features": {},
+    "supportedstandards": [
+        "NEP-17"
+    ],
+    "abi": {
+        "methods": [
+            {
+                "name": "_initialize",
+                "parameters": [],
+                "returntype": "Void",
+                "offset": 0,
+                "safe": false
+            },
+            {
+                "name": "symbol",
+                "parameters": [],
+                "returntype": "String",
+                "offset": 75,
+                "safe": true
+            },
+            {
+                "name": "decimals",
+                "parameters": [],
+                "returntype": "Integer",
+                "offset": 83,
+                "safe": true
+            },
+            {
+                "name": "totalSupply",
+                "parameters": [],
+                "returntype": "Integer",
+                "offset": 86,
+                "safe": true
+            },
+            {
+                "name": "balanceOf",
+                "parameters": [
+                    {
+                        "name": "account",
+                        "type": "Hash160"
+                    }
+                ],
+                "returntype": "Integer",
+                "offset": 89,
+                "safe": true
+            },
+            {
+                "name": "transfer",
+                "parameters": [
+                    {
+                        "name": "from_",
+                        "type": "Hash160"
+                    },
+                    {
+                        "name": "to",
+                        "type": "Hash160"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "data",
+                        "type": "Any"
+                    }
+                ],
+                "returntype": "Boolean",
+                "offset": 136,
+                "safe": false
+            },
+            {
+                "name": "_deploy",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "Any"
+                    },
+                    {
+                        "name": "update",
+                        "type": "Boolean"
+                    }
+                ],
+                "returntype": "Void",
+                "offset": 483,
+                "safe": false
+            }
+        ],
+        "events": [
+            {
+                "name": "Transfer",
+                "parameters": [
+                    {
+                        "name": "from",
+                        "type": "Hash160"
+                    },
+                    {
+                        "name": "to",
+                        "type": "Hash160"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "Integer"
+                    }
+                ]
+            }
+        ]
+    },
+    "permissions": [
+        {
+            "contract": "*",
+            "methods": [
+                "onNEP17Payment"
+            ]
+        },
+        {
+            "contract": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+            "methods": [
+                "getContract"
+            ]
+        }
+    ],
+    "trusts": [],
+    "extra": null
+}

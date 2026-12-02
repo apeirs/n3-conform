@@ -10,7 +10,7 @@ from . import standards, static
 from .codec import address_to_le, le_to_hash, to_hash
 from .nef import Nef
 from .probes import Prober
-from .report import FAIL, INFO, LEVELS, Finding
+from .report import FAIL, INFO, LEVELS, WARN, Finding
 from .rpc import RpcError
 
 NATIVES = {
@@ -33,6 +33,10 @@ class Result:
     calls: list[str] = field(default_factory=list)
     probed: list[str] = field(default_factory=list)
     height: int | None = None
+
+    def failed(self, strict: bool = False) -> bool:
+        """True when a check FAILs (or, with strict, WARNs): the same rule as the CLI's exit code 1."""
+        return any(f.level == FAIL or (strict and f.level == WARN) for f in self.findings)
 
     def to_json(self) -> dict[str, Any]:
         from .report import counts, verdict
@@ -122,9 +126,24 @@ def check_deployed(rpc: Any, ref: str, probe: bool = True, holder: str | None = 
 
 def check_local(nef_path: str, manifest_path: str) -> Result:
     with open(nef_path, "rb") as fh:
-        nef = Nef.from_bytes(fh.read())
+        nef = fh.read()
     with open(manifest_path, encoding="utf-8") as fh:
         manifest = json.load(fh)
+    return check_artifacts(nef, manifest)
+
+
+def check_artifacts(nef: Any, manifest: Any) -> Result:
+    """Check a compiled contract in memory, before it is deployed.
+
+    nef: NEF file bytes, a parsed Nef, or any object with to_array() (e.g. neo-mamba's NEF).
+    manifest: a dict, its JSON text, or any object with to_json() (e.g. neo-mamba's ContractManifest).
+    """
+    if not isinstance(nef, Nef):
+        nef = Nef.from_bytes(bytes(nef.to_array() if hasattr(nef, "to_array") else nef))
+    if hasattr(manifest, "to_json"):
+        manifest = manifest.to_json()
+    elif isinstance(manifest, (str, bytes)):
+        manifest = json.loads(manifest)
     res = Result(manifest.get("name", "?"), None, None, None, nef.compiler, list(manifest.get("supportedstandards") or []))
     findings, tokens, res.calls = analyse_state(nef, manifest, local=True)
     res.findings = findings
@@ -137,4 +156,4 @@ def sort_key(f: Finding) -> int:
     return LEVELS.index(f.level)
 
 
-__all__ = ["Result", "check_deployed", "check_local", "resolve", "analyse_state", "FAIL", "INFO"]
+__all__ = ["Result", "check_artifacts", "check_deployed", "check_local", "resolve", "analyse_state", "FAIL", "INFO"]

@@ -1,0 +1,64 @@
+name: n3-conform
+description: Fail a build when a Neo N3 contract does not conform to the NEP standards it claims (pre-deploy .nef + manifest, or a deployed contract)
+author: apeir
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  nef:
+    description: Path to the compiled .nef file (pre-deploy mode, with manifest)
+    required: false
+    default: ""
+  manifest:
+    description: Path to the .manifest.json file (pre-deploy mode, with nef)
+    required: false
+    default: ""
+  contract:
+    description: A deployed contract instead (hash, N... address, id or native name); runs the live transfer probes on public RPC
+    required: false
+    default: ""
+  network:
+    description: mainnet or testnet (for contract)
+    required: false
+    default: mainnet
+  strict:
+    description: "true: warnings fail the build too"
+    required: false
+    default: "false"
+
+outputs:
+  verdict:
+    description: CONFORMS, CONFORMS WITH WARNINGS or DOES NOT CONFORM
+    value: ${{ steps.check.outputs.verdict }}
+
+runs:
+  using: composite
+  steps:
+    - name: install n3-conform
+      shell: bash
+      run: |
+        python3 -m venv "$RUNNER_TEMP/n3-conform"
+        "$RUNNER_TEMP/n3-conform/bin/pip" install --quiet "$GITHUB_ACTION_PATH"
+    - id: check
+      name: n3-conform check
+      shell: bash
+      env:
+        NEF: ${{ inputs.nef }}
+        MANIFEST: ${{ inputs.manifest }}
+        CONTRACT: ${{ inputs.contract }}
+        NETWORK: ${{ inputs.network }}
+        STRICT: ${{ inputs.strict }}
+      run: |
+        args=(check)
+        if [ -n "$NEF$MANIFEST" ]; then args+=(--nef "$NEF" --manifest "$MANIFEST"); else args+=("$CONTRACT" --network "$NETWORK"); fi
+        if [ "$STRICT" = "true" ]; then args+=(--strict); fi
+        report="$RUNNER_TEMP/n3-conform.txt"
+        set +e
+        "$RUNNER_TEMP/n3-conform/bin/n3-conform" "${args[@]}" > "$report"
+        code=$?
+        set -e
+        cat "$report"
+        { echo '### n3-conform'; echo '```'; cat "$report"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        echo "verdict=$(sed -n 's/^  verdict: \(.*[A-Z]\)  (.*/\1/p' "$report" | head -n 1)" >> "$GITHUB_OUTPUT"
+        exit $code

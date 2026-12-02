@@ -228,6 +228,27 @@ def implements(abi: dict[str, Any], std: Standard) -> bool:
     return all(_get_method(abi, m.name, None if m.params is None else len(m.params)) for m in std.methods)
 
 
+def implemented_standards(manifest: Any) -> list[str]:
+    """The NEPs this ABI implements with no failing signature, declared or not.
+
+    A compiler or build step can merge these into supportedstandards (CityOfZion/neo-mamba#372).
+    """
+    if hasattr(manifest, "to_json"):
+        manifest = manifest.to_json()
+    abi = manifest.get("abi") or {}
+    found = []
+    for name, std in CATALOG.items():
+        if not implements(abi, std):
+            continue
+        if std.variants:
+            ok = any(implements(abi, v) and not any(f.level == FAIL for f in problems(abi, v)) for v in std.variants)
+        else:
+            ok = not any(f.level == FAIL for f in problems(abi, std))
+        if ok:
+            found.append(name)
+    return [n for n in found if all(r in found for r in CATALOG[n].requires)]
+
+
 def check_manifest(manifest: dict[str, Any]) -> tuple[list[Finding], list[str]]:
     """Check declared standards and find undeclared ones. Returns findings and the standards to probe."""
     abi = manifest.get("abi") or {}

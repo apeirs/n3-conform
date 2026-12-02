@@ -38,6 +38,65 @@ jobs:
           n3-conform check --nef tests/fixtures/panda_kisses.nef --manifest tests/fixtures/panda_kisses.manifest.json > local.txt
           test $? -eq 1 && grep -q "decimals/0 is not marked safe" local.txt
 
+  action:
+    name: the GitHub Action (uses ./)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: a conforming neo-mamba build passes
+        id: good
+        uses: ./
+        with:
+          nef: tests/fixtures/mamba_token.nef
+          manifest: tests/fixtures/mamba_token.manifest.json
+      - name: a non-conforming C# build fails
+        id: bad
+        continue-on-error: true
+        uses: ./
+        with:
+          nef: tests/fixtures/panda_kisses.nef
+          manifest: tests/fixtures/panda_kisses.manifest.json
+      - name: strict turns warnings into a failure
+        id: strict
+        continue-on-error: true
+        uses: ./
+        with:
+          nef: tests/fixtures/mamba_token.nef
+          manifest: tests/fixtures/mamba_token.manifest.json
+          strict: "true"
+      - name: outcomes and outputs
+        run: |
+          test "${{ steps.good.outputs.verdict }}" = "CONFORMS WITH WARNINGS"
+          test "${{ steps.bad.outcome }}" = "failure"
+          test "${{ steps.bad.outputs.verdict }}" = "DOES NOT CONFORM"
+          test "${{ steps.strict.outcome }}" = "failure"
+
+  neo-mamba:
+    name: neo-mamba compiler -> n3-conform gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install neo-mamba==3.3.0 .
+      - name: compile the example token and gate it
+        working-directory: examples/neo-mamba
+        run: |
+          python gate.py mamba_token.py | tee report.txt
+          grep -q "verdict: CONFORMS WITH WARNINGS" report.txt
+          cmp mamba_token.nef ../../tests/fixtures/mamba_token.nef
+      - name: a token whose decimals is not safe is refused
+        working-directory: examples/neo-mamba
+        run: |
+          python - <<'PY'
+          src = open("mamba_token.py").read()
+          open("broken_token.py", "w").write(src.replace('@public(safe=True)\ndef decimals', '@public\ndef decimals'))
+          PY
+          set +e
+          python gate.py broken_token.py > broken.txt
+          test $? -eq 1 && grep -q "decimals/0 is not marked safe" broken.txt
+
   live:
     name: live tests (public mainnet and testnet RPC)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

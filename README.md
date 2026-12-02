@@ -45,9 +45,10 @@ Conformance checks for NEP standards exist only inside compilers, and only for t
   June 2026 the C# compiler does the same
   ([neo-devpack-dotnet#1751](https://github.com/neo-project/neo-devpack-dotnet/pull/1751)). Both check only the
   standards the contract declares. Neither looks at the bytecode or at what the contract does.
-- neo3-boa has no such check. Adding one is an open request:
-  [CityOfZion/neo-mamba#372](https://github.com/CityOfZion/neo-mamba/issues/372), "compiler: check for known
-  standards compliance".
+- neo3-boa and neo-mamba's new Python compiler (`neo3.compiler`, 3.3) have no such check. Adding one is an open
+  request: [CityOfZion/neo-mamba#372](https://github.com/CityOfZion/neo-mamba/issues/372), "compiler: check for
+  known standards compliance". n3-conform does it today as a library call on the compiler's output; see
+  [With neo-mamba](#with-neo-mamba-python-library).
 - Nothing checks a contract that is already deployed. Explorers, wallets and integrators have to trust what it
   declares, whichever compiler built it and whenever.
 - A token that throws where NEP-17 says "MUST return false" breaks every caller that branches on the return value
@@ -213,6 +214,63 @@ Use `--strict` to fail the build on warnings too:
 n3-conform check --nef bin/sc/Token.nef --manifest bin/sc/Token.manifest.json --strict
 ```
 
+Exit code 1 stops the pipeline.
+
+### As a GitHub Action
+
+```yaml
+- uses: apeirs/n3-conform@v0.2.0
+  with:
+    nef: bin/sc/Token.nef
+    manifest: bin/sc/Token.manifest.json
+    strict: "false"          # "true": warnings fail the build too
+```
+
+The report goes to the job log and the run summary, and the step fails when the contract does not conform. The
+`verdict` output holds `CONFORMS`, `CONFORMS WITH WARNINGS` or `DOES NOT CONFORM`. Give `contract: 0x…` (and
+`network: testnet`) instead of `nef`/`manifest` to check a deployed contract, behaviour probes included. The action
+installs n3-conform into its own venv and leaves the job's Python alone.
+
+### With neo-mamba (Python library)
+
+`check_artifacts` takes the compiler's output in memory: NEF bytes or any object with `to_array()`, and a manifest
+dict, JSON text or any object with `to_json()`. neo-mamba's `compile_source_to_nef` returns exactly those, so no glue
+is needed. `implemented_standards` lists the NEPs an ABI implements with no failing signature, declared or not:
+what [neo-mamba#372](https://github.com/CityOfZion/neo-mamba/issues/372) wants added to `supportedstandards`.
+
+```python
+from neo3.compiler import compile_source_to_nef
+from n3conform import check_artifacts, implemented_standards
+
+nef, manifest = compile_source_to_nef(source, "MambaToken", search_path=".")  # "." resolves neo3.sc.contracts imports
+res = check_artifacts(nef, manifest)
+if res.failed(strict=False):                    # the CLI's exit-code rule
+    raise SystemExit([f.message for f in res.findings if f.level == "FAIL"])
+print(implemented_standards(manifest))          # ['NEP-17', 'NEP-29']
+```
+
+[`examples/neo-mamba/`](examples/neo-mamba) has a NEP-17 token written for neo-mamba 3.3 and `gate.py`, which
+compiles it and refuses the build if it does not conform (`--strict`, and `--add-standards` to merge the undeclared
+standards into the manifest). CI compiles it with neo-mamba 3.3.0 on every push. Real output:
+
+```
+$ python gate.py mamba_token.py
+MambaToken  (local files)
+  local · compiled by neo-mamba · declares NEP-17
+  verdict: CONFORMS WITH WARNINGS  (0 fail, 1 warn, 2 info, 1 pass)
+
+Standards (manifest against the NEP interfaces)
+  WARN  NEP-17: transfer/4 parameter 0 is named 'from_', the standard says 'from'
+  INFO  NEP-29 (_deploy callback): implemented but not declared in supportedstandards (matches it)
+  PASS  NEP-17: declared, every required method and event matches the standard
+```
+
+The warning is real for every neo-mamba 3.3 token: `@event` can rename a parameter to `from`, `@public` cannot,
+so `transfer` ships with `from_` in its ABI. Calls still work (arguments are positional); tools that match the
+standard's parameter names will not.
+
+### After deploy
+
 The behaviour probes need a deployed contract. Run `check <hash> --network testnet` after a testnet deploy.
 `--holder N…` picks the account used for the simulated transfers. By default the tool reads candidate accounts
 from the token's storage and uses the one with the highest balance.
@@ -247,9 +305,9 @@ PYTHONPATH=src:tests python -m unittest discover -s tests -t . -v      # offline
 N3_LIVE=1 PYTHONPATH=src:tests python -m unittest tests.test_live -v   # live mainnet and testnet
 ```
 
-`tests/fixtures/` holds the recorded RPC answers for eight mainnet contracts and a 60-id scan, together with the
-expected text output. The CLI tests replay them and compare the output byte for byte. Record a new one with
-`--record FILE`, and replay it with `--replay FILE`.
+`tests/fixtures/` holds the recorded RPC answers for eight mainnet contracts and a 60-id scan, plus a token
+compiled by neo-mamba 3.3.0, together with the expected text output. The CLI tests replay them and compare the
+output byte for byte. Record a new one with `--record FILE`, and replay it with `--replay FILE`.
 
 Related tools from the same author: [n3-trace](https://github.com/apeirs/n3-trace) (transactions like a debugger),
 [n3-lineage](https://github.com/apeirs/n3-lineage) and [n3-snapshot](https://github.com/apeirs/n3-snapshot).

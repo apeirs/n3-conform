@@ -1,0 +1,17 @@
+MambaToken  (local files)
+  local · compiled by neo-mamba · declares NEP-17
+  verdict: CONFORMS WITH WARNINGS  (0 fail, 1 warn, 2 info, 1 pass)
+
+Standards (manifest against the NEP interfaces)
+  WARN  NEP-17: transfer/4 parameter 0 is named 'from_', the standard says 'from'
+  INFO  NEP-29 (_deploy callback): implemented but not declared in supportedstandards (matches it)
+  PASS  NEP-17: declared, every required method and event matches the standard
+
+NEF
+  INFO  compiled by neo-mamba, no source link in the NEF
+
+Calls out (constant targets found in the code)
+  ContractManagement.getContract  <- transfer/4
+
+Notes
+  - local files: behaviour probes need a deployed contract (run `check` on its hash after deploy)
