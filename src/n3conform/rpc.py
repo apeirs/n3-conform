@@ -33,6 +33,11 @@ class RpcError(Exception):
         super().__init__(message)
         self.code = code
 
+    @property
+    def unknown_contract(self) -> bool:
+        """The node says the contract does not exist (neo-go and C# 3.7+: -102; older C# nodes: -100)."""
+        return self.code in (-100, -102) or "unknown contract" in str(self).lower()
+
 
 def _key(method: str, params: Sequence[Any]) -> str:
     return json.dumps([method, list(params)], sort_keys=True, separators=(",", ":"))

@@ -41,8 +41,8 @@ Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
   FAIL  ownerOf rejects the ids tokensOf(NikX2CcMMRQHYu43XsG1dYQuyEZx6VGbbT) yields (it yields [key, value] pairs, not token ids), e.g. 0x414343fa814ee297b4860ab9d9397af20886f8db59b98f01: FAULT (at instruction 1741 (ASSERT): ASSERT failed); NEP-11 says tokensOf yields the owner's token ids
   WARN  1 of the 1 id(s) tokensOf(owner) yields (it yields [key, value] pairs, not token ids) never appear in tokens(), e.g. 0x414343fa814ee297b4860ab9d9397af20886f8db59b98f01; both should yield the same token ids, or indexers that enumerate one miss tokens in the other
   PASS  properties(token) returns a Map with "name"
-  WARN  transfer without the owner's witness: HALT, returned 0; NEP-11 says it SHOULD return false
-  FAIL  transfer(probe account, token) signed by the owner: HALT, returned 1
+  WARN  transfer without the owner's witness: HALT, returned Integer 0, not the Boolean the standard's transfer returns; NEP-11 says it SHOULD return false
+  FAIL  transfer(probe account, token) signed by the owner: HALT, returned Integer 1, not the Boolean the standard's transfer returns
   PASS  transfer to a contract calls its onNEP11Payment
 
 Calls out (constant targets found in the code)

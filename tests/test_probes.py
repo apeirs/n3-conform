@@ -112,6 +112,13 @@ class Nep11Probes(unittest.TestCase):
         self.assertIn("[key, value] pairs, not token ids", msg)
         self.assertIn("0x414343fa814ee297b4860ab9d9397af20886f8db59b98f01", msg)
 
+    def test_integer_transfer_result_is_named(self):
+        # ALKS returns Integer 1/0 from transfer where NEP-11 returns a Boolean; 0.3.0 printed a bare "returned 1".
+        res = check_deployed(replay("alks_tokensof_pairs.json"), "95")
+        msg = {f.code: f.message for f in res.findings}
+        self.assertIn("returned Integer 1, not the Boolean", msg["transfer.ok"])
+        self.assertIn("returned Integer 0, not the Boolean", msg["transfer.nowitness"])
+
     def test_empty_tokens_iterator(self):
         res = check_deployed(replay("lizard_nft.json"), "334")
         self.assertEqual(probe_codes(res, WARN), ["tokens.empty"])

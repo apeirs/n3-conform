@@ -69,14 +69,18 @@ def holder_hash(ref: str | None) -> str | None:
 
 
 def manifest_lookup(rpc: Any) -> Any:
-    """lookup(hash) -> manifest of a deployed contract, cached; None when it is not deployed or RPC fails."""
+    """lookup(hash) -> manifest of a deployed contract, cached; None when it is not deployed. Node errors raise."""
     cache: dict[str, Any] = {}
 
     def lookup(h: str) -> Any:
         if h not in cache:
             try:
                 cache[h] = rpc.call("getcontractstate", [h]).get("manifest")
-            except (RpcError, AttributeError):
+            except RpcError as exc:
+                if not exc.unknown_contract:
+                    raise  # a node error is not "not deployed": that would change the permission findings
+                cache[h] = None
+            except AttributeError:
                 cache[h] = None
         return cache[h]
     return lookup
@@ -108,15 +112,12 @@ def check_deployed(rpc: Any, ref: str, probe: bool = True, holder: str | None = 
         res.calls = []
     if probe and tokens:
         p = Prober(rpc, st["hash"], manifest, holder_hash(holder))
-        for t in tokens:
-            try:
-                if t == "NEP-17":
-                    p.nep17()
-                else:
-                    p.nep11()
-                res.probed.append(t)
-            except RpcError as exc:
-                p.notes.append(f"{t} probes stopped: RPC error {exc}")
+        for t in tokens:  # a node error stops the check (exit 2) rather than leave probes out of the verdict
+            if t == "NEP-17":
+                p.nep17()
+            else:
+                p.nep11()
+            res.probed.append(t)
         res.findings += p.findings
         res.notes += p.notes
     elif not tokens:

@@ -4,7 +4,7 @@ Does a Neo N3 contract really conform to the NEP standards it claims? Check any 
 manifest before you deploy it, from public RPC only.
 
 ```
-pip install git+https://github.com/apeirs/n3-conform
+pip install git+https://github.com/apeirs/n3-conform   # in a venv, or: pipx install git+https://github.com/apeirs/n3-conform
 n3-conform check gas                       # a deployed contract: hash, N… address, id or native name
 n3-conform check --nef out/Token.nef --manifest out/Token.manifest.json --strict   # before deploy, in CI
 n3-conform scan --ids 1-900 --tokens       # every token on mainnet, one line each, plus totals
@@ -61,13 +61,16 @@ Conformance checks for NEP standards exist only inside compilers, and only for t
 - Since the Basilisk hardfork, a `Runtime.Notify` with an undeclared event name, or with the wrong argument count
   or types, FAULTs the whole call. Older contracts can carry such a path without anyone noticing.
 
-A scan of every deployed mainnet contract (ids 1–900, around block 15,311,900, 29 November 2026) found:
+A scan of every deployed mainnet contract (ids 1–1000, around block 15,410,207, 3 December 2026; every result is
+in [reports/2026-12-03.json](reports/2026-12-03.json)) found:
 
 ```
-758 contract(s) checked, 142 id(s) not found (destroyed or not yet deployed)
+$ n3-conform scan --ids 1-1000
+...
+758 contract(s) checked, 242 id(s) not found (destroyed or not yet deployed)
   CONFORMS                470
-  CONFORMS WITH WARNINGS  128
-  DOES NOT CONFORM        160
+  CONFORMS WITH WARNINGS  131
+  DOES NOT CONFORM        157
 most common failures:
     87  nep17.method.safe
     41  nep11.method.safe
@@ -79,8 +82,9 @@ most common failures:
      2  event.undeclared
 ```
 
-That scan covers 272 NEP-17/NEP-11 tokens. 153 of them have at least one hard failure, and only 13 pass with no
-warning at all.
+That scan covers 272 NEP-17/NEP-11 tokens. 152 of them have at least one hard failure, and only 13 pass with no
+warning at all. The counts move as contracts are deployed, updated or destroyed (on 29 November, 160 contracts did
+not conform), so a re-run shows the chain as it is that day. The scan takes about 20 seconds.
 
 ## Output (real, mainnet, 2026-11-29)
 
@@ -228,7 +232,7 @@ Exit code 1 stops the pipeline.
 ### As a GitHub Action
 
 ```yaml
-- uses: apeirs/n3-conform@v0.3.0
+- uses: apeirs/n3-conform@v0.3.1
   with:
     nef: bin/sc/Token.nef
     manifest: bin/sc/Token.manifest.json
@@ -256,6 +260,13 @@ res = check_artifacts(nef, manifest)
 if res.failed(strict=False):                    # the CLI's exit-code rule
     raise SystemExit([f.message for f in res.findings if f.level == "FAIL"])
 print(implemented_standards(manifest))          # ['NEP-17', 'NEP-29']
+```
+
+To run it, install both from GitHub (neo-mamba needs Python 3.13 or 3.14):
+
+```
+pip install "neo-mamba @ git+https://github.com/CityOfZion/neo-mamba@dbdd4fa32148327371513784270a234733fbc27e" \
+            git+https://github.com/apeirs/n3-conform
 ```
 
 [`examples/neo-mamba/`](examples/neo-mamba) has a NEP-17 token written for neo-mamba's compiler and `gate.py`,
@@ -318,7 +329,8 @@ output, so CI can allow-list a known one. The NFT iterator, divisible NEP-11 and
 ### These probes on mainnet
 
 On 2026-12-03 (block ~15,410,700) the 87 contracts among mainnet ids 1-1000 that declare NEP-11 were re-scanned
-with the probes:
+with the probes. With `--probe`, each token's transfers are simulated one contract at a time, so this takes about
+5 minutes (the progress shows on the terminal):
 
 ```
 n3-conform scan --ids 7,14,15,44,47,54,57,82,83,89,92,93,95,96,99,100,101,102,103,112,113,114,118,153,159,160,161,162,164,171,172,183,189,194,200,208,209,210,215,219,220,222,223,240,243,245,246,248,249,253,255,264,278,280,281,283,291,303,304,311,333,334,335,348,351,362,363,365,367,369,371,375,378,395,429,430,467,468,476,481,521,523,535,578,581,647,653 --tokens --probe --json

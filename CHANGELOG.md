@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.3.1 (2026-12-03)
+
+Found by running every README example live on mainnet with a fresh install of 0.3.0.
+
+- A node error no longer becomes a note, a skipped check or a different finding; the run stops with exit code 2
+  and the error. Before: an error during the probes left them out of the verdict with a note (`check` could print
+  CONFORMS with probes missing); any `findstorage` error became "findstorage not available" (only "method not
+  found" still does, with the `--holder` hint); a failed lookup of a called contract was read as "not deployed",
+  which turns a call to a safe method into WARN `permission.missing`; `scan` counted any `getcontractstate` error
+  as "not found" and `scan --probe` fell back to the static verdict. Only "Unknown contract" (-100/-102) means not
+  deployed.
+- Transfer findings name an Integer result: "returned Integer 1, not the Boolean the standard's transfer
+  returns" instead of "returned 1" (old neo3-boa NFTs such as ALKS, ids 95, 96, 102, 118 and 200).
+- `scan --probe` shows which id it is probing on a terminal; the README says the 87-contract probe scan takes about
+  5 minutes.
+- README: the mainnet scan block is today's (ids 1-1000, block ~15,410,207: 131 with warnings, 157 do not conform;
+  the 29 November numbers were 128/160) and is rebuilt from `reports/2026-12-03.json` by a test; a venv/pipx hint;
+  the neo-mamba install command. `examples/neo-mamba/gate.py` installed `n3-conform` from PyPI, where it is not
+  published: it now installs from GitHub, with neo-mamba pinned to `dbdd4fa` as in CI.
+- Tests replay every README output block from the recorded fixtures (`tests/test_readme.py`) and inject node
+  errors into recorded tapes (`tests/test_rpc_errors.py`).
+
 ## 0.3.0 (2026-12-03)
 
 - Divisible NEP-11 probes: the `ownerOf` co-owner iterator, `balanceOf(owner, tokenId)`, and a partial

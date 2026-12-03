@@ -137,7 +137,7 @@ def _parse_ids(spec: str) -> list[int]:
 
 
 def cmd_scan(args: argparse.Namespace) -> int:
-    """Offline checks (no probes unless --probe) over a range of contract ids, one line each plus totals."""
+    """Manifest and bytecode checks (probes with --probe) over a range of contract ids, one line each plus totals."""
     rpc = _rpc(args)
     try:
         ids = _parse_ids(args.ids)
@@ -152,6 +152,8 @@ def cmd_scan(args: argparse.Namespace) -> int:
             chunk = ids[start : start + 40]
             states = rpc.batch([("getcontractstate", [i]) for i in chunk])
             for cid, st in zip(chunk, states):
+                if isinstance(st, RpcError) and not st.unknown_contract:
+                    raise st  # a node error is not "not found"
                 if isinstance(st, Exception) or not isinstance(st, dict):
                     missing += 1
                     continue
@@ -160,13 +162,11 @@ def cmd_scan(args: argparse.Namespace) -> int:
                 findings, tokens, _calls = analyse_state(nef, manifest, lookup=lookup)
                 if args.tokens and not tokens:
                     continue
-                res = None
-                if args.probe and tokens:
-                    try:
-                        res = check_deployed(rpc, str(cid), probe=True)
-                        findings = res.findings
-                    except RpcError as exc:
-                        print(f"  id {cid}: probes failed: {exc}", file=sys.stderr)
+                if args.probe and tokens:  # a node error stops the scan (exit 2), never a probe-less verdict
+                    if sys.stderr.isatty():
+                        done = start + chunk.index(cid) + 1
+                        print(f"\rprobing id {cid} ({done}/{len(ids)})", end="", file=sys.stderr, flush=True)
+                    findings = check_deployed(rpc, str(cid), probe=True).findings
                 rows.append({
                     "id": cid, "hash": st.get("hash"), "name": manifest.get("name"),
                     "compiler": nef.compiler, "supportedstandards": manifest.get("supportedstandards") or [],
@@ -179,6 +179,9 @@ def cmd_scan(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         _save(rpc, args)
         return EXIT_ERROR
+    finally:
+        if args.probe and sys.stderr.isatty():
+            print("\r\033[K", end="", file=sys.stderr)  # clear the progress line
     _save(rpc, args)
     total_fail = Counter(code for r in rows for code in r["fail"])
     total_warn = Counter(code for r in rows for code in r["warn"])
@@ -195,18 +198,24 @@ def cmd_scan(args: argparse.Namespace) -> int:
         ff = (r["first_fail"] or "")[:90]
         print(f"{r['id']:>5}  {str(r['name'])[:28]:<28} {std:<16} {r['verdict']:<23} {ff}".rstrip())
     print()
-    print(f"{len(rows)} contract(s) checked, {missing} id(s) not found (destroyed or not yet deployed)")
-    for v in ("CONFORMS", "CONFORMS WITH WARNINGS", "DOES NOT CONFORM"):
-        print(f"  {v:<23} {verdicts.get(v, 0)}")
-    if total_fail:
-        print("most common failures:")
-        for code, n in total_fail.most_common(8):
-            print(f"  {n:>4}  {code}")
-    if total_warn:
-        print("most common warnings:")
-        for code, n in total_warn.most_common(8):
-            print(f"  {n:>4}  {code}")
+    print(scan_totals(rows, missing), end="")
     return EXIT_OK
+
+
+def scan_totals(rows: list[dict[str, Any]], missing: int) -> str:
+    """The totals under a scan (also rebuilt from a saved --json scan by the README test)."""
+    total_fail = Counter(code for r in rows for code in r["fail"])
+    total_warn = Counter(code for r in rows for code in r["warn"])
+    verdicts = Counter(r["verdict"] for r in rows)
+    out = [f"{len(rows)} contract(s) checked, {missing} id(s) not found (destroyed or not yet deployed)"]
+    out += [f"  {v:<23} {verdicts.get(v, 0)}" for v in ("CONFORMS", "CONFORMS WITH WARNINGS", "DOES NOT CONFORM")]
+    if total_fail:
+        out.append("most common failures:")
+        out += [f"  {n:>4}  {code}" for code, n in total_fail.most_common(8)]
+    if total_warn:
+        out.append("most common warnings:")
+        out += [f"  {n:>4}  {code}" for code, n in total_warn.most_common(8)]
+    return "\n".join(out) + "\n"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -234,7 +243,8 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--quiet", "-q", action="store_true", help="hide PASS lines")
     c.set_defaults(func=cmd_check)
 
-    s = sub.add_parser("scan", parents=[common], help="offline checks over a range of contract ids")
+    s = sub.add_parser("scan", parents=[common],
+                       help="manifest and bytecode checks over a range of contract ids (--probe adds the probes)")
     s.add_argument("--ids", required=True, help="e.g. 1-800, or 5,50,300")
     s.add_argument("--tokens", action="store_true", help="only list NEP-17 / NEP-11 tokens")
     s.add_argument("--probe", action="store_true", help="also run the behaviour probes on tokens (slower)")
