@@ -18,8 +18,8 @@ Found by running 0.3.1 on neow3j contracts (Flamingo FUSD, id 293; NeoCompounder
 - The mainnet scan is unchanged by these fixes: the static scan of ids 1-1000 at block ~15,416,138 gives the same
   totals and failure codes as `reports/2026-12-03-2.json` (470 / 131 / 157); 19 contracts, 17 of them neow3j, gain an
   update/destroy INFO.
-- The same 272 tokens scanned with `--probe` (0.3.1 against 0.3.2, block ~15,416,300): 15 tokens returned Integer
-  from `transfer` (6 neow3j, 9 neo3-boa 0.9-0.11) and lose 1 to 5 transfer FAILs each; 2 change verdict, LollipopNFT
+- The same 272 tokens scanned with `--probe` (0.3.1 against 0.3.2, run side by side on 3 December): 15 tokens returned Integer
+  from `transfer` (5 neow3j, 10 neo3-boa 0.9-0.11) and lose 1 to 5 transfer FAILs each; 2 change verdict, LollipopNFT
   (200) and cNEO (312), from DOES NOT CONFORM to CONFORMS WITH WARNINGS. No FAIL was added.
 - Tests: recorded mainnet fixtures for FUSD and cNEO (CLI golden outputs, probe and call-site tests), a tape whose
   transfer returns Integer 2 (still FAIL), and assembled neow3j call sites.
