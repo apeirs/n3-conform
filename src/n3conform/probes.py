@@ -148,6 +148,8 @@ class Prober:
     findings: list[Finding] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     supply: int | None = None  # totalSupply() once read
+    std: str = ""  # the standard being probed
+    int_bool: bool = False  # a transfer returned Integer 0/1 (warned once)
 
     # -- plumbing -----------------------------------------------------------------
     def invoke(self, method: str, args: list[dict[str, Any]], signers: list[dict[str, str]] | None = None) -> Run:
@@ -214,12 +216,32 @@ class Prober:
     def add(self, level: str, code: str, message: str, **detail: Any) -> None:
         self.findings.append(Finding(level, "probe", code, message, detail))
 
+    def truth(self, r: Run, i: int = 0) -> bool | None:
+        """A transfer result as true/false; None for a FAULT or any other value.
+
+        neow3j (and old neo3-boa) return Integer 1/0 from boolean methods. NeoVM treats them as true/false, so the
+        behaviour checks run on them; the type difference is one WARN per contract.
+        """
+        v = r.value(i)
+        if not r.halt or not isinstance(v, int):
+            return None
+        if isinstance(v, bool):
+            return v
+        if v not in (0, 1):
+            return None
+        if not self.int_bool:
+            self.int_bool = True
+            self.add(WARN, "transfer.type", f"transfer returns Integer 0/1 instead of Boolean ({self.std} says "
+                     f"Boolean; NeoVM treats them alike, a caller that compares types does not)")
+        return bool(v)
+
     def has(self, name: str, nparams: int) -> bool:
         return any(m.get("name") == name and len(m.get("parameters") or []) == nparams
                    for m in (self.manifest.get("abi") or {}).get("methods") or [])
 
     # -- shared token basics ------------------------------------------------------
     def basics(self, std: str) -> int | None:
+        self.std = std
         r = self.invoke("symbol", [])
         if not r.halt:
             self.add(FAIL, "symbol.fault", f"symbol() FAULTs: {r.exception}")
@@ -326,11 +348,12 @@ class Prober:
         frm = holder or FRESH_A
         # 1. No witness: the transfer must not be processed and must return false.
         r = self.invoke("transfer", [h160(frm), h160(FRESH_B), integer(1), ANY])
-        if r.halt and r.value() is True:
+        t = self.truth(r)
+        if t is True:
             self.add(FAIL, "transfer.nowitness",
                      f"transfer({_who(frm)} -> probe account, 1) with NO signer returned true: anyone can move "
                      f"anyone's tokens")
-        elif r.halt and r.value() is False:
+        elif t is False:
             self.add(PASS, "transfer.nowitness", "transfer without the sender's witness returns false")
         else:
             self.add(FAIL, "transfer.nowitness", f"transfer without the sender's witness: {_bool_outcome(r)}; NEP-17: "
@@ -342,7 +365,7 @@ class Prober:
         self.notes.append(f"holder used for simulated transfers: {_who(holder)} (balance {bal})")
         # 2. A normal transfer of 1 unit, with supply and balances read before and after in the same simulation.
         r = self.transfer_script(holder, FRESH_B, 1, True)
-        if not (r.halt and r.value(3) is True):
+        if self.truth(r, 3) is not True:
             self.add(FAIL, "transfer.ok", f"transfer(holder -> probe account, 1 unit) signed by the holder: "
                      f"{_bool_outcome(r, 3)}")
         else:
@@ -371,14 +394,15 @@ class Prober:
         for code, to, amount, what in (("transfer.zero", FRESH_B, 0, "amount 0"),
                                        ("transfer.self", holder, 1, "to itself")):
             r = self.invoke("transfer", [h160(holder), h160(to), integer(amount), ANY], [signer(holder)])
-            ok = r.halt and r.value() is True
+            t = self.truth(r)
+            ok = t is True
             ev = r.events(self.contract, "Transfer") if ok else []
             if ok and ev:
                 self.add(PASS, code, f"transfer {what} returns true and emits Transfer")
             elif ok:
                 self.add(FAIL, code, f"transfer {what} returned true but emitted no Transfer event; NEP-17: it MUST "
                          f"fire Transfer \"even if the amount is 0, or from and to are the same address\"")
-            elif r.halt and r.value() is False:
+            elif t is False:
                 self.add(WARN, code, f"transfer {what} signed by the holder returned false; NEP-17 expects it to succeed "
                          f"(\"MUST return true, even if the amount is 0, or from and to are the same address\")")
             else:
@@ -387,7 +411,7 @@ class Prober:
                          f"(only a negative amount or a malformed address may throw)")
         # 4. More than the balance: MUST return false (not FAULT).
         r = self.invoke("transfer", [h160(holder), h160(FRESH_B), integer(bal + 1), ANY], [signer(holder)])
-        if r.halt and r.value() is False:
+        if self.truth(r) is False:
             self.add(PASS, "transfer.insufficient", "transfer of more than the balance returns false")
         else:
             self.add(FAIL, "transfer.insufficient", f"transfer of balance+1 signed by the holder: {_bool_outcome(r)}; "
@@ -396,7 +420,7 @@ class Prober:
         r = self.invoke("transfer", [h160(holder), h160(FRESH_B), integer(-1), ANY], [signer(holder)])
         if not r.halt:
             self.add(PASS, "transfer.negative", "transfer of a negative amount throws")
-        elif r.value() is True:
+        elif self.truth(r) is True:
             self.add(FAIL, "transfer.negative", "transfer of amount -1 returned true: a negative transfer is accepted")
         else:
             self.add(WARN, "transfer.negative", f"transfer of amount -1: {_bool_outcome(r)}; NEP-17 says it SHOULD "
@@ -406,7 +430,7 @@ class Prober:
         if not r.halt and "onNEP17Payment" in (r.exception or ""):
             self.add(PASS, "transfer.callback", "transfer to a contract calls its onNEP17Payment (it FAULTs when the "
                      "receiver has none)")
-        elif r.halt and r.value() is True:
+        elif self.truth(r) is True:
             self.add(FAIL, "transfer.callback", "transfer to a contract without onNEP17Payment (CryptoLib) succeeded: "
                      "the token does not call onNEP17Payment (MUST), so contracts cannot react to or refuse payments")
         else:
@@ -476,10 +500,11 @@ class Prober:
                 self.add(PASS, "properties", "properties(token) returns a Map with \"name\"")
         # transfers
         r = self.invoke("transfer", [h160(FRESH_B), bytearray_(token_id), ANY])
-        if r.halt and r.value() is True:
+        t = self.truth(r)
+        if t is True:
             self.add(FAIL, "transfer.nowitness", "transfer(probe account, token) with NO signer returned true: anyone "
                      "can take anyone's NFT")
-        elif r.halt and r.value() is False:
+        elif t is False:
             self.add(PASS, "transfer.nowitness", "transfer without the owner's witness returns false")
         else:
             self.add(WARN, "transfer.nowitness", f"transfer without the owner's witness: {_bool_outcome(r)}; NEP-11 "
@@ -488,7 +513,7 @@ class Prober:
         r = self.script([("transfer", [hash_to_le(FRESH_B), bytes(token_id), None]),
                          ("ownerOf", [bytes(token_id)]),
                          ("balanceOf", [hash_to_le(FRESH_B)])], [signer(owner)])
-        if not (r.halt and r.value(0) is True):
+        if self.truth(r, 0) is not True:
             self.add(FAIL, "transfer.ok", f"transfer(probe account, token) signed by the owner: {_bool_outcome(r)}")
         else:
             ev = r.events(self.contract, "Transfer")
@@ -507,7 +532,7 @@ class Prober:
         r = self.invoke("transfer", [h160(CRYPTOLIB), bytearray_(token_id), ANY], [signer(owner)])
         if not r.halt and "onNEP11Payment" in (r.exception or ""):
             self.add(PASS, "transfer.callback", "transfer to a contract calls its onNEP11Payment")
-        elif r.halt and r.value() is True:
+        elif self.truth(r) is True:
             self.add(FAIL, "transfer.callback", "transfer to a contract without onNEP11Payment (CryptoLib) succeeded: "
                      "the token does not call onNEP11Payment (MUST)")
         else:
@@ -596,10 +621,11 @@ class Prober:
             return
         self.notes.append(f"co-owner used for simulated transfers: {_who(owner)} (balance {bal})")
         r = self.invoke("transfer", [h160(owner), h160(FRESH_B), integer(1), bytearray_(tok), ANY])
-        if r.halt and r.value() is True:
+        t = self.truth(r)
+        if t is True:
             self.add(FAIL, "transfer.nowitness", "transfer(co-owner -> probe account, 1, token) with NO signer "
                      "returned true: anyone can move anyone's share")
-        elif r.halt and r.value() is False:
+        elif t is False:
             self.add(PASS, "transfer.nowitness", "transfer without the sender's witness returns false")
         else:
             self.add(WARN, "transfer.nowitness", f"transfer without the sender's witness: {_bool_outcome(r)}; NEP-11 "
@@ -613,7 +639,7 @@ class Prober:
         # Stack (bottom to top): to, from, transfer result, to, from, [co-owners after], ownerOf iterator ended.
         r = self.script(reads + [("transfer", [owner_le, to_le, amount, tok, None])] + reads, [signer(owner)],
                         tail=self.collect_code("ownerOf", [tok]))
-        if not (r.halt and r.value(2) is True):
+        if self.truth(r, 2) is not True:
             self.add(FAIL, "transfer.partial", f"transfer(co-owner -> probe account, {amount}, token) signed by the "
                      f"co-owner: {_bool_outcome(r, 2)}")
             return

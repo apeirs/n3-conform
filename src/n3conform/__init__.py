@@ -8,7 +8,7 @@ Library use (no network needed for compiled artifacts):
     implemented_standards(manifest_dict)              # e.g. ["NEP-17", "NEP-29"], to merge into supportedstandards
 """
 
-__version__ = "0.3.1"
+__version__ = "0.3.2"
 
 from .conform import Result, check_artifacts, check_deployed, check_local  # noqa: E402
 from .standards import implemented_standards  # noqa: E402

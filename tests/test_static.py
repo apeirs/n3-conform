@@ -2,7 +2,7 @@
 
 import unittest
 
-from helpers import BOOL, H160, INT, asm, event, manifest, method, replay
+from helpers import BOOL, CNEO, FUSD, H160, INT, asm, event, manifest, method, replay
 
 from n3conform.codec import hash_to_le
 from n3conform.nef import MethodToken, Nef
@@ -12,6 +12,7 @@ from n3conform.vm import emit_contract_call
 
 GAS = "0xd2a4cff31913016155e38e474a2c06d08be276cf"
 STDLIB = "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0"
+NEO = "0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5"
 CM = static.CONTRACT_MANAGEMENT
 OTHER = "0x1111111111111111111111111111111111111111"
 NOTIFY = ("SYSCALL", "System.Runtime.Notify")
@@ -140,6 +141,35 @@ class SafeAndPermissions(unittest.TestCase):
         self.assertEqual(codes(f, FAIL), ["permission.missing"])
 
 
+class ContractCalls(unittest.TestCase):
+    def test_neow3j_call_shape(self):
+        # neow3j: PUSHDATA hash <args array> SWAP PUSH15 SWAP PUSHDATA method SWAP SYSCALL (FUSD update, offset 148)
+        s = asm(("push", hash_to_le(CM)), "LDARG0", "LDARG1", "PUSH2", "NEWARRAY", "DUP", "ROT", "PUSH1", "SWAP",
+                "SETITEM", "DUP", "ROT", "PUSH0", "SWAP", "SETITEM", "SWAP", "PUSH15", "SWAP", ("push", b"update"),
+                "SWAP", ("SYSCALL", "System.Contract.Call"), "RET")
+        f, a = run(s, [method("update", 0, [("nef", "ByteArray"), ("manifest", "String")])])
+        self.assertEqual([(c.contract, c.method) for c in a.method("update").calls], [(CM, "update")])
+        self.assertEqual(codes(f, WARN), ["update.unguarded"])
+
+    def test_hash_through_a_local(self):
+        # cNEO: PUSHDATA GAS STLOC0 SYSCALL ... STLOC1 LDLOC0 LDLOC1 <args> ... SYSCALL Contract.Call
+        s = asm(("INITSLOT", b"\x02\x00"), ("push", hash_to_le(GAS)), "STLOC0",
+                ("SYSCALL", "System.Runtime.GetExecutingScriptHash"), "STLOC1", "LDLOC0", "LDLOC1", "PUSH1", "NEWARRAY",
+                "DUP", "ROT", "PUSH0", "SWAP", "SETITEM", "SWAP", "PUSH15", "SWAP", ("push", b"balanceOf"), "SWAP",
+                ("SYSCALL", "System.Contract.Call"), "RET")
+        _, a = run(s, [method("bal", 0)])
+        self.assertEqual([(c.contract, c.method) for c in a.method("bal").calls], [(GAS, "balanceOf")])
+
+    def test_dynamic_or_joined_values_are_not_resolved(self):
+        call = asm("SWAP", "PUSH15", "SWAP", ("push", b"transfer"), "SWAP", ("SYSCALL", "System.Contract.Call"), "RET")
+        _, a = run(asm("LDARG0", "NEWARRAY0") + call, [method("go", 0)])  # hash is an argument
+        self.assertEqual(a.method("go").calls, [])
+        # hash pushed on one branch only: JMPIF over it joins two paths before the call
+        s = asm("LDARG0", ("JMPIF", bytes([2 + 22])), ("push", hash_to_le(GAS)), "NEWARRAY0") + call
+        _, a = run(s, [method("go", 0)])
+        self.assertEqual(a.method("go").calls, [])
+
+
 class UpdateAndShape(unittest.TestCase):
     def test_update_with_and_without_witness(self):
         upd = emit_contract_call(hash_to_le(CM), "update", [b"n", b"m", None]) + asm("RET")
@@ -205,6 +235,21 @@ class RealContracts(unittest.TestCase):
         self.assertTrue(all(x.level == FAIL for x in f if x.code == "permission.missing"))
         undeclared = {x.detail["event"] for x in f if x.code == "event.undeclared"}
         self.assertEqual(undeclared, {"Update"})
+
+    def test_neow3j_calls_resolved(self):
+        # 0.3.1 resolved none of these: neow3j pushes the hash before the arguments.
+        for fixture, ref, want in (
+            ("fusd_neow3j.json", FUSD, {(CM, "update"), (CM, "destroy"), (CM, "getContract")}),
+            ("cneo_neow3j.json", CNEO, {(CM, "update"), (CM, "destroy"), (CM, "getContract"), (GAS, "balanceOf"),
+                                        (GAS, "transfer"), (NEO, "balanceOf"), (NEO, "transfer")}),
+        ):
+            with self.subTest(fixture):
+                nef, m = self.state(fixture, ref)
+                f, a = static.check(nef, m, lookup=lambda h: None)
+                self.assertEqual({(c.contract, c.method) for mf in a.methods for c in mf.calls}, want)
+                self.assertEqual(codes(f, FAIL), [])
+                self.assertIn("update.guarded", codes(f, INFO))
+                self.assertIn("destroy.guarded", codes(f, INFO))
 
     def test_neogo_contract_is_clean(self):
         nef, m = self.state("neogo_nex_swap.json", 324)

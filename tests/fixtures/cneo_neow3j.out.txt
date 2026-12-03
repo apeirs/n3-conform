@@ -1,0 +1,52 @@
+CompoundingNeo (id 312)  0x38bcb5d4802964e595786d2621dbac9cb6949f6d
+  mainnet at block 15,416,131 · compiled by neow3j-3.19.3 · declares NEP-17 · update counter 1
+  verdict: CONFORMS WITH WARNINGS  (0 fail, 4 warn, 8 info, 15 pass)
+
+Standards (manifest against the NEP interfaces)
+  WARN  NEP-17: event Transfer parameter 0 is named 'arg1', the standard says 'from'
+  WARN  NEP-17: event Transfer parameter 1 is named 'arg2', the standard says 'to'
+  WARN  NEP-17: event Transfer parameter 2 is named 'arg3', the standard says 'amount'
+  INFO  NEP-27 (NEP-17 receiver): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-29 (_deploy callback): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-31 (contract destroy): implemented but not declared in supportedstandards (matches it)
+  PASS  NEP-17: declared, every required method and event matches the standard
+
+Manifest
+  INFO  permissions: may call any method of any contract
+
+NEF
+  INFO  compiled by neow3j-3.19.3, source https://github.com/neocompounder/cneo-contract/blob/main/src/main/java/com/neocompounder/cneo/CompoundingNeo.java
+
+Bytecode (every path from each ABI method)
+  INFO  upgradeable: update/2 can call ContractManagement.update; a witness/caller check (CheckWitness) is on its paths
+  INFO  destroyable: destroy/0 can call ContractManagement.destroy; a witness/caller check (CheckWitness) is on its paths
+  PASS  walked 2241 instructions from 49 ABI method(s); 0 method token(s), 11 distinct syscall(s)
+
+Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
+  INFO  symbol() = 'cNEO' (the standard recommends 3-8 uppercase letters)
+  PASS  decimals() = 8
+  PASS  totalSupply() = 1080658133781
+  PASS  balanceOf(unused account) = 0
+  PASS  balanceOf(19-byte value) throws
+  WARN  transfer returns Integer 0/1 instead of Boolean (NEP-17 says Boolean; NeoVM treats them alike, a caller that compares types does not)
+  PASS  transfer without the sender's witness returns false
+  PASS  transfer of 1 unit returns true and emits exactly Transfer(from, to, 1)
+  PASS  balances move by exactly the amount (+1 / -1)
+  PASS  totalSupply is unchanged by a transfer
+  PASS  transfer amount 0 returns true and emits Transfer
+  PASS  transfer to itself returns true and emits Transfer
+  PASS  transfer of more than the balance returns false
+  PASS  transfer of a negative amount throws
+  PASS  transfer to a contract calls its onNEP17Payment (it FAULTs when the receiver has none)
+
+Calls out (constant targets found in the code)
+  ContractManagement.destroy  <- destroy/0
+  ContractManagement.getContract  <- _deploy/2, compound/1, onNEP17Payment/3, setBneoScriptHash/1 …
+  ContractManagement.update  <- update/2
+  GasToken.balanceOf  <- compound/1, compoundReserves/1, convertToNeo/1, getGasReserves/0 …
+  GasToken.transfer  <- compound/1, convertToNeo/1, withdrawGas/2
+  NeoToken.balanceOf  <- convertToBneo/1, destroy/0, getNeoReserves/0, getReserveRatio/0 …
+  NeoToken.transfer  <- onNEP17Payment/3
+
+Notes
+  - holder used for simulated transfers: NcXQ9V4m3i7bgcDqr6rjR4NFyRaYtTamxX (balance 499166461212)

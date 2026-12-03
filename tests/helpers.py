@@ -21,6 +21,8 @@ PANDA = "0xbff82785912d37e3fd4ac54e789acf210e08829a"  # id 50, C# 3.0.3, declare
 NEP17_THROWS = "0x1302152aa39cbe37048569b17fb50e5756fc54a4"  # id 5, NEP-17 that throws instead of returning false
 GHOST = "0x577a51f7d39162c9de1db12a6b319c848e4c54e5"  # id 7, GhostMarket NFT (neo3-boa)
 LIZARD = "0xa6f144d552cc96103393b9ca4e34cc8fd384f4bf"  # id 334, neo3-boa NFT calling a contract it may not call
+FUSD = "0x1005d400bcc2a56b7352f09e273be3f9933a5fb1"  # id 293, Flamingo FUSD (neow3j 3.19.0), recorded 2026-12-03
+CNEO = "0x38bcb5d4802964e595786d2621dbac9cb6949f6d"  # id 312, NeoCompounder cNEO (neow3j 3.19.3), recorded 2026-12-03
 
 
 def replay(name: str) -> ReplayRpc:

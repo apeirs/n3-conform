@@ -1,6 +1,27 @@
 # Changelog
 
-## Unreleased
+## 0.3.2 (2026-12-03)
+
+Found by running 0.3.1 on neow3j contracts (Flamingo FUSD, id 293; NeoCompounder cNEO, id 312).
+
+- Probes: neow3j compiles `return true` to `PUSH1`, so its tokens return Integer 1/0 from `transfer` (as do the old
+  neo3-boa NFTs such as ALKS). NeoVM treats 1/0 as true/false, so the transfer checks now do too, and the event,
+  balance and supply checks that follow run; the type difference is one WARN `transfer.type` per contract. 0.3.1
+  reported every transfer check as FAIL and skipped the rest: FUSD went from 6 FAIL to 1 (its `data` parameter is
+  an Array), cNEO from 5 FAIL to 0 (CONFORMS WITH WARNINGS), ALKS keeps only its `tokensOf` failures. Any other
+  Integer, or any other type, still FAILs.
+- Bytecode: the target of a `System.Contract.Call` is found by a short walk back over the stack instead of one fixed
+  pattern. neow3j pushes the hash before the arguments (`PUSHDATA hash <args> SWAP PUSH15 SWAP PUSHDATA method SWAP`),
+  and some neow3j and NeoGo code keeps the hash or the arguments in a local; 0.3.1 listed those calls as dynamic.
+  They now count for `upgradeable`/`destroyable` and `permission.missing` and appear under "Calls out". The walk
+  stops where another path joins.
+- The mainnet scan is unchanged by these fixes: the static scan of ids 1-1000 at block ~15,416,138 gives the same
+  totals and failure codes as `reports/2026-12-03-2.json` (470 / 131 / 157); 19 contracts, 17 of them neow3j, gain an
+  update/destroy INFO.
+- Tests: recorded mainnet fixtures for FUSD and cNEO (CLI golden outputs, probe and call-site tests), a tape whose
+  transfer returns Integer 2 (still FAIL), and assembled neow3j call sites.
+
+### Also in 0.3.2 (merged after 0.3.1)
 
 - Monthly mainnet report: `python -m n3conform.monthly` scans ids 1..N (N found by scanning in blocks of 200 until a
   whole block is not deployed), writes `reports/NAME.md` and `.json`, and diffs against the newest earlier report

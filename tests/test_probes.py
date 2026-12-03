@@ -3,7 +3,7 @@
 import base64
 import unittest
 
-from helpers import GAS, GHOST, replay
+from helpers import CNEO, FUSD, GAS, GHOST, replay
 
 from n3conform.conform import check_deployed, resolve
 from n3conform.probes import FRESH_A, FRESH_B, Prober, probe_account
@@ -43,6 +43,36 @@ class Nep17Probes(unittest.TestCase):
         self.assertIn("Insufficient balance.", msg)
         self.assertIn("MUST return false", msg)
         self.assertIn("transfer.ok", probe_codes(res, PASS))
+
+    def test_neow3j_integer_results(self):
+        # neow3j compiles `return true` to PUSH1, so FUSD (id 293) and cNEO (id 312) return Integer 1/0 from transfer.
+        # NeoVM treats that as true/false: one WARN, and every behaviour check runs (0.3.1: 5 FAILs, checks skipped).
+        for fixture, ref in (("fusd_neow3j.json", FUSD), ("cneo_neow3j.json", CNEO)):
+            with self.subTest(fixture):
+                res = check_deployed(replay(fixture), ref)
+                self.assertEqual(probe_codes(res, FAIL), [])
+                self.assertEqual(probe_codes(res, WARN), ["transfer.type"])
+                for code in ("transfer.nowitness", "transfer.ok", "transfer.balances", "transfer.supply",
+                             "transfer.zero", "transfer.self", "transfer.insufficient", "transfer.callback"):
+                    self.assertIn(code, probe_codes(res, PASS))
+
+    def test_other_integer_results_still_fail(self):
+        # The same tape with transfer answering Integer 2: not a Boolean and not 0/1, so each check still FAILs.
+        class Two:
+            def __init__(self):
+                self.inner = replay("fusd_neow3j.json")
+
+            def call(self, method, params=()):
+                res = self.inner.call(method, params)
+                if method == "invokefunction" and params[1] == "transfer" and res.get("state") == "HALT":
+                    res = {**res, "stack": [{"type": "Integer", "value": "2"}]}
+                return res
+
+        res = check_deployed(Two(), FUSD)
+        self.assertEqual(probe_codes(res, FAIL), ["transfer.insufficient", "transfer.nowitness", "transfer.self",
+                                                  "transfer.zero"])
+        msg = next(f.message for f in res.findings if f.code == "transfer.nowitness")
+        self.assertIn("returned Integer 2, not the Boolean", msg)
 
     def test_holder_found_on_neo_go_nodes(self):
         # neo-go 0.124 (every mainnet seed since 2026-12) rejects an integer findstorage start with "illegal base64";
@@ -112,12 +142,14 @@ class Nep11Probes(unittest.TestCase):
         self.assertIn("[key, value] pairs, not token ids", msg)
         self.assertIn("0x414343fa814ee297b4860ab9d9397af20886f8db59b98f01", msg)
 
-    def test_integer_transfer_result_is_named(self):
-        # ALKS returns Integer 1/0 from transfer where NEP-11 returns a Boolean; 0.3.0 printed a bare "returned 1".
+    def test_integer_transfer_result_is_one_warning(self):
+        # ALKS returns Integer 1/0 from transfer where NEP-11 returns a Boolean: one WARN, then the transfer checks
+        # run on the value (0.3.1 reported a FAIL and a WARN and skipped the event and owner checks).
         res = check_deployed(replay("alks_tokensof_pairs.json"), "95")
-        msg = {f.code: f.message for f in res.findings}
-        self.assertIn("returned Integer 1, not the Boolean", msg["transfer.ok"])
-        self.assertIn("returned Integer 0, not the Boolean", msg["transfer.nowitness"])
+        self.assertEqual([f.code for f in res.findings if f.code == "transfer.type"], ["transfer.type"])
+        self.assertIn("NEP-11 says Boolean", next(f.message for f in res.findings if f.code == "transfer.type"))
+        for code in ("transfer.nowitness", "transfer.ok", "transfer.owner"):
+            self.assertIn(code, probe_codes(res, PASS))
 
     def test_empty_tokens_iterator(self):
         res = check_deployed(replay("lizard_nft.json"), "334")

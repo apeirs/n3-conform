@@ -1,6 +1,6 @@
 ALKS (id 95)  0x9fa5ffe173dcd8c55dd51ed9720e0d1c9553442c
   mainnet at block 15,410,835 · compiled by neo3-boa by COZ-0.10.1.0 · declares NEP-11 · update counter 2
-  verdict: DOES NOT CONFORM  (12 fail, 2 warn, 10 info, 9 pass)
+  verdict: DOES NOT CONFORM  (11 fail, 2 warn, 10 info, 12 pass)
 
 Standards (manifest against the NEP interfaces)
   FAIL  NEP-11: decimals/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
@@ -41,8 +41,10 @@ Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
   FAIL  ownerOf rejects the ids tokensOf(NikX2CcMMRQHYu43XsG1dYQuyEZx6VGbbT) yields (it yields [key, value] pairs, not token ids), e.g. 0x414343fa814ee297b4860ab9d9397af20886f8db59b98f01: FAULT (at instruction 1741 (ASSERT): ASSERT failed); NEP-11 says tokensOf yields the owner's token ids
   WARN  1 of the 1 id(s) tokensOf(owner) yields (it yields [key, value] pairs, not token ids) never appear in tokens(), e.g. 0x414343fa814ee297b4860ab9d9397af20886f8db59b98f01; both should yield the same token ids, or indexers that enumerate one miss tokens in the other
   PASS  properties(token) returns a Map with "name"
-  WARN  transfer without the owner's witness: HALT, returned Integer 0, not the Boolean the standard's transfer returns; NEP-11 says it SHOULD return false
-  FAIL  transfer(probe account, token) signed by the owner: HALT, returned Integer 1, not the Boolean the standard's transfer returns
+  WARN  transfer returns Integer 0/1 instead of Boolean (NEP-11 says Boolean; NeoVM treats them alike, a caller that compares types does not)
+  PASS  transfer without the owner's witness returns false
+  PASS  transfer by the owner returns true and emits exactly Transfer(owner, to, 1, tokenId)
+  PASS  after the transfer ownerOf = receiver and balanceOf(receiver) = 1
   PASS  transfer to a contract calls its onNEP11Payment
 
 Calls out (constant targets found in the code)

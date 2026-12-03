@@ -203,18 +203,88 @@ def _count_appends(instrs: list[Instr], j: int) -> int | None:
     return None
 
 
-def _const_call(instrs: list[Instr], i: int) -> Call | None:
-    """`<args> PUSH flags PUSHDATA method PUSHDATA hash SYSCALL System.Contract.Call`."""
-    if i < 2:
-        return None
-    h, m = instrs[i - 1], instrs[i - 2]
-    if not (h.name.startswith("PUSHDATA") and len(h.operand) == 20 and m.name.startswith("PUSHDATA")):
+# Stack effects for the walk back from a Contract.Call: name -> (items popped, items pushed). Each pushed item is the
+# position (0 = top) it held before the instruction, or None for a new value. Anything else ends the walk.
+_STACK: dict[str, tuple[int, tuple[int | None, ...]]] = {
+    "NOP": (0, ()), "SWAP": (2, (1, 0)), "DUP": (1, (0, 0)), "OVER": (2, (1, 0, 1)), "TUCK": (2, (0, 1, 0)),
+    "NIP": (2, (0,)), "ROT": (3, (2, 0, 1)), "REVERSE3": (3, (2, 1, 0)), "REVERSE4": (4, (3, 2, 1, 0)),
+    **dict.fromkeys("PUSH PUSHINT PUSHDATA PUSHT PUSHF PUSHNULL PUSHM PUSHA LDSFLD LDLOC LDARG NEWARRAY0 NEWSTRUCT0 "
+                    "NEWMAP".split(), (0, (None,))),
+    **dict.fromkeys("DROP STSFLD STLOC STARG".split(), (1, ())),
+    **dict.fromkeys("CONVERT ISNULL ISTYPE NOT NZ SIZE NEGATE ABS INC DEC SIGN INVERT KEYS VALUES NEWARRAY NEWARRAY_T "
+                    "NEWSTRUCT NEWBUFFER".split(), (1, (None,))),
+    **dict.fromkeys("ADD SUB MUL DIV MOD POW SHL SHR AND OR XOR BOOLAND BOOLOR EQUAL NOTEQUAL NUMEQUAL NUMNOTEQUAL "
+                    "LT LE GT GE MIN MAX CAT LEFT RIGHT PICKITEM HASKEY".split(), (2, (None,))),
+    **dict.fromkeys("APPEND REMOVE".split(), (2, ())),
+    "SETITEM": (3, ()), "SUBSTR": (3, (None,)), "WITHIN": (3, (None,)),
+}
+
+
+def _const_call(instrs: list[Instr], i: int, targets: set[int] = frozenset()) -> Call | None:
+    """A System.Contract.Call whose hash and method are constants.
+
+    Walks back from the syscall over straight-line code, tracking where the top two stack items (hash, method)
+    were pushed, and through local variables (LDLOC back to its STLOC). That covers `<args> PUSH15 PUSHDATA method
+    PUSHDATA hash` (C#, NeoGo) as well as neow3j's `PUSHDATA hash <args> SWAP PUSH15 SWAP PUSHDATA method SWAP`.
+    `targets`: offsets other code jumps to.
+    """
+    # where the hash and the method are (a stack position, or ("loc", n) for local n); their constant once found
+    pos: list[Any] = [0, 1]
+    val: list[Any] = [None, None]
+    for j in range(i - 1, max(i - 65, -1), -1):
+        if instrs[j + 1].offset in targets:
+            return None  # another path joins here
+        ins = instrs[j]
+        eff = _STACK.get(ins.name) or _STACK.get(ins.name.rstrip("0123456789"))
+        if ins.name in ("PACK", "PACKSTRUCT") and j > 0:
+            try:
+                n = instrs[j - 1].push_value()
+            except ValueError:
+                return None
+            eff = (n + 1, (None,)) if isinstance(n, int) and not isinstance(n, bool) else None
+        if eff is None and any(v is None and not isinstance(p, tuple) for p, v in zip(pos, val)):
+            return None  # only a value held in a local can be followed past an instruction not in _STACK
+        pops, out = eff or (0, ())
+        for k in (0, 1):
+            if val[k] is not None:
+                continue
+            if isinstance(pos[k], tuple):
+                if ins.name.startswith("STLOC") and ("loc", _slot(ins)) == pos[k]:
+                    pos[k] = 0
+            elif pos[k] >= len(out):
+                pos[k] += pops - len(out)
+            elif out[pos[k]] is not None:
+                pos[k] = out[pos[k]]
+            elif ins.name.startswith("LDLOC"):
+                pos[k] = ("loc", _slot(ins))
+            elif ins.name.startswith("PUSHDATA"):
+                val[k] = ins.push_value()
+            else:
+                return None  # not a constant
+        if None not in val:
+            break
+    h, m = val
+    if h is None or m is None or len(h) != 20:
         return None
     try:
-        method = m.operand.decode("utf-8")
+        method = m.decode("utf-8")
     except UnicodeDecodeError:
         return None
-    return Call(le_to_hash(h.operand), method, f"Contract.Call at {instrs[i].offset}", instrs[i].offset)
+    return Call(le_to_hash(h), method, f"Contract.Call at {instrs[i].offset}", instrs[i].offset)
+
+
+def _slot(ins: Instr) -> int:
+    """The local variable index of an LDLOC/STLOC (LDLOC0..6, or LDLOC with an operand)."""
+    return ins.operand[0] if ins.operand else int(ins.name[5:])
+
+
+def _jump_targets(instrs: list[Instr]) -> set[int]:
+    out = {t for ins in instrs if (t := ins.jump_target()) is not None}
+    for ins in instrs:
+        if ins.name in ("TRY", "TRY_L"):
+            half = len(ins.operand) // 2
+            out |= {ins.offset + int.from_bytes(p, "little", signed=True) for p in (ins.operand[:half], ins.operand[half:])}
+    return out
 
 
 def analyse(nef: Nef, manifest: dict[str, Any]) -> Analysis:
@@ -223,6 +293,7 @@ def analyse(nef: Nef, manifest: dict[str, Any]) -> Analysis:
     except DisassemblyError as exc:
         return Analysis([], [], str(exc))
     at = {ins.offset: k for k, ins in enumerate(instrs)}
+    targets = _jump_targets(instrs)
     methods: list[MethodFacts] = []
     for m in (manifest.get("abi") or {}).get("methods") or []:
         mf = MethodFacts(m.get("name", "?"), len(m.get("parameters") or []), int(m.get("offset", -1)), bool(m.get("safe")))
@@ -243,7 +314,7 @@ def analyse(nef: Nef, manifest: dict[str, Any]) -> Analysis:
                 if sc == "System.Runtime.Notify":
                     mf.notifies.append(_notify_at(instrs, k))
                 elif sc == "System.Contract.Call":
-                    c = _const_call(instrs, k)
+                    c = _const_call(instrs, k, targets)
                     if c:
                         mf.calls.append(c)
             elif ins.name == "CALLT":

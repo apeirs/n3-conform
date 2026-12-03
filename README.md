@@ -237,7 +237,7 @@ Exit code 1 stops the pipeline.
 ### As a GitHub Action
 
 ```yaml
-- uses: apeirs/n3-conform@v0.3.1
+- uses: apeirs/n3-conform@v0.3.2
   with:
     nef: bin/sc/Token.nef
     manifest: bin/sc/Token.manifest.json
@@ -302,6 +302,8 @@ standard's parameter names will not.
 [`examples/neow3j/`](examples/neow3j) is a NEP-17 token built with the neow3j 3.25.1 Gradle plugin; CI compiles it
 (`gradle neow3jCompile`), requires `CONFORMS` with `--strict`, and requires a copy whose `balanceOf` lacks `@Safe` to
 be refused. Name event parameters with `@EventParameterNames`, or neow3j writes `arg1`… and the gate warns.
+neow3j compiles `return true` to `PUSH1`, so a deployed neow3j token returns Integer 1/0 from `transfer`: `check <hash>`
+reports that once as WARN `transfer.type` and runs the transfer checks on the value (FUSD and cNEO on mainnet).
 
 ### After deploy
 
@@ -329,6 +331,7 @@ output, so CI can allow-list a known one. The NFT iterator, divisible NEP-11 and
 | `balanceof.token` | FAIL / WARN | divisible NFTs: `balanceOf(co-owner, id)` is above 0 (FAIL if not), and `balanceOf(unused account, id)` is 0 (WARN if not) |
 | `tokensof` | FAIL | `tokensOf(co-owner)` yields at least one token (also run for non-divisible NFTs) |
 | `transfer.nowitness` | FAIL / WARN | a transfer without the sender's witness returns `false`; FAIL if it returns `true`, WARN if it FAULTs |
+| `transfer.type` | WARN | `transfer` returns a Boolean. Integer 1/0 (neow3j, old neo3-boa) counts as true/false for the other transfer checks, as in NeoVM, and is warned once |
 | `transfer.partial` | FAIL | divisible NFTs: a co-owner's `transfer(from, to, 1, id, null)` returns `true` and emits exactly one `Transfer(from, to, 1, id)` |
 | `transfer.partial.deltas` | FAIL | after it, `balanceOf(to, id)` rose by exactly 1 and `balanceOf(from, id)` fell by exactly 1 |
 | `transfer.partial.owners` | FAIL | after it, `ownerOf(id)` lists the receiver, and lists the sender only while the sender still holds a share |
@@ -373,7 +376,7 @@ PYTHONPATH=src:tests python -m unittest discover -s tests -t . -v      # offline
 N3_LIVE=1 PYTHONPATH=src:tests python -m unittest tests.test_live -v   # live mainnet and testnet
 ```
 
-`tests/fixtures/` holds the recorded RPC answers for eleven mainnet contracts, three testnet contracts and a
+`tests/fixtures/` holds the recorded RPC answers for thirteen mainnet contracts, three testnet contracts and a
 60-id scan, plus a token compiled by neo-mamba, together with the expected text output. Mainnet has no divisible
 NEP-11 with a minted token and no NEP-24 contract that breaks the royalty shape, so those paths are recorded on
 testnet: NeoFS Object NFT (divisible, passes), ForeL∞K `0x4569e0…` (divisible, `ownerOf` yields no co-owner) and
