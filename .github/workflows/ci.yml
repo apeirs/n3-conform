@@ -102,6 +102,48 @@ jobs:
           python gate.py broken_token.py > broken.txt
           test $? -eq 1 && grep -q "decimals/0 is not marked safe" broken.txt
 
+  neow3j:
+    name: neow3j (Java) compiler -> n3-conform gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install .
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "8.14.3"
+          cache-provider: basic
+      - name: compile the example token with neow3j 3.25.1 and gate it
+        working-directory: examples/neow3j
+        run: |
+          gradle --no-daemon neow3jCompile
+          n3-conform check --nef build/neow3j/Neow3jToken.nef --manifest build/neow3j/Neow3jToken.manifest.json --strict | tee report.txt
+          grep -q "verdict: CONFORMS " report.txt
+      - name: a token whose balanceOf is not safe is refused
+        run: |
+          mkdir "$RUNNER_TEMP/broken"
+          cp -r examples/neow3j/build.gradle examples/neow3j/settings.gradle examples/neow3j/src "$RUNNER_TEMP/broken/"
+          cd "$RUNNER_TEMP/broken"
+          python - <<'PY'
+          p = "src/main/java/example/Neow3jToken.java"
+          src = open(p).read()
+          broken = src.replace("    @Safe\n    public static int balanceOf", "    public static int balanceOf")
+          assert broken != src
+          open(p, "w").write(broken)
+          PY
+          gradle --no-daemon neow3jCompile
+          set +e
+          n3-conform check --nef build/neow3j/Neow3jToken.nef --manifest build/neow3j/Neow3jToken.manifest.json > broken.txt
+          code=$?
+          cat broken.txt
+          test $code -eq 1 && grep -q "verdict: DOES NOT CONFORM" broken.txt && grep -q "balanceOf/1 is not marked safe" broken.txt
+
   live:
     name: live tests (public mainnet and testnet RPC)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

@@ -1,0 +1,20 @@
+plugins {
+    id 'java'
+    id 'io.neow3j.gradle-plugin' version '3.25.1'
+}
+
+// The neow3j compiler only supports Java 8 bytecode.
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'io.neow3j:devpack:3.25.1'
+}
+
+neow3jCompiler {
+    className = 'example.Neow3jToken'
+}

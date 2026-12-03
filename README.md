@@ -292,6 +292,12 @@ The warning is real for every neo-mamba token today: `@event` can rename a param
 so `transfer` ships with `from_` in its ABI. Calls still work (arguments are positional); tools that match the
 standard's parameter names will not.
 
+### With neow3j (Java)
+
+[`examples/neow3j/`](examples/neow3j) is a NEP-17 token built with the neow3j 3.25.1 Gradle plugin; CI compiles it
+(`gradle neow3jCompile`), requires `CONFORMS` with `--strict`, and requires a copy whose `balanceOf` lacks `@Safe` to
+be refused. Name event parameters with `@EventParameterNames`, or neow3j writes `arg1`… and the gate warns.
+
 ### After deploy
 
 The behaviour probes need a deployed contract. Run `check <hash> --network testnet` after a testnet deploy.

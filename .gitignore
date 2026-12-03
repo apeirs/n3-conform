@@ -6,3 +6,4 @@ dist/
 venv/
 examples/**/*.nef
 examples/**/*.manifest.json
+.gradle/
