@@ -136,17 +136,12 @@ def _parse_ids(spec: str) -> list[int]:
     return ids
 
 
-def cmd_scan(args: argparse.Namespace) -> int:
-    """Manifest and bytecode checks (probes with --probe) over a range of contract ids, one line each plus totals."""
-    rpc = _rpc(args)
-    try:
-        ids = _parse_ids(args.ids)
-    except ValueError:
-        print(f"error: bad --ids {args.ids!r} (use e.g. 1-800 or 5,50,300)", file=sys.stderr)
-        return EXIT_ERROR
+def scan_ids(rpc: Any, ids: list[int], tokens: bool = False, probe: bool = False,
+             lookup: Any = None) -> tuple[list[dict[str, Any]], int]:
+    """One row per deployed contract among `ids`, and how many ids are not deployed. A node error raises RpcError."""
     rows: list[dict[str, Any]] = []
     missing = 0
-    lookup = manifest_lookup(rpc)
+    lookup = lookup or manifest_lookup(rpc)
     try:
         for start in range(0, len(ids), 40):
             chunk = ids[start : start + 40]
@@ -159,10 +154,10 @@ def cmd_scan(args: argparse.Namespace) -> int:
                     continue
                 manifest = st["manifest"]
                 nef = Nef.from_json(st["nef"])
-                findings, tokens, _calls = analyse_state(nef, manifest, lookup=lookup)
-                if args.tokens and not tokens:
+                findings, toks, _calls = analyse_state(nef, manifest, lookup=lookup)
+                if tokens and not toks:
                     continue
-                if args.probe and tokens:  # a node error stops the scan (exit 2), never a probe-less verdict
+                if probe and toks:  # a node error stops the scan (exit 2), never a probe-less verdict
                     if sys.stderr.isatty():
                         done = start + chunk.index(cid) + 1
                         print(f"\rprobing id {cid} ({done}/{len(ids)})", end="", file=sys.stderr, flush=True)
@@ -170,26 +165,42 @@ def cmd_scan(args: argparse.Namespace) -> int:
                 rows.append({
                     "id": cid, "hash": st.get("hash"), "name": manifest.get("name"),
                     "compiler": nef.compiler, "supportedstandards": manifest.get("supportedstandards") or [],
-                    "tokens": tokens, "verdict": verdict(findings), "counts": counts(findings),
+                    "tokens": toks, "verdict": verdict(findings), "counts": counts(findings),
                     "fail": sorted({f.code for f in findings if f.level == FAIL}),
                     "warn": sorted({f.code for f in findings if f.level == WARN}),
                     "first_fail": next((f.message for f in sorted(findings, key=sort_key) if f.level == FAIL), None),
                 })
+    finally:
+        if probe and sys.stderr.isatty():
+            print("\r\033[K", end="", file=sys.stderr)  # clear the progress line
+    return rows, missing
+
+
+def scan_doc(network: str, ids: str, rows: list[dict[str, Any]], missing: int) -> dict[str, Any]:
+    """The `scan --json` document."""
+    return {"tool": f"n3-conform {__version__}", "network": network, "ids": ids, "missing": missing,
+            "contracts": rows, "verdicts": Counter(r["verdict"] for r in rows),
+            "fail_codes": Counter(code for r in rows for code in r["fail"]),
+            "warn_codes": Counter(code for r in rows for code in r["warn"])}
+
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    """Manifest and bytecode checks (probes with --probe) over a range of contract ids, one line each plus totals."""
+    rpc = _rpc(args)
+    try:
+        ids = _parse_ids(args.ids)
+    except ValueError:
+        print(f"error: bad --ids {args.ids!r} (use e.g. 1-800 or 5,50,300)", file=sys.stderr)
+        return EXIT_ERROR
+    try:
+        rows, missing = scan_ids(rpc, ids, args.tokens, args.probe)
     except RpcError as exc:
         print(f"error: {exc}", file=sys.stderr)
         _save(rpc, args)
         return EXIT_ERROR
-    finally:
-        if args.probe and sys.stderr.isatty():
-            print("\r\033[K", end="", file=sys.stderr)  # clear the progress line
     _save(rpc, args)
-    total_fail = Counter(code for r in rows for code in r["fail"])
-    total_warn = Counter(code for r in rows for code in r["warn"])
-    verdicts = Counter(r["verdict"] for r in rows)
     if args.json:
-        json.dump({"tool": f"n3-conform {__version__}", "network": args.network, "ids": args.ids, "missing": missing,
-                   "contracts": rows, "verdicts": verdicts, "fail_codes": total_fail, "warn_codes": total_warn},
-                  sys.stdout, indent=2)
+        json.dump(scan_doc(args.network, args.ids, rows, missing), sys.stdout, indent=2)
         sys.stdout.write("\n")
         return EXIT_OK
     print(f"{'id':>5}  {'name':<28} {'standards':<16} {'verdict':<23} first failure")

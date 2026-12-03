@@ -1,0 +1,39 @@
+name: monthly-report
+
+on:
+  schedule:
+    - cron: "17 6 1 * *"  # 06:17 UTC on the 1st of each month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monthly-report
+
+jobs:
+  report:
+    name: scan mainnet, commit reports/
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: scan every deployed contract and diff with the previous report
+        # A node error or a partial scan exits 2 here and nothing is committed.
+        # Scheduled runs write reports/YYYY-MM, manual runs reports/YYYY-MM-DD (-2, -3 ... on a repeat).
+        run: |
+          name=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then name="--name $(date -u +%Y-%m)"; fi
+          PYTHONPATH=src python -m n3conform.monthly --dir reports $name > "$RUNNER_TEMP/summary.txt"
+          cat "$RUNNER_TEMP/summary.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898237+github-actions[bot]@users.noreply.github.com"
+          git add reports
+          git commit -m "reports: $(cat "$RUNNER_TEMP/summary.txt")"
+          git pull --rebase origin main
+          git push origin HEAD:main

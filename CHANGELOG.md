@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Monthly mainnet report: `python -m n3conform.monthly` scans ids 1..N (N found by scanning in blocks of 200 until a
+  whole block is not deployed), writes `reports/NAME.md` and `.json`, and diffs against the newest earlier report
+  (new, fixed, regressed, gone). A node error, or fewer than 90% of the previous report's contracts, writes nothing
+  and exits 2. `.github/workflows/monthly-report.yml` runs it on the 1st of each month and commits the result.
+- `cli.scan_ids()` and `cli.scan_doc()`: the `scan` loop and its JSON document, shared with the monthly report.
+
 ## 0.3.1 (2026-12-03)
 
 Found by running every README example live on mainnet with a fresh install of 0.3.0.

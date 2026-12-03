@@ -86,6 +86,11 @@ That scan covers 272 NEP-17/NEP-11 tokens. 152 of them have at least one hard fa
 warning at all. The counts move as contracts are deployed, updated or destroyed (on 29 November, 160 contracts did
 not conform), so a re-run shows the chain as it is that day. The scan takes about 20 seconds.
 
+The [monthly-report workflow](.github/workflows/monthly-report.yml) repeats this scan on the 1st of each month and
+commits `reports/YYYY-MM.md` with its raw `.json`, diffed against the previous report (new, fixed, regressed, gone).
+Manual runs (`workflow_dispatch`, or `python -m n3conform.monthly` locally) write `reports/YYYY-MM-DD` instead, with
+`-2`, `-3` for repeats; a report is never overwritten, and a node error commits nothing.
+
 ## Output (real, mainnet, 2026-11-29)
 
 ### A NEP-17 token that throws where it must return false
