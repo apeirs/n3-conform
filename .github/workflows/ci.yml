@@ -201,6 +201,71 @@ jobs:
           cat broken.txt
           test $code -eq 1 && grep -q "verdict: DOES NOT CONFORM" broken.txt && grep -q "balanceOf/1 is not marked safe" broken.txt
 
+  nccs:
+    name: nccs (C#) compiler -> n3-conform gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install .
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.404"
+      - name: install nccs 3.11.3
+        run: |
+          dotnet tool install --global Neo.Compiler.CSharp --version 3.11.3
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+      - name: compile the example token with nccs 3.11.3 and gate it
+        working-directory: examples/nccs
+        run: |
+          nccs NccsToken.csproj -o .
+          n3-conform check --nef NccsToken.nef --manifest NccsToken.manifest.json | tee report.txt
+          grep -q "verdict: CONFORMS WITH WARNINGS" report.txt
+          grep -q "balanceOf/1 parameter 0 is named 'owner', the standard says 'account'" report.txt
+      - name: the example token deploys and transfers on a neo-go test node
+        working-directory: examples/nccs
+        run: |
+          python -m pip install PyYAML "neo-go-node==0.120.0" "neo-mamba @ git+https://github.com/CityOfZion/neo-mamba@dbdd4fa32148327371513784270a234733fbc27e"
+          python test_deploy.py
+      - name: a token that notifies an undeclared event is refused
+        run: |
+          mkdir "$RUNNER_TEMP/unsafe" "$RUNNER_TEMP/broken"
+          cp examples/nccs/NccsToken.cs examples/nccs/NccsToken.csproj "$RUNNER_TEMP/unsafe/"
+          cp examples/nccs/NccsToken.cs examples/nccs/NccsToken.csproj "$RUNNER_TEMP/broken/"
+          set +e
+          # nccs refuses a symbol without [Safe] itself, even with [SupportedStandards] removed ...
+          cd "$RUNNER_TEMP/unsafe"
+          sed -i -e 's/Symbol { \[Safe\] get/Symbol { get/' -e '/SupportedStandards/d' NccsToken.cs
+          grep -q "Symbol { get" NccsToken.cs && ! grep -q SupportedStandards NccsToken.cs || exit 1
+          nccs NccsToken.csproj -o . > nccs.txt 2>&1
+          code=$?
+          cat nccs.txt
+          test $code -ne 0 && grep -q "NC3006" nccs.txt || exit 1
+          # ... but compiles a Runtime.Notify of an event the manifest does not declare; n3-conform refuses it
+          cd "$RUNNER_TEMP/broken"
+          python - <<'PY' || exit 1
+          p = "NccsToken.cs"
+          src = open(p).read()
+          broken = src.replace(
+              "            Mint(owner, 1_000_000_00);\n",
+              "            Mint(owner, 1_000_000_00);\n            Notify(\"Minted\", new object[] { owner });\n",
+          ).replace(
+              "        public override byte Decimals { [Safe] get => 2; }\n",
+              "        public override byte Decimals { [Safe] get => 2; }\n\n"
+              "        [Syscall(\"System.Runtime.Notify\")]\n"
+              "        static extern void Notify(string eventName, object[] state);\n",
+          )
+          assert broken.count("Notify") == 3
+          open(p, "w").write(broken)
+          PY
+          nccs NccsToken.csproj -o . || exit 1
+          n3-conform check --nef NccsToken.nef --manifest NccsToken.manifest.json > broken.txt
+          code=$?
+          cat broken.txt
+          test $code -eq 1 && grep -q "verdict: DOES NOT CONFORM" broken.txt && grep -q "'Minted' is not declared in the manifest" broken.txt
+
   live:
     name: live tests (public mainnet and testnet RPC)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

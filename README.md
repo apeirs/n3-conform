@@ -314,6 +314,18 @@ missing from `safemethods` to be refused. NeoGo rejects that copy itself while t
 `supportedstandards` is dropped it compiles it without a word, and the gate still fails it (`balanceOf/1 is not
 marked safe`).
 
+### With nccs (C#)
+
+[`examples/nccs/`](examples/nccs) is a NEP-17 token on `Nep17Token`, compiled by nccs 3.11.3 (`dotnet tool install
+--global Neo.Compiler.CSharp --version 3.11.3`, then `nccs NccsToken.csproj -o .`) against Neo.SmartContract.Framework
+3.11.3. CI requires `CONFORMS WITH WARNINGS`, deploys the `.nef` on a neo-go test node and transfers
+(`test_deploy.py`, neo-mamba's `sctesting`), and requires a copy that notifies an undeclared event to be refused. nccs
+itself rejects a NEP-17 method without `[Safe]` (NC3006; `Nep17Token` declares NEP-17, so dropping
+`[SupportedStandards]` does not get past it) and a `[Safe]` method that writes storage (NC3011), but it compiles a
+`Runtime.Notify` of an event the manifest does not declare; the gate fails it (`'Minted' is not declared in the
+manifest`, a FAULT since Basilisk). The warning is real for every token built on the framework's `Nep17Token`: its
+`balanceOf` parameter is named `owner`, the standard says `account`.
+
 ### After deploy
 
 The behaviour probes need a deployed contract. Run `check <hash> --network testnet` after a testnet deploy.

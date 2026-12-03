@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- pin it to the nccs version that compiles it (Neo.Compiler.CSharp 3.11.3 in CI) -->
+    <PackageReference Include="Neo.SmartContract.Framework" Version="3.11.3" />
+  </ItemGroup>
+
+</Project>

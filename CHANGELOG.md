@@ -6,6 +6,12 @@
   (checksum pinned, Go 1.26). The `neo-go` job requires `--strict` CONFORMS, deploys the `.nef` on a neotest chain
   and transfers, and requires a copy without `balanceOf` in `safemethods` to be refused: NeoGo itself refuses it
   while NEP-17 is declared, and n3-conform refuses it once the declaration is removed and NeoGo compiles it.
+- CI: nccs (C#) compiler gate. `examples/nccs` is a NEP-17 token on the framework's `Nep17Token`, compiled by
+  nccs 3.11.3 (the `Neo.Compiler.CSharp` dotnet tool, .NET SDK 10.0.404) with Neo.SmartContract.Framework pinned to
+  3.11.3. The `nccs` job requires CONFORMS WITH WARNINGS (`balanceOf` parameter `owner`, the standard says
+  `account`; it comes from `Nep17Token`), deploys the `.nef` on a neo-go test node and transfers, and requires a
+  copy whose `_deploy` notifies an undeclared event to be refused (exit 1, DOES NOT CONFORM). nccs itself refuses
+  a copy whose `symbol` lacks `[Safe]` (NC3006), even without `[SupportedStandards]`: `Nep17Token` declares NEP-17.
 
 ## 0.3.2 (2026-12-03)
 

@@ -7,3 +7,5 @@ venv/
 examples/**/*.nef
 examples/**/*.manifest.json
 .gradle/
+examples/**/obj/
+examples/**/bin/
