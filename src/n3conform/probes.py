@@ -259,10 +259,10 @@ class Prober:
         if self.holder:
             return self.holder, self.balance(self.holder)
         cands: list[str] = []
-        start = 0
-        for _page in range(3):
+        start = None  # page 1 sends no start; later pages send back the node's "next" as given (C#: an index,
+        for _page in range(3):  # neo-go 0.124+: a base64 key, and an integer start is rejected as "illegal base64")
             try:
-                res = self.rpc.call("findstorage", [self.contract, "", start])
+                res = self.rpc.call("findstorage", [self.contract, ""] + ([] if start is None else [start]))
             except RpcError as exc:
                 self.notes.append(f"findstorage not available on this node ({exc}); pass --holder to run transfer probes")
                 break
@@ -274,7 +274,9 @@ class Prober:
                         cands.append(h)
             if not res.get("truncated"):
                 break
-            start = int(res.get("next") or 0)
+            start = res.get("next")
+            if start in (None, ""):
+                break
         cands = cands[:120]
         if not cands:
             return None, 0
@@ -455,7 +457,7 @@ class Prober:
                      f"{tr.outcome()}")
         else:
             self.add(PASS, "tokensof", "tokensOf(owner) yields at least one token")
-            self.iterators(owner, owned)
+            self.iterators(owner, owned, any(isinstance(v, list) for v in tr.value(0)))
         if self.has("properties", 1):
             res = self.rpc.call("invokefunction", [self.contract, "properties", [bytearray_(token_id)]])
             p = _run(res)
@@ -508,16 +510,21 @@ class Prober:
             self.add(WARN, "transfer.callback", f"transfer to a contract without onNEP11Payment: {r.outcome()}")
         return self.findings
 
-    def iterators(self, owner: str, owned: list[Any]) -> None:
-        """tokensOf(owner) against ownerOf (non-divisible) and against tokens()."""
+    def iterators(self, owner: str, owned: list[Any], pairs: bool = False) -> None:
+        """tokensOf(owner) against ownerOf (non-divisible) and against tokens().
+
+        `pairs`: tokensOf yielded [key, value] structs; their first item is what is checked.
+        """
         ids = [bytes(t) for t in owned if isinstance(t, (bytes, bytearray))]
         if not ids:
             return
+        why = " (it yields [key, value] pairs, not token ids)" if pairs else ""
         if not self.has("balanceOf", 2):
             r = self.script([("ownerOf", [t]) for t in ids])
             bad = [(t, v) for t, v in zip(ids, r.stack) if v != hash_to_le(owner)] if r.halt else []
             if not r.halt:
-                self.add(FAIL, "tokensof.ownerof", f"ownerOf of the tokens tokensOf(owner) yields: {r.outcome()}")
+                self.add(FAIL, "tokensof.ownerof", f"ownerOf rejects the ids tokensOf({_who(owner)}) yields{why}, e.g. "
+                         f"{_show(ids[0])}: {r.outcome()}; NEP-11 says tokensOf yields the owner's token ids")
             elif bad:
                 self.add(FAIL, "tokensof.ownerof", f"tokensOf({_who(owner)}) yields {len(bad)} of {len(ids)} token(s) "
                          f"that ownerOf gives to another account, e.g. ownerOf({_show(bad[0][0])}) = "
@@ -534,9 +541,9 @@ class Prober:
         missing = [b64d((kv.get("key") or {}).get("value") or "") for kv in raw if isinstance(kv, dict)] \
             if isinstance(raw, list) else []
         if missing:
-            self.add(WARN, "tokensof.subset", f"{len(missing)} of the {len(ids)} token(s) tokensOf(owner) yields never "
-                     f"appear in tokens(), e.g. {_show(missing[0])}; NEP-11 says tokens() returns every token minted, so "
-                     f"indexers that enumerate it miss them")
+            self.add(WARN, "tokensof.subset", f"{len(missing)} of the {len(ids)} id(s) tokensOf(owner) yields{why} "
+                     f"never appear in tokens(), e.g. {_show(missing[0])}; both should yield the same token ids, or "
+                     f"indexers that enumerate one miss tokens in the other")
         else:
             self.add(PASS, "tokensof.subset", f"every token tokensOf(owner) yields ({len(ids)}) is also in tokens()")
 
@@ -580,7 +587,7 @@ class Prober:
             self.add(FAIL, "tokensof", f"tokensOf(co-owner) yields nothing although ownerOf lists it: {tr.outcome()}")
         else:
             self.add(PASS, "tokensof", "tokensOf(co-owner) yields at least one token")
-            self.iterators(owner, owned)
+            self.iterators(owner, owned, any(isinstance(v, list) for v in tr.value(0)))
         if bal <= 0:
             return
         self.notes.append(f"co-owner used for simulated transfers: {_who(owner)} (balance {bal})")

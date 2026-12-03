@@ -21,6 +21,8 @@ GOLDEN = [  # (contract ref, fixture, exit code): the README output, replayed by
     ("324", "neogo_nex_swap", 0),
     ("27", "flamingo_factory", 1),
     ("264", "forelook_divisible", 1),
+    ("30", "flamingo_swap_pair", 1),
+    ("95", "alks_tokensof_pairs", 1),
     ("0xc8eb9fb6ea68798a7bc473f3b8bcb3555d6f5da7 --network testnet", "testnet_neofs_object_nft", 0),
     ("0x4569e04baed358ae4e4f8f01ba7f6792cf4c3048 --network testnet", "testnet_forelook_no_owners", 1),
     ("0x09a1a5ffa2581bc14bcd1c46075cbf6225015680 --network testnet", "testnet_sample_royalty", 1),

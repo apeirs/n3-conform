@@ -315,6 +315,22 @@ output, so CI can allow-list a known one. The NFT iterator, divisible NEP-11 and
 | `royalty.recipient` | FAIL | each recipient is a 20-byte account hash |
 | `royalty.amount` | WARN | each amount is between 0 and the sale price. NEP-24 sets no cap, so a royalty above the price is a warning |
 
+### These probes on mainnet
+
+On 2026-12-03 (block ~15,410,700) the 87 contracts among mainnet ids 1-1000 that declare NEP-11 were re-scanned
+with the probes:
+
+```
+n3-conform scan --ids 7,14,15,44,47,54,57,82,83,89,92,93,95,96,99,100,101,102,103,112,113,114,118,153,159,160,161,162,164,171,172,183,189,194,200,208,209,210,215,219,220,222,223,240,243,245,246,248,249,253,255,264,278,280,281,283,291,303,304,311,333,334,335,348,351,362,363,365,367,369,371,375,378,395,429,430,467,468,476,481,521,523,535,578,581,647,653 --tokens --probe --json
+```
+
+| Code | Contracts | What was found |
+| --- | --- | --- |
+| `tokensof.ownerof` FAIL | 8 | ids 95, 96, 102, 118, 153, 291, 304, 348, all compiled by neo3-boa 0.10-1.0. Seven yield `[storage key, value]` structs from `tokensOf` instead of token ids (for ALKS, id 95: `"ACC" + owner + 0x01`), and one (348) yields an empty id. `ownerOf` rejects what they yield |
+| `tokensof.subset` WARN | 8 | the same 8: what `tokensOf` yields is not in `tokens()` |
+| `royalty.*` | 0 | 3 contracts implement `royaltyInfo`. GhostMarket (7) returns a 10% royalty and Pixudi (363) none, both well-formed; 535 has no token minted |
+| divisible codes | 0 | the only divisible NEP-11 (264, ForeL∞K) has no token minted. The divisible fixtures come from testnet |
+
 ## Limits
 
 - The bytecode analysis follows constant targets. A `Runtime.Notify` whose event name is computed at run time,
@@ -334,7 +350,7 @@ PYTHONPATH=src:tests python -m unittest discover -s tests -t . -v      # offline
 N3_LIVE=1 PYTHONPATH=src:tests python -m unittest tests.test_live -v   # live mainnet and testnet
 ```
 
-`tests/fixtures/` holds the recorded RPC answers for nine mainnet contracts, three testnet contracts and a
+`tests/fixtures/` holds the recorded RPC answers for eleven mainnet contracts, three testnet contracts and a
 60-id scan, plus a token compiled by neo-mamba, together with the expected text output. Mainnet has no divisible
 NEP-11 with a minted token and no NEP-24 contract that breaks the royalty shape, so those paths are recorded on
 testnet: NeoFS Object NFT (divisible, passes), ForeL∞K `0x4569e0…` (divisible, `ownerOf` yields no co-owner) and

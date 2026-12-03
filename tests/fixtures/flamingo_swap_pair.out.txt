@@ -1,0 +1,50 @@
+FlamingoSwapPair (id 30)  0x545dee8354823d1bdf4ac524e4092f7405025247
+  mainnet at block 15,410,822 · compiled by Neo.Compiler.CSharp 3.1.0 · declares NEP-17 · update counter 7
+  verdict: DOES NOT CONFORM  (8 fail, 1 warn, 7 info, 10 pass)
+
+Standards (manifest against the NEP interfaces)
+  FAIL  NEP-17: decimals/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-17: symbol/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-17: totalSupply/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-17: balanceOf/1 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  INFO  NEP-27 (NEP-17 receiver): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-29 (_deploy callback): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-30 (contract witness verification): implemented but not declared in supportedstandards (has 1 signature problem(s))
+
+Manifest
+  INFO  permissions: may call any method of any contract
+
+NEF
+  INFO  compiled by Neo.Compiler.CSharp 3.1.0, no source link in the NEF
+
+Bytecode (every path from each ABI method)
+  WARN  checkIsRouter/2 is marked safe but can reach System.Runtime.Notify; safe methods run read-only, so that path FAULTs
+  INFO  upgradeable: update/2 can call ContractManagement.update; a witness/caller check (CheckWitness) is on its paths
+  PASS  walked 1986 instructions from 33 ABI method(s); 6 method token(s), 10 distinct syscall(s)
+
+Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
+  INFO  symbol() = 'FLP-bNEO-fUSDT' (the standard recommends 3-8 uppercase letters)
+  PASS  decimals() = 8
+  PASS  totalSupply() = 118241485246
+  PASS  balanceOf(unused account) = 0
+  PASS  balanceOf(19-byte value) throws
+  FAIL  transfer without the sender's witness: FAULT (at instruction 254 (ASSERT): ASSERT failed); NEP-17: "If the transfer is not processed, the function MUST return false"
+  PASS  transfer of 1 unit returns true and emits exactly Transfer(from, to, 1)
+  PASS  balances move by exactly the amount (+1 / -1)
+  PASS  totalSupply is unchanged by a transfer
+  FAIL  transfer amount 0 signed by the holder: FAULT (at instruction 254 (ASSERT): ASSERT failed); NEP-17 allows this transfer, and "if the transfer is not processed, the function MUST return false" (only a negative amount or a malformed address may throw)
+  FAIL  transfer to itself returned true but emitted no Transfer event; NEP-17: it MUST fire Transfer "even if the amount is 0, or from and to are the same address"
+  FAIL  transfer of balance+1 signed by the holder: FAULT (at instruction 254 (ASSERT): ASSERT failed); NEP-17: it MUST return false
+  PASS  transfer of a negative amount throws
+  PASS  transfer to a contract calls its onNEP17Payment (it FAULTs when the receiver has none)
+
+Calls out (constant targets found in the code)
+  ContractManagement.getContract  <- transfer/4
+  ContractManagement.update  <- update/2
+  GasToken.balanceOf  <- claimGASFrombNEO/1
+  GasToken.transfer  <- claimGASFrombNEO/1
+  StdLib.deserialize  <- burn/1, getPriceCumulative/0, getReserve0/0, getReserve1/0 …
+  StdLib.serialize  <- burn/1, mint/1, swap/3, swap/4
+
+Notes
+  - holder used for simulated transfers: NUyjyXW1VYKHJfaxgGRKrMYUwGWPuAeDRC (balance 118219077463)

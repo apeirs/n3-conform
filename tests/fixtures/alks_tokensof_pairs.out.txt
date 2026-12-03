@@ -1,0 +1,57 @@
+ALKS (id 95)  0x9fa5ffe173dcd8c55dd51ed9720e0d1c9553442c
+  mainnet at block 15,410,835 · compiled by neo3-boa by COZ-0.10.1.0 · declares NEP-11 · update counter 2
+  verdict: DOES NOT CONFORM  (12 fail, 2 warn, 10 info, 9 pass)
+
+Standards (manifest against the NEP interfaces)
+  FAIL  NEP-11: decimals/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-11: symbol/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-11: totalSupply/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-11: balanceOf/1 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-11: tokensOf/1 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-11: ownerOf/1 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-11: event Transfer parameter 0 (from_addr) is Any, the standard says Hash160
+  FAIL  NEP-11: event Transfer parameter 1 (to_addr) is Any, the standard says Hash160
+  FAIL  NEP-11: properties/1 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  FAIL  NEP-11: tokens/0 is not marked safe as the standard requires; every contract that calls it now needs a manifest permission for it, and tooling treats it as state-changing
+  INFO  NEP-26 (NEP-11 receiver): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-27 (NEP-17 receiver): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-29 (_deploy callback): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-30 (contract witness verification): implemented but not declared in supportedstandards (has 1 signature problem(s))
+  INFO  NEP-31 (contract destroy): implemented but not declared in supportedstandards (matches it)
+
+Manifest
+  INFO  permissions: may call any method of any contract
+
+NEF
+  INFO  compiled by neo3-boa by COZ-0.10.1.0, no source link in the NEF
+
+Bytecode (every path from each ABI method)
+  INFO  event 'notify' is declared but never emitted by the code
+  INFO  upgradeable: update/2 can call ContractManagement.update; a witness/caller check (CheckWitness) is on its paths
+  INFO  destroyable: destroy/0 can call ContractManagement.destroy; a witness/caller check (CheckWitness) is on its paths
+  PASS  walked 1023 instructions from 26 ABI method(s); 0 method token(s), 10 distinct syscall(s)
+
+Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
+  PASS  symbol() = 'ALKS'
+  PASS  decimals() = 0
+  PASS  totalSupply() = 16
+  PASS  ownerOf(first token) = NikX2CcMMRQHYu43XsG1dYQuyEZx6VGbbT
+  PASS  balanceOf(owner) = 1
+  PASS  tokensOf(owner) yields at least one token
+  FAIL  ownerOf rejects the ids tokensOf(NikX2CcMMRQHYu43XsG1dYQuyEZx6VGbbT) yields (it yields [key, value] pairs, not token ids), e.g. 0x414343fa814ee297b4860ab9d9397af20886f8db59b98f01: FAULT (at instruction 1741 (ASSERT): ASSERT failed); NEP-11 says tokensOf yields the owner's token ids
+  WARN  1 of the 1 id(s) tokensOf(owner) yields (it yields [key, value] pairs, not token ids) never appear in tokens(), e.g. 0x414343fa814ee297b4860ab9d9397af20886f8db59b98f01; both should yield the same token ids, or indexers that enumerate one miss tokens in the other
+  PASS  properties(token) returns a Map with "name"
+  WARN  transfer without the owner's witness: HALT, returned 0; NEP-11 says it SHOULD return false
+  FAIL  transfer(probe account, token) signed by the owner: HALT, returned 1
+  PASS  transfer to a contract calls its onNEP11Payment
+
+Calls out (constant targets found in the code)
+  ContractManagement.destroy  <- destroy/0
+  ContractManagement.getContract  <- burn/1, mint/5, transfer/3
+  ContractManagement.update  <- update/2
+  StdLib.deserialize  <- destroy/0, getAuthorizedAddress/0, setAuthorizedAddress/2, update/2 …
+  StdLib.jsonDeserialize  <- properties/1
+  StdLib.serialize  <- _deploy/2, setAuthorizedAddress/2
+
+Notes
+  - token id used: 0x01

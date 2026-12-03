@@ -1,13 +1,15 @@
 """Behaviour probes replayed from recorded mainnet simulations (invokefunction / invokescript answers)."""
 
+import base64
 import unittest
 
-from helpers import GHOST, replay
+from helpers import GAS, GHOST, replay
 
 from n3conform.conform import check_deployed, resolve
 from n3conform.probes import FRESH_A, FRESH_B, Prober, probe_account
 from n3conform.vm import disassemble
 from n3conform.report import FAIL, PASS, WARN
+from n3conform.rpc import RpcError
 
 
 def probe_codes(res, level):
@@ -42,6 +44,37 @@ class Nep17Probes(unittest.TestCase):
         self.assertIn("MUST return false", msg)
         self.assertIn("transfer.ok", probe_codes(res, PASS))
 
+    def test_holder_found_on_neo_go_nodes(self):
+        # neo-go 0.124 (every mainnet seed since 2026-12) rejects an integer findstorage start with "illegal base64";
+        # 0.2.1 sent start 0, so FlamingoSwapPair (id 30) lost its holder and every signed transfer probe.
+        res = check_deployed(replay("flamingo_swap_pair.json"), "30")
+        self.assertFalse(any("findstorage not available" in n for n in res.notes), res.notes)
+        self.assertTrue(any(n.startswith("holder used for simulated transfers: N") for n in res.notes))
+        self.assertIn("transfer.balances", probe_codes(res, PASS))
+
+    def test_findstorage_pages_follow_next_as_given(self):
+        # neo-go pages with a base64 key in "next"; the C# node with an index. Both go back unchanged.
+        class NeoGo:
+            def __init__(self):
+                self.starts = []
+
+            def call(self, method, params):
+                if method == "findstorage":
+                    self.starts.append(params[2:])
+                    if params[2:] and not isinstance(params[2], str):
+                        raise RpcError("findstorage: Invalid params invalid start: illegal base64 data", -32602)
+                    page = len(self.starts)
+                    key = b"\x01" + bytes([page]) * 20
+                    return {"results": [{"key": base64.b64encode(key).decode(), "value": ""}],
+                            "truncated": page < 3, "next": base64.b64encode(key).decode()}
+                return {"state": "HALT", "stack": [{"type": "Integer", "value": "5"}] * 40}
+
+        rpc = NeoGo()
+        holder, bal = Prober(rpc, GAS, {}).find_holder()
+        self.assertEqual(rpc.starts, [[], ["AQEBAQEBAQEBAQEBAQEBAQEBAQEB"], ["AQICAgICAgICAgICAgICAgICAgIC"]])
+        self.assertEqual(bal, 5)
+        self.assertIsNotNone(holder)
+
     def test_no_probe(self):
         res = check_deployed(replay("panda_kisses.json"), "50", probe=False)
         self.assertEqual([f for f in res.findings if f.area == "probe"], [])
@@ -67,6 +100,17 @@ class Nep11Probes(unittest.TestCase):
         msg = next(f.message for f in res.findings if f.code == "royalty.amount")
         self.assertIn("10000000 of 100000000", msg)
         self.assertIn("(16)", next(f.message for f in res.findings if f.code == "tokensof.subset"))
+
+    def test_tokensof_yields_storage_pairs(self):
+        # id 95 ALKS (neo3-boa 0.10.1): tokensOf yields [storage key, token id] structs, so the ids a wallet reads
+        # ("ACC" + owner + 0x01) are rejected by ownerOf and absent from tokens().
+        res = check_deployed(replay("alks_tokensof_pairs.json"), "95")
+        self.assertIn("tokensof", probe_codes(res, PASS))
+        self.assertIn("tokensof.ownerof", probe_codes(res, FAIL))
+        self.assertIn("tokensof.subset", probe_codes(res, WARN))
+        msg = next(f.message for f in res.findings if f.code == "tokensof.ownerof")
+        self.assertIn("[key, value] pairs, not token ids", msg)
+        self.assertIn("0x414343fa814ee297b4860ab9d9397af20886f8db59b98f01", msg)
 
     def test_empty_tokens_iterator(self):
         res = check_deployed(replay("lizard_nft.json"), "334")

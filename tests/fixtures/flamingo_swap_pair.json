@@ -1,0 +1,1124 @@
+{
+"[\"findstorage\",[\"0x545dee8354823d1bdf4ac524e4092f7405025247\",\"\"]]": {
+"next": "dG9rZW4x",
+"results": [
+{
+"key": "Q3VtdWxhdGl2ZQ==",
+"value": "QQMhDK22pCt6q2YdA5klFCELCrPgLGfUbtnknHAhBLaNaGo="
+},
+{
+"key": "RnVuZEFkZHJlc3NrZXk=",
+"value": "oyJrAPWr9bXxnMN64ykd4lk6YKk="
+},
+{
+"key": "R0FTQWRtaW5LZXk=",
+"value": "+KSf9fM2+1Ip4S9/P0WYCiQF3pA="
+},
+{
+"key": "UmVzZXJ2ZVBhaXI=",
+"value": "QQIhBiCDDhuhACEF8tBc/Qg="
+},
+{
+"key": "YXNzZXQAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+"value": "6AM="
+},
+{
+"key": "YXNzZXQEfnQTzZ3GdInIa4AR+lb6muhdQQ==",
+"value": "pD6MAA=="
+},
+{
+"key": "YXNzZXQHRepaLYjR6TVvRQGB1KzZWbSTkw==",
+"value": "jSMB"
+},
+{
+"key": "YXNzZXQaRFp2T+mdz9hyyh1cSZoj3b4ikg==",
+"value": "Ow=="
+},
+{
+"key": "YXNzZXQoI7vDpCOJXtYBhZbUYBKzL5J//A==",
+"value": "nD0E"
+},
+{
+"key": "YXNzZXQokg0csrxr9qarY/TpAjW7glmGwg==",
+"value": "ZlYD"
+},
+{
+"key": "YXNzZXRPNDyVYubLLxfAU8GY96RfZrLyDQ==",
+"value": "RvwB"
+},
+{
+"key": "YXNzZXRd4U3VEgKRBOIe18m0+ARd2GUzAg==",
+"value": "VWgB"
+},
+{
+"key": "YXNzZXRjb8SeOpYKNPJN7y8y9kAZjvep0Q==",
+"value": "V/dnhhs="
+},
+{
+"key": "YXNzZXR8ZZBp29PuFjTnIfHfv5k8otAsyA==",
+"value": "J6UA"
+},
+{
+"key": "YXNzZXSKfh0TrvnwP7TMa1bw31Z3tsKHmg==",
+"value": "fXUr"
+},
+{
+"key": "YXNzZXSLTj+PSyOn5s9gPpTh+HcaXxWJaw==",
+"value": "hOQc"
+},
+{
+"key": "YXNzZXSdEVF8PoEke3jOFnlgvLxcc2BiMg==",
+"value": "hrI/"
+},
+{
+"key": "YXNzZXSljbtbW+Ymk13ayQjHTFSb/PIn/w==",
+"value": "XxEB"
+},
+{
+"key": "YXNzZXTEtugQRGph6VOvLzlzYz9uFMEQQg==",
+"value": "VZwD"
+},
+{
+"key": "YXNzZXTPGrxXz8A1vr5bc2J6cCUHiUyVRA==",
+"value": "Yw0="
+},
+{
+"key": "YXNzZXTWSQXv/gfdbLpNPfMEmrGA6TTYVw==",
+"value": "UZoM"
+},
+{
+"key": "YXNzZXTkKRbqrjotfzXQxPwmgeMpPOQMpQ==",
+"value": "jMgQ"
+},
+{
+"key": "YXNzZXTlp5/MM2KfEKgzQyk5vkFa9XWiRg==",
+"value": "1LsS"
+},
+{
+"key": "Y29udHJhY3R0b3RhbFN1cHBseQ==",
+"value": "vuG9hxs="
+},
+{
+"key": "ZW50ZXJlZGVudGVyZWQ=",
+"value": ""
+},
+{
+"key": "c3VwZXJBZG1pbg==",
+"value": "X83vyaqFftGwv0z8zPBdqA2sEwQ="
+},
+{
+"key": "dG9rZW4w",
+"value": "KkyaTUAiZ4sD7xu+CDT5ZkYNxEg="
+},
+{
+"key": "dG9rZW4x",
+"value": "IPC+pFCtp7kDuJdJ18m7wWCxSM0="
+}
+],
+"truncated": false
+},
+"[\"getblockcount\",[]]": 15410823,
+"[\"getcontractstate\",[30]]": {
+"hash": "0x545dee8354823d1bdf4ac524e4092f7405025247",
+"id": 30,
+"manifest": {
+"abi": {
+"events": [
+{
+"name": "Synced",
+"parameters": [
+{
+"name": "balance0",
+"type": "Integer"
+},
+{
+"name": "balance1",
+"type": "Integer"
+}
+]
+},
+{
+"name": "Minted",
+"parameters": [
+{
+"name": "caller",
+"type": "Hash160"
+},
+{
+"name": "amount0",
+"type": "Integer"
+},
+{
+"name": "amount1",
+"type": "Integer"
+},
+{
+"name": "liquidity",
+"type": "Integer"
+}
+]
+},
+{
+"name": "Burned",
+"parameters": [
+{
+"name": "caller",
+"type": "Hash160"
+},
+{
+"name": "liquidity",
+"type": "Integer"
+},
+{
+"name": "amount0",
+"type": "Integer"
+},
+{
+"name": "amount1",
+"type": "Integer"
+},
+{
+"name": "to",
+"type": "Hash160"
+}
+]
+},
+{
+"name": "Swapped",
+"parameters": [
+{
+"name": "caller",
+"type": "Hash160"
+},
+{
+"name": "amount0In",
+"type": "Integer"
+},
+{
+"name": "amount1In",
+"type": "Integer"
+},
+{
+"name": "amount0Out",
+"type": "Integer"
+},
+{
+"name": "amount1Out",
+"type": "Integer"
+},
+{
+"name": "to",
+"type": "Hash160"
+}
+]
+},
+{
+"name": "Deployed",
+"parameters": [
+{
+"name": "token0",
+"type": "Hash160"
+},
+{
+"name": "token1",
+"type": "Hash160"
+}
+]
+},
+{
+"name": "Transfer",
+"parameters": [
+{
+"name": "from",
+"type": "Hash160"
+},
+{
+"name": "to",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+}
+]
+},
+{
+"name": "Fault",
+"parameters": [
+{
+"name": "message",
+"type": "String"
+},
+{
+"name": "paras",
+"type": "Array"
+}
+]
+}
+],
+"methods": [
+{
+"name": "symbol",
+"offset": 47,
+"parameters": [],
+"returntype": "String",
+"safe": false
+},
+{
+"name": "verify",
+"offset": 64,
+"parameters": [],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "getAdmin",
+"offset": 78,
+"parameters": [],
+"returntype": "Hash160",
+"safe": false
+},
+{
+"name": "setAdmin",
+"offset": 156,
+"parameters": [
+{
+"name": "admin",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "claimGASFrombNEO",
+"offset": 280,
+"parameters": [
+{
+"name": "receiveAddress",
+"type": "Hash160"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "getGASAdmin",
+"offset": 371,
+"parameters": [],
+"returntype": "Hash160",
+"safe": false
+},
+{
+"name": "setGASAdmin",
+"offset": 428,
+"parameters": [
+{
+"name": "GASAdmin",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "getWhiteListContract",
+"offset": 510,
+"parameters": [],
+"returntype": "Hash160",
+"safe": false
+},
+{
+"name": "setWhiteListContract",
+"offset": 567,
+"parameters": [
+{
+"name": "whiteList",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "checkIsRouter",
+"offset": 655,
+"parameters": [
+{
+"name": "callScript",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "checkIsRouter",
+"offset": 729,
+"parameters": [
+{
+"name": "user",
+"type": "Hash160"
+},
+{
+"name": "b",
+"type": "Boolean"
+}
+],
+"returntype": "Boolean",
+"safe": true
+},
+{
+"name": "getFundAddress",
+"offset": 804,
+"parameters": [],
+"returntype": "Hash160",
+"safe": false
+},
+{
+"name": "setFundAddress",
+"offset": 858,
+"parameters": [
+{
+"name": "address",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "update",
+"offset": 943,
+"parameters": [
+{
+"name": "nefFile",
+"type": "ByteArray"
+},
+{
+"name": "manifest",
+"type": "String"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "_deploy",
+"offset": 986,
+"parameters": [
+{
+"name": "data",
+"type": "Any"
+},
+{
+"name": "update",
+"type": "Boolean"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "getToken0",
+"offset": 1139,
+"parameters": [],
+"returntype": "Hash160",
+"safe": true
+},
+{
+"name": "getToken1",
+"offset": 1144,
+"parameters": [],
+"returntype": "Hash160",
+"safe": true
+},
+{
+"name": "getReserve0",
+"offset": 1149,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "getReserve1",
+"offset": 1238,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "getPriceCumulative",
+"offset": 1250,
+"parameters": [],
+"returntype": "Array",
+"safe": true
+},
+{
+"name": "price0CumulativeLast",
+"offset": 1334,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "price1CumulativeLast",
+"offset": 1341,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "swap",
+"offset": 1348,
+"parameters": [
+{
+"name": "amount0Out",
+"type": "Integer"
+},
+{
+"name": "amount1Out",
+"type": "Integer"
+},
+{
+"name": "toAddress",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "swap",
+"offset": 2507,
+"parameters": [
+{
+"name": "amount0Out",
+"type": "Integer"
+},
+{
+"name": "amount1Out",
+"type": "Integer"
+},
+{
+"name": "toAddress",
+"type": "Hash160"
+},
+{
+"name": "data",
+"type": "ByteArray"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "burn",
+"offset": 3147,
+"parameters": [
+{
+"name": "toAddress",
+"type": "Hash160"
+}
+],
+"returntype": "Any",
+"safe": false
+},
+{
+"name": "mint",
+"offset": 3792,
+"parameters": [
+{
+"name": "toAddress",
+"type": "Hash160"
+}
+],
+"returntype": "Integer",
+"safe": false
+},
+{
+"name": "getReserves",
+"offset": 4224,
+"parameters": [],
+"returntype": "Any",
+"safe": false
+},
+{
+"name": "decimals",
+"offset": 4404,
+"parameters": [],
+"returntype": "Integer",
+"safe": false
+},
+{
+"name": "totalSupply",
+"offset": 3565,
+"parameters": [],
+"returntype": "Integer",
+"safe": false
+},
+{
+"name": "balanceOf",
+"offset": 3476,
+"parameters": [
+{
+"name": "account",
+"type": "Hash160"
+}
+],
+"returntype": "Integer",
+"safe": false
+},
+{
+"name": "transfer",
+"offset": 4406,
+"parameters": [
+{
+"name": "from",
+"type": "Hash160"
+},
+{
+"name": "to",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+},
+{
+"name": "data",
+"type": "Any"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "onNEP17Payment",
+"offset": 4736,
+"parameters": [
+{
+"name": "from",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+},
+{
+"name": "data",
+"type": "Any"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "_initialize",
+"offset": 4740,
+"parameters": [],
+"returntype": "Void",
+"safe": false
+}
+]
+},
+"extra": {
+"Author": "Flamingo Finance",
+"Description": "This is a Flamingo Contract",
+"Email": "developer@flamingo.finance"
+},
+"features": {},
+"groups": [],
+"name": "FlamingoSwapPair",
+"permissions": [
+{
+"contract": "*",
+"methods": "*"
+}
+],
+"supportedstandards": [
+"NEP-17"
+],
+"trusts": []
+},
+"nef": {
+"checksum": 2259149562,
+"compiler": "Neo.Compiler.CSharp 3.1.0",
+"magic": 860243278,
+"script": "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",
+"source": "",
+"tokens": [
+{
+"callflags": "All",
+"hash": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"hasreturnvalue": true,
+"method": "balanceOf",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"hasreturnvalue": true,
+"method": "transfer",
+"paramcount": 4
+},
+{
+"callflags": "All",
+"hash": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"hasreturnvalue": false,
+"method": "update",
+"paramcount": 3
+},
+{
+"callflags": "All",
+"hash": "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0",
+"hasreturnvalue": true,
+"method": "deserialize",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0",
+"hasreturnvalue": true,
+"method": "serialize",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"hasreturnvalue": true,
+"method": "getContract",
+"paramcount": 1
+}
+]
+},
+"updatecounter": 7
+},
+"[\"invokefunction\",[\"0x545dee8354823d1bdf4ac524e4092f7405025247\",\"balanceOf\",[{\"type\":\"ByteArray\",\"value\":\"AQEBAQEBAQEBAQEBAQEBAQEBAQ==\"}]]]": {
+"exception": "at instruction 254 (ASSERT): ASSERT failed",
+"gasconsumed": "93003",
+"notifications": [
+{
+"contract": "0x545dee8354823d1bdf4ac524e4092f7405025247",
+"eventname": "Fault",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "SW52YWxpZCBBY2NvdW50"
+},
+{
+"type": "Any"
+}
+]
+}
+}
+],
+"stack": [],
+"state": "FAULT"
+},
+"[\"invokefunction\",[\"0x545dee8354823d1bdf4ac524e4092f7405025247\",\"balanceOf\",[{\"type\":\"Hash160\",\"value\":\"0xa2efa4f2e38949360d1d5bdcf73bdfe10b004085\"}]]]": {
+"exception": null,
+"gasconsumed": "73275",
+"notifications": [],
+"stack": [
+{
+"type": "Integer",
+"value": "0"
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x545dee8354823d1bdf4ac524e4092f7405025247\",\"decimals\",[]]]": {
+"exception": null,
+"gasconsumed": "32901",
+"notifications": [],
+"stack": [
+{
+"type": "Integer",
+"value": "8"
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x545dee8354823d1bdf4ac524e4092f7405025247\",\"symbol\",[]]]": {
+"exception": null,
+"gasconsumed": "32908",
+"notifications": [],
+"stack": [
+{
+"type": "ByteString",
+"value": "RkxQLWJORU8tZlVTRFQ="
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x545dee8354823d1bdf4ac524e4092f7405025247\",\"totalSupply\",[]]]": {
+"exception": null,
+"gasconsumed": "78742",
+"notifications": [],
+"stack": [
+{
+"type": "Integer",
+"value": "118241485246"
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x545dee8354823d1bdf4ac524e4092f7405025247\",\"transfer\",[{\"type\":\"Hash160\",\"value\":\"0xd1a9f78e1940f6322fef4df2340a963a9ec46f63\"},{\"type\":\"Hash160\",\"value\":\"0x0b18ff269cc18b2b549fc997cad3a5bf477b65a7\"},{\"type\":\"Integer\",\"value\":\"-1\"},{\"type\":\"Any\"}],[{\"account\":\"0xd1a9f78e1940f6322fef4df2340a963a9ec46f63\",\"scopes\":\"CalledByEntry\"}]]]": {
+"exception": "at instruction 254 (ASSERT): ASSERT failed",
+"gasconsumed": "93647",
+"notifications": [
+{
+"contract": "0x545dee8354823d1bdf4ac524e4092f7405025247",
+"eventname": "Fault",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "VGhlIHBhcmFtZXRlciBhbW91bnQgTVVTVCBiZSBncmVhdGVyIHRoYW4gMC4="
+},
+{
+"type": "Any"
+}
+]
+}
+}
+],
+"stack": [],
+"state": "FAULT"
+},
+"[\"invokefunction\",[\"0x545dee8354823d1bdf4ac524e4092f7405025247\",\"transfer\",[{\"type\":\"Hash160\",\"value\":\"0xd1a9f78e1940f6322fef4df2340a963a9ec46f63\"},{\"type\":\"Hash160\",\"value\":\"0x0b18ff269cc18b2b549fc997cad3a5bf477b65a7\"},{\"type\":\"Integer\",\"value\":\"0\"},{\"type\":\"Any\"}],[{\"account\":\"0xd1a9f78e1940f6322fef4df2340a963a9ec46f63\",\"scopes\":\"CalledByEntry\"}]]]": {
+"exception": "at instruction 254 (ASSERT): ASSERT failed",
+"gasconsumed": "93647",
+"notifications": [
+{
+"contract": "0x545dee8354823d1bdf4ac524e4092f7405025247",
+"eventname": "Fault",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "VGhlIHBhcmFtZXRlciBhbW91bnQgTVVTVCBiZSBncmVhdGVyIHRoYW4gMC4="
+},
+{
+"type": "Any"
+}
+]
+}
+}
+],
+"stack": [],
+"state": "FAULT"
+},
+"[\"invokefunction\",[\"0x545dee8354823d1bdf4ac524e4092f7405025247\",\"transfer\",[{\"type\":\"Hash160\",\"value\":\"0xd1a9f78e1940f6322fef4df2340a963a9ec46f63\"},{\"type\":\"Hash160\",\"value\":\"0x0b18ff269cc18b2b549fc997cad3a5bf477b65a7\"},{\"type\":\"Integer\",\"value\":\"1\"},{\"type\":\"Any\"}]]]": {
+"exception": "at instruction 254 (ASSERT): ASSERT failed",
+"gasconsumed": "95265",
+"notifications": [
+{
+"contract": "0x545dee8354823d1bdf4ac524e4092f7405025247",
+"eventname": "Fault",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "Tm8gYXV0aG9yaXphdGlvbi4="
+},
+{
+"type": "Any"
+}
+]
+}
+}
+],
+"stack": [],
+"state": "FAULT"
+},
+"[\"invokefunction\",[\"0x545dee8354823d1bdf4ac524e4092f7405025247\",\"transfer\",[{\"type\":\"Hash160\",\"value\":\"0xd1a9f78e1940f6322fef4df2340a963a9ec46f63\"},{\"type\":\"Hash160\",\"value\":\"0x0b18ff269cc18b2b549fc997cad3a5bf477b65a7\"},{\"type\":\"Integer\",\"value\":\"118219077464\"},{\"type\":\"Any\"}],[{\"account\":\"0xd1a9f78e1940f6322fef4df2340a963a9ec46f63\",\"scopes\":\"CalledByEntry\"}]]]": {
+"exception": "at instruction 254 (ASSERT): ASSERT failed",
+"gasconsumed": "141767",
+"notifications": [
+{
+"contract": "0x545dee8354823d1bdf4ac524e4092f7405025247",
+"eventname": "Fault",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "SW5zdWZmaWNpZW50IGJhbGFuY2Uu"
+},
+{
+"type": "Any"
+}
+]
+}
+}
+],
+"stack": [],
+"state": "FAULT"
+},
+"[\"invokefunction\",[\"0x545dee8354823d1bdf4ac524e4092f7405025247\",\"transfer\",[{\"type\":\"Hash160\",\"value\":\"0xd1a9f78e1940f6322fef4df2340a963a9ec46f63\"},{\"type\":\"Hash160\",\"value\":\"0x726cb6e0cd8628a1350a611384688911ab75f51b\"},{\"type\":\"Integer\",\"value\":\"1\"},{\"type\":\"Any\"}],[{\"account\":\"0xd1a9f78e1940f6322fef4df2340a963a9ec46f63\",\"scopes\":\"CalledByEntry\"}]]]": {
+"exception": "at instruction 4720 (SYSCALL): System.Contract.Call failed: method not found: onNEP17Payment/3",
+"gasconsumed": "430133",
+"notifications": [
+{
+"contract": "0x545dee8354823d1bdf4ac524e4092f7405025247",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "Y2/EnjqWCjTyTe8vMvZAGY73qdE="
+},
+{
+"type": "ByteString",
+"value": "G/V1qxGJaIQTYQo1oSiGzeC2bHI="
+},
+{
+"type": "Integer",
+"value": "1"
+}
+]
+}
+}
+],
+"stack": [],
+"state": "FAULT"
+},
+"[\"invokefunction\",[\"0x545dee8354823d1bdf4ac524e4092f7405025247\",\"transfer\",[{\"type\":\"Hash160\",\"value\":\"0xd1a9f78e1940f6322fef4df2340a963a9ec46f63\"},{\"type\":\"Hash160\",\"value\":\"0xd1a9f78e1940f6322fef4df2340a963a9ec46f63\"},{\"type\":\"Integer\",\"value\":\"1\"},{\"type\":\"Any\"}],[{\"account\":\"0xd1a9f78e1940f6322fef4df2340a963a9ec46f63\",\"scopes\":\"CalledByEntry\"}]]]": {
+"exception": null,
+"gasconsumed": "92623",
+"notifications": [],
+"stack": [
+{
+"type": "Boolean",
+"value": true
+}
+],
+"state": "HALT"
+},
+"[\"invokescript\",[\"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\"]]": {
+"exception": null,
+"gasconsumed": "2940193",
+"notifications": [],
+"stack": [
+{
+"type": "Integer",
+"value": "1000"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "9191076"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "74637"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "59"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "277916"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "218726"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "130118"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "92245"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "118219077463"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "42279"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "2848125"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "1893508"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "4174470"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "69983"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "236629"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "3427"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "825937"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "1099916"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "1227732"
+},
+{
+"type": "Integer",
+"value": "0"
+}
+],
+"state": "HALT"
+},
+"[\"invokescript\",[\"wh8MC3RvdGFsU3VwcGx5DBRHUgIFdC8J5CTFSt8bPYJUg+5dVEFifVtSDBSnZXtHv6XTypfJn1Qri8GcJv8YCxHAHwwJYmFsYW5jZU9mDBRHUgIFdC8J5CTFSt8bPYJUg+5dVEFifVtSDBRjb8SeOpYKNPJN7y8y9kAZjvep0RHAHwwJYmFsYW5jZU9mDBRHUgIFdC8J5CTFSt8bPYJUg+5dVEFifVtSCxEMFKdle0e/pdPKl8mfVCuLwZwm/xgLDBRjb8SeOpYKNPJN7y8y9kAZjvep0RTAHwwIdHJhbnNmZXIMFEdSAgV0LwnkJMVK3xs9glSD7l1UQWJ9W1IMFKdle0e/pdPKl8mfVCuLwZwm/xgLEcAfDAliYWxhbmNlT2YMFEdSAgV0LwnkJMVK3xs9glSD7l1UQWJ9W1IMFGNvxJ46lgo08k3vLzL2QBmO96nREcAfDAliYWxhbmNlT2YMFEdSAgV0LwnkJMVK3xs9glSD7l1UQWJ9W1LCHwwLdG90YWxTdXBwbHkMFEdSAgV0LwnkJMVK3xs9glSD7l1UQWJ9W1I=\",[{\"account\":\"0xd1a9f78e1940f6322fef4df2340a963a9ec46f63\",\"scopes\":\"CalledByEntry\"}]]]": {
+"exception": null,
+"gasconsumed": "878669",
+"notifications": [
+{
+"contract": "0x545dee8354823d1bdf4ac524e4092f7405025247",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "Y2/EnjqWCjTyTe8vMvZAGY73qdE="
+},
+{
+"type": "ByteString",
+"value": "p2V7R7+l08qXyZ9UK4vBnCb/GAs="
+},
+{
+"type": "Integer",
+"value": "1"
+}
+]
+}
+}
+],
+"stack": [
+{
+"type": "Integer",
+"value": "118241485246"
+},
+{
+"type": "Integer",
+"value": "0"
+},
+{
+"type": "Integer",
+"value": "118219077463"
+},
+{
+"type": "Boolean",
+"value": true
+},
+{
+"type": "Integer",
+"value": "1"
+},
+{
+"type": "Integer",
+"value": "118219077462"
+},
+{
+"type": "Integer",
+"value": "118241485246"
+}
+],
+"state": "HALT"
+}
+}
