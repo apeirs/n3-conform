@@ -144,6 +144,63 @@ jobs:
           cat broken.txt
           test $code -eq 1 && grep -q "verdict: DOES NOT CONFORM" broken.txt && grep -q "balanceOf/1 is not marked safe" broken.txt
 
+  neo-go:
+    name: NeoGo (Go) compiler -> n3-conform gate
+    runs-on: ubuntu-latest
+    env:
+      NEOGO_VERSION: "0.124.0"
+      NEOGO_SHA256: 402600c532aec43a80c93bd7473827fd9716fda96cf61a1a9ba76a6ba6e0fd5c  # neo-go-linux-amd64 release asset
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install .
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.26.11"
+          cache-dependency-path: examples/neo-go/go.sum
+      - name: install NeoGo ${{ env.NEOGO_VERSION }} (release binary, checksum pinned)
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/neo-go" "https://github.com/nspcc-dev/neo-go/releases/download/v$NEOGO_VERSION/neo-go-linux-amd64"
+          echo "$NEOGO_SHA256  $RUNNER_TEMP/neo-go" | sha256sum -c
+          chmod +x "$RUNNER_TEMP/neo-go"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: compile the example token with NeoGo and gate it
+        working-directory: examples/neo-go
+        run: |
+          neo-go contract compile -i . -c neogo_token.yml -o NeoGoToken.nef -m NeoGoToken.manifest.json
+          n3-conform check --nef NeoGoToken.nef --manifest NeoGoToken.manifest.json --strict | tee report.txt
+          grep -q "verdict: CONFORMS " report.txt
+      - name: the example token deploys and transfers on a NeoGo chain (neotest)
+        working-directory: examples/neo-go
+        run: go test -count=1 ./...
+      - name: a token whose balanceOf is not safe is refused
+        run: |
+          mkdir "$RUNNER_TEMP/broken"
+          cp examples/neo-go/go.mod examples/neo-go/go.sum examples/neo-go/token.go examples/neo-go/neogo_token.yml "$RUNNER_TEMP/broken/"
+          cd "$RUNNER_TEMP/broken"
+          python - <<'PY'
+          p = "neogo_token.yml"
+          src = open(p).read()
+          broken = src.replace('safemethods: ["symbol", "decimals", "totalSupply", "balanceOf"]', 'safemethods: ["symbol", "decimals", "totalSupply"]')
+          assert broken != src
+          open(p, "w").write(broken)
+          PY
+          set +e
+          # NeoGo refuses it itself while the manifest declares NEP-17 ...
+          neo-go contract compile -i . -c neogo_token.yml -o NeoGoToken.nef -m NeoGoToken.manifest.json > neogo.txt 2>&1
+          code=$?
+          cat neogo.txt
+          test $code -ne 0 && grep -q "'balanceOf' method has wrong safe flag" neogo.txt || exit 1
+          # ... but builds it once the declaration is gone; n3-conform still refuses it
+          sed -i '/^supportedstandards:/d' neogo_token.yml
+          neo-go contract compile -i . -c neogo_token.yml -o NeoGoToken.nef -m NeoGoToken.manifest.json || exit 1
+          n3-conform check --nef NeoGoToken.nef --manifest NeoGoToken.manifest.json > broken.txt
+          code=$?
+          cat broken.txt
+          test $code -eq 1 && grep -q "verdict: DOES NOT CONFORM" broken.txt && grep -q "balanceOf/1 is not marked safe" broken.txt
+
   live:
     name: live tests (public mainnet and testnet RPC)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

@@ -1,0 +1,15 @@
+name: NeoGoToken
+sourceurl: https://github.com/apeirs/n3-conform/blob/main/examples/neo-go/token.go
+supportedstandards: ["NEP-17"]
+safemethods: ["symbol", "decimals", "totalSupply", "balanceOf"]
+events:
+  - name: Transfer
+    parameters:
+      - name: from
+        type: Hash160
+      - name: to
+        type: Hash160
+      - name: amount
+        type: Integer
+permissions:
+  - methods: ["onNEP17Payment"]

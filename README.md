@@ -305,6 +305,15 @@ be refused. Name event parameters with `@EventParameterNames`, or neow3j writes 
 neow3j compiles `return true` to `PUSH1`, so a deployed neow3j token returns Integer 1/0 from `transfer`: `check <hash>`
 reports that once as WARN `transfer.type` and runs the transfer checks on the value (FUSD and cNEO on mainnet).
 
+### With NeoGo (Go)
+
+[`examples/neo-go/`](examples/neo-go) is a NEP-17 token compiled by the NeoGo 0.124.0 release binary
+(`neo-go contract compile -i . -c neogo_token.yml`); CI requires `CONFORMS` with `--strict`, deploys the compiled
+`.nef` on an in-memory NeoGo chain and transfers (`go test`, neotest), and requires a copy whose `balanceOf` is
+missing from `safemethods` to be refused. NeoGo rejects that copy itself while the manifest declares NEP-17; once
+`supportedstandards` is dropped it compiles it without a word, and the gate still fails it (`balanceOf/1 is not
+marked safe`).
+
 ### After deploy
 
 The behaviour probes need a deployed contract. Run `check <hash> --network testnet` after a testnet deploy.

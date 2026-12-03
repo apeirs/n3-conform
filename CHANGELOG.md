@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- CI: NeoGo (Go) compiler gate. `examples/neo-go` is a NEP-17 token built with the NeoGo 0.124.0 release binary
+  (checksum pinned, Go 1.26). The `neo-go` job requires `--strict` CONFORMS, deploys the `.nef` on a neotest chain
+  and transfers, and requires a copy without `balanceOf` in `safemethods` to be refused: NeoGo itself refuses it
+  while NEP-17 is declared, and n3-conform refuses it once the declaration is removed and NeoGo compiles it.
+
 ## 0.3.2 (2026-12-03)
 
 Found by running 0.3.1 on neow3j contracts (Flamingo FUSD, id 293; NeoCompounder cNEO, id 312).
