@@ -1,5 +1,5 @@
 {
-"[\"getblockcount\",[]]": 15311882,
+"[\"getblockcount\",[]]": 15410641,
 "[\"getcontractstate\",[7]]": {
 "hash": "0x577a51f7d39162c9de1db12a6b319c848e4c54e5",
 "id": 7,
@@ -766,6 +766,32 @@
 ],
 "state": "HALT"
 },
+"[\"invokefunction\",[\"0x577a51f7d39162c9de1db12a6b319c848e4c54e5\",\"royaltyInfo\",[{\"type\":\"ByteArray\",\"value\":\"AAE=\"},{\"type\":\"Hash160\",\"value\":\"0xd2a4cff31913016155e38e474a2c06d08be276cf\"},{\"type\":\"Integer\",\"value\":\"100000000\"}]]]": {
+"exception": null,
+"gasconsumed": "230242",
+"notifications": [],
+"stack": [
+{
+"type": "Array",
+"value": [
+{
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "ETvdhtw3milelqoxU3FhZSnxosY="
+},
+{
+"type": "Integer",
+"value": "10000000"
+}
+]
+}
+]
+}
+],
+"state": "HALT"
+},
 "[\"invokefunction\",[\"0x577a51f7d39162c9de1db12a6b319c848e4c54e5\",\"symbol\",[]]]": {
 "exception": null,
 "gasconsumed": "32809",
@@ -881,14 +907,155 @@
 ],
 "state": "HALT"
 },
-"[\"invokescript\",[\"DBTEuZ8XT7gi97rM2pUSyJ/ZVY1jzBHAHwwIdG9rZW5zT2YMFOVUTI6EnDFrKrEd3slikdP3UXpXQWJ9W1JKQZwI7Zw5QfNUvx0=\"]]": {
+"[\"invokescript\",[\"DAIACxHAHwwHb3duZXJPZgwU5VRMjoScMWsqsR3eyWKR0/dReldBYn1bUgwCABMRwB8MB293bmVyT2YMFOVUTI6EnDFrKrEd3slikdP3UXpXQWJ9W1IMAgAZEcAfDAdvd25lck9mDBTlVEyOhJwxayqxHd7JYpHT91F6V0FifVtSDAIAHBHAHwwHb3duZXJPZgwU5VRMjoScMWsqsR3eyWKR0/dReldBYn1bUgwCAB4RwB8MB293bmVyT2YMFOVUTI6EnDFrKrEd3slikdP3UXpXQWJ9W1IMAgAgEcAfDAdvd25lck9mDBTlVEyOhJwxayqxHd7JYpHT91F6V0FifVtSDAIAIxHAHwwHb3duZXJPZgwU5VRMjoScMWsqsR3eyWKR0/dReldBYn1bUgwCACURwB8MB293bmVyT2YMFOVUTI6EnDFrKrEd3slikdP3UXpXQWJ9W1IMAgEKEcAfDAdvd25lck9mDBTlVEyOhJwxayqxHd7JYpHT91F6V0FifVtSDAIBExHAHwwHb3duZXJPZgwU5VRMjoScMWsqsR3eyWKR0/dReldBYn1bUgwCARkRwB8MB293bmVyT2YMFOVUTI6EnDFrKrEd3slikdP3UXpXQWJ9W1IMAgEcEcAfDAdvd25lck9mDBTlVEyOhJwxayqxHd7JYpHT91F6V0FifVtSDAIBHhHAHwwHb3duZXJPZgwU5VRMjoScMWsqsR3eyWKR0/dReldBYn1bUgwCASARwB8MB293bmVyT2YMFOVUTI6EnDFrKrEd3slikdP3UXpXQWJ9W1IMAgEjEcAfDAdvd25lck9mDBTlVEyOhJwxayqxHd7JYpHT91F6V0FifVtSDAIBJBHAHwwHb3duZXJPZgwU5VRMjoScMWsqsR3eyWKR0/dReldBYn1bUg==\"]]": {
 "exception": null,
-"gasconsumed": "112557",
+"gasconsumed": "1265824",
 "notifications": [],
 "stack": [
 {
 "type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+},
+{
+"type": "ByteString",
+"value": "xLmfF0+4Ive6zNqVEsif2VWNY8w="
+}
+],
+"state": "HALT"
+},
+"[\"invokescript\",[\"DBTEuZ8XT7gi97rM2pUSyJ/ZVY1jzBHAHwwIdG9rZW5zT2YMFOVUTI6EnDFrKrEd3slikdP3UXpXQWJ9W1LCUEvKILUmFEpBnAjtnCYQS0tB81S/Hc8i6kUJIgRFCCE=\"]]": {
+"exception": null,
+"gasconsumed": "735859",
+"notifications": [],
+"stack": [
+{
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
 "value": "AAs="
+},
+{
+"type": "ByteString",
+"value": "ABM="
+},
+{
+"type": "ByteString",
+"value": "ABk="
+},
+{
+"type": "ByteString",
+"value": "ABw="
+},
+{
+"type": "ByteString",
+"value": "AB4="
+},
+{
+"type": "ByteString",
+"value": "ACA="
+},
+{
+"type": "ByteString",
+"value": "ACM="
+},
+{
+"type": "ByteString",
+"value": "ACU="
+},
+{
+"type": "ByteString",
+"value": "AQo="
+},
+{
+"type": "ByteString",
+"value": "ARM="
+},
+{
+"type": "ByteString",
+"value": "ARk="
+},
+{
+"type": "ByteString",
+"value": "ARw="
+},
+{
+"type": "ByteString",
+"value": "AR4="
+},
+{
+"type": "ByteString",
+"value": "ASA="
+},
+{
+"type": "ByteString",
+"value": "ASM="
+},
+{
+"type": "ByteString",
+"value": "ASQ="
+}
+]
+},
+{
+"type": "Boolean",
+"value": false
 }
 ],
 "state": "HALT"
@@ -901,6 +1068,18 @@
 {
 "type": "ByteString",
 "value": "AAE="
+}
+],
+"state": "HALT"
+},
+"[\"invokescript\",[\"yEoMAgALCNBKDAIAEwjQSgwCABkI0EoMAgAcCNBKDAIAHgjQSgwCACAI0EoMAgAjCNBKDAIAJQjQSgwCAQoI0EoMAgETCNBKDAIBGQjQSgwCARwI0EoMAgEeCNBKDAIBIAjQSgwCASMI0EoMAgEkCNDCHwwGdG9rZW5zDBTlVEyOhJwxayqxHd7JYpHT91F6V0FifVtSS8omJkpBnAjtnCYeSkHzVL8dStlBJgQQzhJNS8smCBJNUNIi3UUi2kU=\"]]": {
+"exception": null,
+"gasconsumed": "2465896",
+"notifications": [],
+"stack": [
+{
+"type": "Map",
+"value": []
 }
 ],
 "state": "HALT"

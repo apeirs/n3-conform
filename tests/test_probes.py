@@ -2,10 +2,11 @@
 
 import unittest
 
-from helpers import replay
+from helpers import GHOST, replay
 
 from n3conform.conform import check_deployed, resolve
-from n3conform.probes import FRESH_A, FRESH_B, probe_account
+from n3conform.probes import FRESH_A, FRESH_B, Prober, probe_account
+from n3conform.vm import disassemble
 from n3conform.report import FAIL, PASS, WARN
 
 
@@ -57,13 +58,70 @@ class Nep11Probes(unittest.TestCase):
             self.assertIn(code, probe_codes(res, PASS))
         self.assertIn("token id used: 0x0001", res.notes)
 
+    def test_ghostmarket_royalty_and_iterators(self):
+        # NEP-24: royaltyInfo(0x0001, GAS, 1 GAS) = [[NMV6PX…, 10000000]], a 10% royalty.
+        res = check_deployed(replay("ghostmarket_nft.json"), "7")
+        for code in ("royalty.halt", "royalty.shape", "royalty.recipient", "royalty.amount",
+                     "tokensof.ownerof", "tokensof.subset"):
+            self.assertIn(code, probe_codes(res, PASS))
+        msg = next(f.message for f in res.findings if f.code == "royalty.amount")
+        self.assertIn("10000000 of 100000000", msg)
+        self.assertIn("(16)", next(f.message for f in res.findings if f.code == "tokensof.subset"))
+
     def test_empty_tokens_iterator(self):
         res = check_deployed(replay("lizard_nft.json"), "334")
         self.assertEqual(probe_codes(res, WARN), ["tokens.empty"])
         self.assertIn("totalSupply() = 795", next(f.message for f in res.findings if f.code == "tokens.empty"))
 
 
+class Nep11DivisibleProbes(unittest.TestCase):
+    def test_mainnet_divisible_has_no_tokens_yet(self):
+        # id 264 ForeL∞K is the only divisible NEP-11 among mainnet ids 1-1000 (2026-12-03), and nothing is minted.
+        res = check_deployed(replay("forelook_divisible.json"), "264")
+        self.assertEqual(res.probed, ["NEP-11"])
+        self.assertIn("totalsupply", probe_codes(res, PASS))
+        self.assertTrue(any(n.startswith("no token id found") for n in res.notes))
+
+    def test_neofs_object_nft_passes(self):
+        # testnet: NeoFS Object NFT (neo-go), a divisible NEP-11 with decimals 2 and one token owned 100/100.
+        res = check_deployed(replay("testnet_neofs_object_nft.json"), "0xc8eb9fb6ea68798a7bc473f3b8bcb3555d6f5da7")
+        self.assertEqual(probe_codes(res, FAIL) + probe_codes(res, WARN), [])
+        for code in ("ownerof.coowners", "balanceof.token", "tokensof", "tokensof.subset", "transfer.nowitness",
+                     "transfer.partial", "transfer.partial.deltas", "transfer.partial.owners"):
+            self.assertIn(code, probe_codes(res, PASS))
+        self.assertNotIn("tokensof.ownerof", probe_codes(res, PASS))  # ownerOf is an iterator here
+        self.assertIn("(+1 / -1)", next(f.message for f in res.findings if f.code == "transfer.partial.deltas"))
+        self.assertIn("still lists the sender", next(f.message for f in res.findings
+                                                      if f.code == "transfer.partial.owners"))
+
+    def test_owner_iterator_empty(self):
+        # testnet ForeL∞K id 1114: tokens() lists 0x01 and totalSupply is 4.2e18, but ownerOf(0x01) yields no one.
+        res = check_deployed(replay("testnet_forelook_no_owners.json"), "0x4569e04baed358ae4e4f8f01ba7f6792cf4c3048")
+        self.assertEqual(probe_codes(res, FAIL), ["ownerof.coowners"])
+        self.assertIn("yields no co-owner", next(f.message for f in res.findings if f.code == "ownerof.coowners"))
+
+
+class RoyaltyProbes(unittest.TestCase):
+    def test_royalty_pairs_returned_as_maps(self):
+        # testnet SampleRoyaltyNEP11Token: royaltyInfo returns an Array of Maps, not of [recipient, amount] pairs.
+        res = check_deployed(replay("testnet_sample_royalty.json"), "0x09a1a5ffa2581bc14bcd1c46075cbf6225015680")
+        self.assertIn("royalty.halt", probe_codes(res, PASS))
+        self.assertIn("royalty.shape", probe_codes(res, FAIL))
+        self.assertIn("returned Array[Map]", next(f.message for f in res.findings if f.code == "royalty.shape"))
+        self.assertFalse({"royalty.recipient", "royalty.amount"} & {f.code for f in res.findings})
+
+
 class Helpers(unittest.TestCase):
+    def test_iterator_scripts_jump_inside_the_script(self):
+        p = Prober(None, GHOST, {})
+        for body in (p.collect_code("tokens", []), p.collect_code("ownerOf", [b"\x01"], 16)):
+            ins = disassemble(body)
+            starts = {i.offset for i in ins}
+            jumps = [i.jump_target() for i in ins if i.name.startswith("JMP")]
+            self.assertTrue(jumps)
+            for target in jumps:
+                self.assertIn(target, starts)
+
     def test_probe_accounts_are_fixed_and_distinct(self):
         self.assertEqual(probe_account("A"), FRESH_A)
         self.assertNotEqual(FRESH_A, FRESH_B)

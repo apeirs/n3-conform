@@ -1,0 +1,46 @@
+SampleRoyaltyNEP11Token (id 2197)  0x09a1a5ffa2581bc14bcd1c46075cbf6225015680
+  testnet at block 21,551,584 · compiled by Neo.Compiler.CSharp 3.7.4+c75c29a87b9a0562b287036180456383d70... · declares NEP-11 · update counter 0
+  verdict: DOES NOT CONFORM  (3 fail, 1 warn, 6 info, 13 pass)
+
+Standards (manifest against the NEP interfaces)
+  WARN  NEP-24 (NFT royalties): implemented but not declared in supportedstandards (matches it); wallets and explorers that read supportedstandards will not list it as one
+  INFO  NEP-22 (contract update): implemented but not declared in supportedstandards (has 1 signature problem(s))
+  INFO  NEP-30 (contract witness verification): implemented but not declared in supportedstandards (matches it)
+  PASS  NEP-11 (non-divisible): declared, every required method and event matches the standard
+
+Manifest
+  INFO  permissions: may call any method of any contract
+
+NEF
+  INFO  compiled by Neo.Compiler.CSharp 3.7.4+c75c29a87b9a0562b287036180456383d70..., no source link in the NEF
+
+Bytecode (every path from each ABI method)
+  INFO  upgradeable: update/3 can call ContractManagement.update; a witness/caller check (CheckWitness) is on its paths
+  PASS  walked 1268 instructions from 20 ABI method(s); 6 method token(s), 9 distinct syscall(s)
+
+Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
+  INFO  symbol() = 'SampleRoyalty' (the standard recommends 3-8 uppercase letters)
+  PASS  decimals() = 0
+  FAIL  totalSupply() did not return a non-negative integer: HALT, returned 0x01
+  PASS  ownerOf(first token) = NdUL5oDPD159KeFpD5A9zw5xNF1xLX6nLT
+  PASS  royaltyInfo(token, GAS, 100000000) HALTs
+  FAIL  royaltyInfo(token, GAS, 100000000) returned Array[Map]; NEP-24 says an Array of [royaltyRecipient: Hash160, royaltyAmount: Integer] pairs
+  PASS  balanceOf(owner) = 1
+  PASS  tokensOf(owner) yields at least one token
+  PASS  ownerOf agrees for every token tokensOf(owner) yields (1)
+  PASS  every token tokensOf(owner) yields (1) is also in tokens()
+  FAIL  properties(token): FAULT (at instruction 583 (RET): invalid return values count: expected 1, got 0)
+  PASS  transfer without the owner's witness returns false
+  PASS  transfer by the owner returns true and emits exactly Transfer(owner, to, 1, tokenId)
+  PASS  after the transfer ownerOf = receiver and balanceOf(receiver) = 1
+  PASS  transfer to a contract calls its onNEP11Payment
+
+Calls out (constant targets found in the code)
+  ContractManagement.getContract  <- mint/1, transfer/3
+  ContractManagement.update  <- update/3
+  StdLib.deserialize  <- _initialize/0, ownerOf/1, properties/1, royaltyInfo/3 …
+  StdLib.itoa  <- royaltyInfo/3, setRoyaltyInfo/2
+  StdLib.serialize  <- mint/1, setRoyaltyInfo/2, transfer/3
+
+Notes
+  - token id used: 0x01

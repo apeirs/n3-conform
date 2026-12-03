@@ -1,0 +1,601 @@
+{
+"[\"getblockcount\",[]]": 21551585,
+"[\"getcontractstate\",[\"0x09a1a5ffa2581bc14bcd1c46075cbf6225015680\"]]": {
+"hash": "0x09a1a5ffa2581bc14bcd1c46075cbf6225015680",
+"id": 2197,
+"manifest": {
+"abi": {
+"events": [
+{
+"name": "Transfer",
+"parameters": [
+{
+"name": "from",
+"type": "Hash160"
+},
+{
+"name": "to",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+},
+{
+"name": "tokenId",
+"type": "ByteArray"
+}
+]
+},
+{
+"name": "SetOwner",
+"parameters": [
+{
+"name": "newOwner",
+"type": "Hash160"
+}
+]
+},
+{
+"name": "SetMinter",
+"parameters": [
+{
+"name": "newMinter",
+"type": "Hash160"
+}
+]
+}
+],
+"methods": [
+{
+"name": "symbol",
+"offset": 2650,
+"parameters": [],
+"returntype": "String",
+"safe": true
+},
+{
+"name": "decimals",
+"offset": 2665,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "totalSupply",
+"offset": 49,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "balanceOf",
+"offset": 95,
+"parameters": [
+{
+"name": "owner",
+"type": "Hash160"
+}
+],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "ownerOf",
+"offset": 359,
+"parameters": [
+{
+"name": "tokenId",
+"type": "ByteArray"
+}
+],
+"returntype": "Hash160",
+"safe": true
+},
+{
+"name": "properties",
+"offset": 2680,
+"parameters": [
+{
+"name": "tokenId",
+"type": "ByteArray"
+}
+],
+"returntype": "Map",
+"safe": true
+},
+{
+"name": "tokens",
+"offset": 588,
+"parameters": [],
+"returntype": "InteropInterface",
+"safe": true
+},
+{
+"name": "tokensOf",
+"offset": 626,
+"parameters": [
+{
+"name": "owner",
+"type": "Hash160"
+}
+],
+"returntype": "InteropInterface",
+"safe": true
+},
+{
+"name": "transfer",
+"offset": 730,
+"parameters": [
+{
+"name": "to",
+"type": "Hash160"
+},
+{
+"name": "tokenId",
+"type": "ByteArray"
+},
+{
+"name": "data",
+"type": "Any"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "getOwner",
+"offset": 1540,
+"parameters": [],
+"returntype": "Hash160",
+"safe": true
+},
+{
+"name": "setOwner",
+"offset": 1603,
+"parameters": [
+{
+"name": "newOwner",
+"type": "Any"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "getMinter",
+"offset": 1731,
+"parameters": [],
+"returntype": "Hash160",
+"safe": true
+},
+{
+"name": "setMinter",
+"offset": 1776,
+"parameters": [
+{
+"name": "newMinter",
+"type": "Any"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "mint",
+"offset": 1885,
+"parameters": [
+{
+"name": "to",
+"type": "Hash160"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "currentCount",
+"offset": 2015,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "setRoyaltyInfo",
+"offset": 2043,
+"parameters": [
+{
+"name": "tokenId",
+"type": "ByteArray"
+},
+{
+"name": "royaltyInfos",
+"type": "Array"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "royaltyInfo",
+"offset": 2341,
+"parameters": [
+{
+"name": "tokenId",
+"type": "ByteArray"
+},
+{
+"name": "royaltyToken",
+"type": "Hash160"
+},
+{
+"name": "salePrice",
+"type": "Integer"
+}
+],
+"returntype": "Array",
+"safe": true
+},
+{
+"name": "verify",
+"offset": 2492,
+"parameters": [],
+"returntype": "Boolean",
+"safe": true
+},
+{
+"name": "update",
+"offset": 2498,
+"parameters": [
+{
+"name": "nefFile",
+"type": "ByteArray"
+},
+{
+"name": "manifest",
+"type": "ByteArray"
+},
+{
+"name": "data",
+"type": "Any"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "_initialize",
+"offset": 2542,
+"parameters": [],
+"returntype": "Void",
+"safe": false
+}
+]
+},
+"extra": {
+"Author": "core-dev",
+"Description": "A sample of NEP-11 Royalty Feature",
+"Sourcecode": "https://github.com/neo-project/neo-devpack-dotnet/tree/master/examples/",
+"Version": "0.0.1"
+},
+"features": {},
+"groups": [],
+"name": "SampleRoyaltyNEP11Token",
+"permissions": [
+{
+"contract": "*",
+"methods": "*"
+}
+],
+"supportedstandards": [
+"NEP-11"
+],
+"trusts": []
+},
+"nef": {
+"checksum": 2817089740,
+"compiler": "Neo.Compiler.CSharp 3.7.4+c75c29a87b9a0562b287036180456383d70...",
+"magic": 860243278,
+"script": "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",
+"source": "",
+"tokens": [
+{
+"callflags": "All",
+"hash": "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0",
+"hasreturnvalue": true,
+"method": "deserialize",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0",
+"hasreturnvalue": true,
+"method": "serialize",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"hasreturnvalue": true,
+"method": "getContract",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0x726cb6e0cd8628a1350a611384688911ab75f51b",
+"hasreturnvalue": true,
+"method": "sha256",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0",
+"hasreturnvalue": true,
+"method": "itoa",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"hasreturnvalue": false,
+"method": "update",
+"paramcount": 3
+}
+]
+},
+"updatecounter": 0
+},
+"[\"invokefunction\",[\"0x09a1a5ffa2581bc14bcd1c46075cbf6225015680\",\"balanceOf\",[{\"type\":\"Hash160\",\"value\":\"0x1b8515876a42de583dcb6ed10d09b2f0ace498c0\"}]]]": {
+"exception": null,
+"gasconsumed": "94752",
+"notifications": [],
+"stack": [
+{
+"type": "Integer",
+"value": "1"
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x09a1a5ffa2581bc14bcd1c46075cbf6225015680\",\"decimals\",[]]]": {
+"exception": null,
+"gasconsumed": "46986",
+"notifications": [],
+"stack": [
+{
+"type": "Integer",
+"value": "0"
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x09a1a5ffa2581bc14bcd1c46075cbf6225015680\",\"ownerOf\",[{\"type\":\"ByteArray\",\"value\":\"AQ==\"}]]]": {
+"exception": null,
+"gasconsumed": "135725",
+"notifications": [],
+"stack": [
+{
+"type": "ByteString",
+"value": "wJjkrPCyCQ3Rbss9WN5CaocVhRs="
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x09a1a5ffa2581bc14bcd1c46075cbf6225015680\",\"properties\",[{\"type\":\"ByteArray\",\"value\":\"AQ==\"}]]]": {
+"exception": "at instruction 583 (RET): invalid return values count: expected 1, got 0",
+"gasconsumed": "153850",
+"notifications": [],
+"stack": [],
+"state": "FAULT"
+},
+"[\"invokefunction\",[\"0x09a1a5ffa2581bc14bcd1c46075cbf6225015680\",\"royaltyInfo\",[{\"type\":\"ByteArray\",\"value\":\"AQ==\"},{\"type\":\"Hash160\",\"value\":\"0xd2a4cff31913016155e38e474a2c06d08be276cf\"},{\"type\":\"Integer\",\"value\":\"100000000\"}]]]": {
+"exception": null,
+"gasconsumed": "243538",
+"notifications": [],
+"stack": [
+{
+"type": "Array",
+"value": [
+{
+"type": "Map",
+"value": [
+{
+"key": {
+"type": "ByteString",
+"value": "cm95YWx0eVJlY2lwaWVudA=="
+},
+"value": {
+"type": "ByteString",
+"value": "YpkzHleMZkUx9L+Sf9jYMSvSNDg="
+}
+},
+{
+"key": {
+"type": "ByteString",
+"value": "cm95YWx0eUFtb3VudA=="
+},
+"value": {
+"type": "Integer",
+"value": "700"
+}
+}
+]
+}
+]
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x09a1a5ffa2581bc14bcd1c46075cbf6225015680\",\"symbol\",[]]]": {
+"exception": null,
+"gasconsumed": "47571",
+"notifications": [],
+"stack": [
+{
+"type": "ByteString",
+"value": "U2FtcGxlUm95YWx0eQ=="
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x09a1a5ffa2581bc14bcd1c46075cbf6225015680\",\"totalSupply\",[]]]": {
+"exception": null,
+"gasconsumed": "69781",
+"notifications": [],
+"stack": [
+{
+"type": "ByteString",
+"value": "AQ=="
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x09a1a5ffa2581bc14bcd1c46075cbf6225015680\",\"transfer\",[{\"type\":\"Hash160\",\"value\":\"0x0b18ff269cc18b2b549fc997cad3a5bf477b65a7\"},{\"type\":\"ByteArray\",\"value\":\"AQ==\"},{\"type\":\"Any\"}]]]": {
+"exception": null,
+"gasconsumed": "145010",
+"notifications": [],
+"stack": [
+{
+"type": "Boolean",
+"value": false
+}
+],
+"state": "HALT"
+},
+"[\"invokefunction\",[\"0x09a1a5ffa2581bc14bcd1c46075cbf6225015680\",\"transfer\",[{\"type\":\"Hash160\",\"value\":\"0x726cb6e0cd8628a1350a611384688911ab75f51b\"},{\"type\":\"ByteArray\",\"value\":\"AQ==\"},{\"type\":\"Any\"}],[{\"account\":\"0x1b8515876a42de583dcb6ed10d09b2f0ace498c0\",\"scopes\":\"CalledByEntry\"}]]]": {
+"exception": "at instruction 1057 (SYSCALL): System.Contract.Call failed: method not found: onNEP11Payment/4",
+"gasconsumed": "761494",
+"notifications": [
+{
+"contract": "0x09a1a5ffa2581bc14bcd1c46075cbf6225015680",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "wJjkrPCyCQ3Rbss9WN5CaocVhRs="
+},
+{
+"type": "ByteString",
+"value": "G/V1qxGJaIQTYQo1oSiGzeC2bHI="
+},
+{
+"type": "Integer",
+"value": "1"
+},
+{
+"type": "ByteString",
+"value": "AQ=="
+}
+]
+}
+}
+],
+"stack": [],
+"state": "FAULT"
+},
+"[\"invokescript\",[\"CwwBAQwUp2V7R7+l08qXyZ9UK4vBnCb/GAsTwB8MCHRyYW5zZmVyDBSAVgElYr9cB0YczUvBG1ii/6WhCUFifVtSDAEBEcAfDAdvd25lck9mDBSAVgElYr9cB0YczUvBG1ii/6WhCUFifVtSDBSnZXtHv6XTypfJn1Qri8GcJv8YCxHAHwwJYmFsYW5jZU9mDBSAVgElYr9cB0YczUvBG1ii/6WhCUFifVtS\",[{\"account\":\"0x1b8515876a42de583dcb6ed10d09b2f0ace498c0\",\"scopes\":\"CalledByEntry\"}]]]": {
+"exception": null,
+"gasconsumed": "965331",
+"notifications": [
+{
+"contract": "0x09a1a5ffa2581bc14bcd1c46075cbf6225015680",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "wJjkrPCyCQ3Rbss9WN5CaocVhRs="
+},
+{
+"type": "ByteString",
+"value": "p2V7R7+l08qXyZ9UK4vBnCb/GAs="
+},
+{
+"type": "Integer",
+"value": "1"
+},
+{
+"type": "ByteString",
+"value": "AQ=="
+}
+]
+}
+}
+],
+"stack": [
+{
+"type": "Boolean",
+"value": true
+},
+{
+"type": "ByteString",
+"value": "p2V7R7+l08qXyZ9UK4vBnCb/GAs="
+},
+{
+"type": "Integer",
+"value": "1"
+}
+],
+"state": "HALT"
+},
+"[\"invokescript\",[\"DAEBEcAfDAdvd25lck9mDBSAVgElYr9cB0YczUvBG1ii/6WhCUFifVtS\"]]": {
+"exception": null,
+"gasconsumed": "135725",
+"notifications": [],
+"stack": [
+{
+"type": "ByteString",
+"value": "wJjkrPCyCQ3Rbss9WN5CaocVhRs="
+}
+],
+"state": "HALT"
+},
+"[\"invokescript\",[\"DBTAmOSs8LIJDdFuyz1Y3kJqhxWFGxHAHwwIdG9rZW5zT2YMFIBWASViv1wHRhzNS8EbWKL/paEJQWJ9W1LCUEvKILUmFEpBnAjtnCYQS0tB81S/Hc8i6kUJIgRFCCE=\"]]": {
+"exception": null,
+"gasconsumed": "160367",
+"notifications": [],
+"stack": [
+{
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "AQ=="
+}
+]
+},
+{
+"type": "Boolean",
+"value": true
+}
+],
+"state": "HALT"
+},
+"[\"invokescript\",[\"wh8MBnRva2VucwwUgFYBJWK/XAdGHM1LwRtYov+loQlBYn1bUkpBnAjtnDlB81S/HQ==\"]]": {
+"exception": null,
+"gasconsumed": "115169",
+"notifications": [],
+"stack": [
+{
+"type": "ByteString",
+"value": "AQ=="
+}
+],
+"state": "HALT"
+},
+"[\"invokescript\",[\"yEoMAQEI0MIfDAZ0b2tlbnMMFIBWASViv1wHRhzNS8EbWKL/paEJQWJ9W1JLyiYmSkGcCO2cJh5KQfNUvx1K2UEmBBDOEk1LyyYIEk1Q0iLdRSLaRQ==\"]]": {
+"exception": null,
+"gasconsumed": "123501",
+"notifications": [],
+"stack": [
+{
+"type": "Map",
+"value": []
+}
+],
+"state": "HALT"
+}
+}

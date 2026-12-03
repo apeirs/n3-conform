@@ -31,7 +31,12 @@ It checks three things:
    - `true` and a `Transfer` event for an amount of 0 and for a self-transfer;
    - exact balance deltas;
    - `onNEP17Payment`/`onNEP11Payment` called on contract receivers;
-   - `ownerOf`, `tokensOf` and `properties` for NFTs.
+   - `ownerOf`, `tokensOf` and `properties` for NFTs, and that every token `tokensOf(owner)` yields is owned by
+     that owner and listed by `tokens()`;
+   - for divisible NFTs: the `ownerOf` co-owner iterator, `balanceOf(owner, tokenId)`, and a partial
+     `transfer(from, to, amount, tokenId, data)` with exact per-token balance deltas;
+   - NEP-24 `royaltyInfo(tokenId, GAS, 1 GAS)`: it must HALT and return an Array of `[recipient, amount]` pairs with
+     20-byte recipients.
 
 No keys, no indexer, no dependencies beyond the Python standard library (3.10+). Exit code 0 means it conforms and
 1 means it does not (with `--strict`, warnings count too). Exit code 2 is an error. `--json` gives machine-readable
@@ -189,16 +194,20 @@ GasToken (id -6)  0xd2a4cff31913016155e38e474a2c06d08be276cf
 ```
 
 `n3-conform check 7` checks GhostMarket's NFT contract. It passes every NEP-11 probe: it finds a token through
-`tokens()` and checks its owner, `balanceOf` and `tokensOf`. A simulated transfer by the owner then moves it and
-calls `onNEP11Payment`. The only remarks are event parameter names (`from_addr`/`to_addr`):
+`tokens()` and checks its owner, its NEP-24 royalty, `balanceOf` and `tokensOf`. A simulated transfer by the owner
+then moves it and calls `onNEP11Payment`. The only remarks are event parameter names (`from_addr`/`to_addr`):
 
 ```
 GhostMarket.NFT (id 7)  0x577a51f7d39162c9de1db12a6b319c848e4c54e5
-  mainnet at block 15,311,876 · compiled by neo3-boa by COZ-1.2.0 · declares NEP-24, NEP-11 · update counter 16
-  verdict: CONFORMS WITH WARNINGS  (0 fail, 2 warn, 8 info, 14 pass)
+  mainnet at block 15,410,640 · compiled by neo3-boa by COZ-1.2.0 · declares NEP-24, NEP-11 · update counter 16
+  verdict: CONFORMS WITH WARNINGS  (0 fail, 2 warn, 8 info, 20 pass)
 ...
 Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
   PASS  ownerOf(first token) = Ndr9zZP9R2bzHN62skQMEpQufLYuGXBucV
+  PASS  royaltyInfo(token, GAS, 100000000) returns an Array of 1 [recipient, amount] pair(s)
+  PASS  each royaltyAmount is within 0..salePrice (10000000 of 100000000)
+  PASS  ownerOf agrees for every token tokensOf(owner) yields (16)
+  PASS  every token tokensOf(owner) yields (16) is also in tokens()
   PASS  transfer without the owner's witness returns false
   PASS  transfer by the owner returns true and emits exactly Transfer(owner, to, 1, tokenId)
   PASS  after the transfer ownerOf = receiver and balanceOf(receiver) = 1
@@ -219,7 +228,7 @@ Exit code 1 stops the pipeline.
 ### As a GitHub Action
 
 ```yaml
-- uses: apeirs/n3-conform@v0.2.1
+- uses: apeirs/n3-conform@v0.3.0
   with:
     nef: bin/sc/Token.nef
     manifest: bin/sc/Token.manifest.json
@@ -288,7 +297,23 @@ from the token's storage and uses the one with the highest balance.
 | PASS | A check that ran and held |
 
 Every finding has a stable code (`nep17.method.safe`, `event.arity`, `transfer.insufficient`, …) in `--json`
-output, so CI can allow-list a known one.
+output, so CI can allow-list a known one. The NFT iterator, divisible NEP-11 and NEP-24 probes use these codes:
+
+| Code | Level if broken | What was checked |
+| --- | --- | --- |
+| `tokensof.ownerof` | FAIL | `ownerOf(id)` returns the owner for every id `tokensOf(owner)` yields (non-divisible NFTs, first 16 ids) |
+| `tokensof.subset` | WARN | every id `tokensOf(owner)` yields is also yielded by `tokens()`. The full `tokens()` iterator is walked inside the VM; if that runs out of GAS the check is noted, not judged |
+| `ownerof.coowners` | FAIL | divisible NFTs: `ownerOf(id)` HALTs and yields at least one co-owner, each a 20-byte account |
+| `balanceof.token` | FAIL / WARN | divisible NFTs: `balanceOf(co-owner, id)` is above 0 (FAIL if not), and `balanceOf(unused account, id)` is 0 (WARN if not) |
+| `tokensof` | FAIL | `tokensOf(co-owner)` yields at least one token (also run for non-divisible NFTs) |
+| `transfer.nowitness` | FAIL / WARN | a transfer without the sender's witness returns `false`; FAIL if it returns `true`, WARN if it FAULTs |
+| `transfer.partial` | FAIL | divisible NFTs: a co-owner's `transfer(from, to, 1, id, null)` returns `true` and emits exactly one `Transfer(from, to, 1, id)` |
+| `transfer.partial.deltas` | FAIL | after it, `balanceOf(to, id)` rose by exactly 1 and `balanceOf(from, id)` fell by exactly 1 |
+| `transfer.partial.owners` | FAIL | after it, `ownerOf(id)` lists the receiver, and lists the sender only while the sender still holds a share |
+| `royalty.halt` | FAIL | NEP-24 `royaltyInfo(id, GAS, 100000000)` HALTs for a token that exists |
+| `royalty.shape` | FAIL | it returns an Array whose items are 2-item Arrays/Structs `[recipient, amount]`. An empty Array (no royalty) passes |
+| `royalty.recipient` | FAIL | each recipient is a 20-byte account hash |
+| `royalty.amount` | WARN | each amount is between 0 and the sale price. NEP-24 sets no cap, so a royalty above the price is a warning |
 
 ## Limits
 
@@ -297,8 +322,9 @@ output, so CI can allow-list a known one.
 - "A witness check is reachable" means a `CheckWitness`/`CheckSig`/caller check is on some path from the method.
   It does not mean the check guards the right account.
 - The probes need a holder with a balance (NEP-17) or a token found through `tokens()`/`tokensOf()` (NEP-11). If
-  none is found, the tool says so and skips those probes. Transfer probes for divisible NEP-11 are not
-  implemented yet; their `ownerOf` is still checked.
+  none is found, the tool says so and skips those probes.
+- Iterators are read inside the VM with `invokescript`, not through RPC sessions, so any public node works.
+  `ownerOf` and `tokensOf` are read up to 16 items, and the co-owner check after a transfer up to 64.
 - Native contracts are checked through their manifest and the probes only.
 
 ## Development
@@ -308,8 +334,11 @@ PYTHONPATH=src:tests python -m unittest discover -s tests -t . -v      # offline
 N3_LIVE=1 PYTHONPATH=src:tests python -m unittest tests.test_live -v   # live mainnet and testnet
 ```
 
-`tests/fixtures/` holds the recorded RPC answers for eight mainnet contracts and a 60-id scan, plus a token
-compiled by neo-mamba, together with the expected text output. The CLI tests replay them and compare the
+`tests/fixtures/` holds the recorded RPC answers for nine mainnet contracts, three testnet contracts and a
+60-id scan, plus a token compiled by neo-mamba, together with the expected text output. Mainnet has no divisible
+NEP-11 with a minted token and no NEP-24 contract that breaks the royalty shape, so those paths are recorded on
+testnet: NeoFS Object NFT (divisible, passes), ForeL∞K `0x4569e0…` (divisible, `ownerOf` yields no co-owner) and
+SampleRoyaltyNEP11Token (royalty pairs returned as Maps). The CLI tests replay them and compare the
 output byte for byte. Record a new one with `--record FILE`, and replay it with `--replay FILE`.
 
 Related tools from the same author: [n3-trace](https://github.com/apeirs/n3-trace) (transactions like a debugger),

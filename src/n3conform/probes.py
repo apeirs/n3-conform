@@ -15,9 +15,44 @@ from typing import Any
 from .codec import as_int, b64d, hash_to_le, le_to_address, le_to_hash, stack_value
 from .report import FAIL, INFO, PASS, WARN, Finding
 from .rpc import RpcError
-from .vm import BY_NAME, emit_contract_call, syscall_id
+from .vm import BY_NAME, emit_contract_call, emit_push, syscall_id
 
 CRYPTOLIB = "0x726cb6e0cd8628a1350a611384688911ab75f51b"  # a deployed contract with no onNEP17/11Payment
+GAS = "0xd2a4cff31913016155e38e474a2c06d08be276cf"  # royaltyToken for the NEP-24 probe
+SALE_PRICE = 100_000_000  # salePrice for the NEP-24 probe: 1 GAS in its smallest unit
+ITER_LIMIT = 64  # most values read from one iterator in one simulation
+
+
+def _op(*names: str) -> bytes:
+    return bytes(BY_NAME[n] for n in names)
+
+
+def _sys(name: str) -> bytes:
+    return _op("SYSCALL") + syscall_id(name)
+
+
+def _asm(*parts: Any) -> bytes:
+    """Join code with labels: a str is a label, ("JMP"|"JMPIF"|"JMPIFNOT", label) a 2-byte jump to it."""
+    pos, labels = 0, {}
+    for p in parts:
+        if isinstance(p, str):
+            labels[p] = pos
+        else:
+            pos += 2 if isinstance(p, tuple) else len(p)
+    out, pos = b"", 0
+    for p in parts:
+        if isinstance(p, tuple):
+            out += _op(p[0]) + (labels[p[1]] - pos).to_bytes(1, "little", signed=True)
+            pos += 2
+        elif isinstance(p, bytes):
+            out += p
+            pos += len(p)
+    return out
+
+
+def _unwrap(v: Any) -> Any:
+    """Some iterators yield [key, value] structs; the id or account is the first element."""
+    return v[0] if isinstance(v, list) and v else v
 
 
 def probe_account(tag: str) -> str:
@@ -121,10 +156,11 @@ class Prober:
             params.append(signers)
         return _run(self.rpc.call("invokefunction", params))
 
-    def script(self, calls: list[tuple[str, list[Any]]], signers: list[dict[str, str]] | None = None) -> Run:
+    def script(self, calls: list[tuple[str, list[Any]]], signers: list[dict[str, str]] | None = None,
+               tail: bytes = b"") -> Run:
         """Several calls to this contract in one simulated script; each call leaves its result on the stack."""
         le = hash_to_le(self.contract)
-        body = b"".join(emit_contract_call(le, m, a) for m, a in calls)
+        body = b"".join(emit_contract_call(le, m, a) for m, a in calls) + tail
         params: list[Any] = [base64.b64encode(body).decode()]
         if signers:
             params.append(signers)
@@ -141,6 +177,39 @@ class Prober:
         if isinstance(v, list) and v:  # some iterators yield [key, value] structs
             v = v[0]
         return r, v if isinstance(v, (bytes, bytearray)) else None
+
+    def collect_code(self, method: str, args: list[Any], limit: int = ITER_LIMIT) -> bytes:
+        """Script: call a method returning an iterator, leave [up to `limit` values] and `exhausted` on the stack."""
+        return _asm(emit_contract_call(hash_to_le(self.contract), method, args), _op("NEWARRAY0", "SWAP"),
+                    "loop", _op("OVER", "SIZE") + emit_push(limit) + _op("LT"), ("JMPIFNOT", "full"),
+                    _op("DUP") + _sys("System.Iterator.Next"), ("JMPIFNOT", "done"),
+                    _op("OVER", "OVER") + _sys("System.Iterator.Value") + _op("APPEND"), ("JMP", "loop"),
+                    "full", _op("DROP", "PUSHF"), ("JMP", "end"),
+                    "done", _op("DROP", "PUSHT"), "end", _op("NOP"))  # a jump may not target the end of the script
+
+    def collect(self, method: str, args: list[Any], limit: int = ITER_LIMIT) -> tuple[Run, list[Any], bool]:
+        """Up to `limit` values of an iterator, read inside the VM, and whether the iterator ended."""
+        r = _run(self.rpc.call("invokescript", [base64.b64encode(self.collect_code(method, args, limit)).decode()]))
+        if not r.halt or not isinstance(r.value(0), list):
+            return r, [], False
+        return r, [_unwrap(v) for v in r.value(0)], r.value(1) is True
+
+    def missing_from(self, method: str, ids: list[bytes]) -> Run:
+        """Walk the whole iterator `method`() in the VM; returns a Map of the `ids` it never yields.
+
+        Stops as soon as every id was seen, so the gas spent is bounded by where the ids are.
+        """
+        prelude = b"".join(_op("DUP") + emit_push(i) + _op("PUSHT", "SETITEM") for i in ids)
+        body = _asm(_op("NEWMAP") + prelude + emit_contract_call(hash_to_le(self.contract), method, []),
+                    "loop", _op("OVER", "SIZE"), ("JMPIFNOT", "done"),
+                    _op("DUP") + _sys("System.Iterator.Next"), ("JMPIFNOT", "done"),
+                    _op("DUP") + _sys("System.Iterator.Value") + _op("DUP", "ISTYPE") + b"\x41", ("JMPIFNOT", "key"),
+                    _op("PUSH0", "PICKITEM"),
+                    "key", _op("PUSH2", "PICK", "OVER", "HASKEY"), ("JMPIFNOT", "skip"),
+                    _op("PUSH2", "PICK", "SWAP", "REMOVE"), ("JMP", "loop"),
+                    "skip", _op("DROP"), ("JMP", "loop"),
+                    "done", _op("DROP"))
+        return _run(self.rpc.call("invokescript", [base64.b64encode(body).decode()]))
 
     def add(self, level: str, code: str, message: str, **detail: Any) -> None:
         self.findings.append(Finding(level, "probe", code, message, detail))
@@ -364,9 +433,7 @@ class Prober:
             self.add(WARN, "tokenid.length", f"token id is {len(token_id)} bytes; NEP-11 says ids SHOULD be at most 64")
         self.notes.append(f"token id used: {_show(token_id)}")
         if divisible:
-            r = self.invoke("ownerOf", [bytearray_(token_id)])
-            self.add(PASS if r.halt else FAIL, "ownerof", f"ownerOf(token) on a divisible NFT: {r.outcome()}")
-            self.notes.append("transfer probes cover non-divisible NEP-11 only")
+            self.nep11_divisible(bytes(token_id))
             return self.findings
         r = self.invoke("ownerOf", [bytearray_(token_id)])
         owner_le = r.value() if r.halt else None
@@ -375,17 +442,20 @@ class Prober:
             return self.findings
         owner = le_to_hash(bytes(owner_le))
         self.add(PASS, "ownerof", f"ownerOf(first token) = {_who(owner)}")
+        if self.has("royaltyInfo", 3):  # only once the token is known to exist
+            self.royalty(bytes(token_id))
         b = self.invoke("balanceOf", [h160(owner)])
         if b.halt and isinstance(b.value(), int) and b.value() >= 1:
             self.add(PASS, "balanceof.owner", f"balanceOf(owner) = {b.value()}")
         else:
             self.add(FAIL, "balanceof.owner", f"balanceOf(owner of a token) should be at least 1: {b.outcome()}")
-        tr, tok = self.first_of_iterator("tokensOf", [bytes(owner_le)])
-        if tok is None:
+        tr, owned, _ = self.collect("tokensOf", [bytes(owner_le)], 16)
+        if not owned:
             self.add(FAIL, "tokensof", f"tokensOf(owner) yields nothing although ownerOf says it owns a token: "
                      f"{tr.outcome()}")
         else:
             self.add(PASS, "tokensof", "tokensOf(owner) yields at least one token")
+            self.iterators(owner, owned)
         if self.has("properties", 1):
             res = self.rpc.call("invokefunction", [self.contract, "properties", [bytearray_(token_id)]])
             p = _run(res)
@@ -437,6 +507,183 @@ class Prober:
         else:
             self.add(WARN, "transfer.callback", f"transfer to a contract without onNEP11Payment: {r.outcome()}")
         return self.findings
+
+    def iterators(self, owner: str, owned: list[Any]) -> None:
+        """tokensOf(owner) against ownerOf (non-divisible) and against tokens()."""
+        ids = [bytes(t) for t in owned if isinstance(t, (bytes, bytearray))]
+        if not ids:
+            return
+        if not self.has("balanceOf", 2):
+            r = self.script([("ownerOf", [t]) for t in ids])
+            bad = [(t, v) for t, v in zip(ids, r.stack) if v != hash_to_le(owner)] if r.halt else []
+            if not r.halt:
+                self.add(FAIL, "tokensof.ownerof", f"ownerOf of the tokens tokensOf(owner) yields: {r.outcome()}")
+            elif bad:
+                self.add(FAIL, "tokensof.ownerof", f"tokensOf({_who(owner)}) yields {len(bad)} of {len(ids)} token(s) "
+                         f"that ownerOf gives to another account, e.g. ownerOf({_show(bad[0][0])}) = "
+                         f"{_show(bad[0][1])}; wallets and marketplaces read both and disagree")
+            else:
+                self.add(PASS, "tokensof.ownerof", f"ownerOf agrees for every token tokensOf(owner) yields ({len(ids)})")
+        if not self.has("tokens", 0):
+            return
+        r = self.missing_from("tokens", ids)
+        if not r.halt:
+            self.notes.append(f"tokensOf(owner) against tokens() not judged: walking tokens() {r.outcome()}")
+            return
+        raw = r.stack[0] if r.stack else []
+        missing = [b64d((kv.get("key") or {}).get("value") or "") for kv in raw if isinstance(kv, dict)] \
+            if isinstance(raw, list) else []
+        if missing:
+            self.add(WARN, "tokensof.subset", f"{len(missing)} of the {len(ids)} token(s) tokensOf(owner) yields never "
+                     f"appear in tokens(), e.g. {_show(missing[0])}; NEP-11 says tokens() returns every token minted, so "
+                     f"indexers that enumerate it miss them")
+        else:
+            self.add(PASS, "tokensof.subset", f"every token tokensOf(owner) yields ({len(ids)}) is also in tokens()")
+
+    def nep11_divisible(self, tok: bytes) -> None:
+        """Divisible NEP-11: the ownerOf iterator, balanceOf(owner, tokenId) and a partial transfer."""
+        r, owners, _ = self.collect("ownerOf", [tok], 16)
+        accounts = [bytes(o) for o in owners if isinstance(o, (bytes, bytearray)) and len(o) == 20]
+        if not r.halt:
+            self.add(FAIL, "ownerof.coowners", f"ownerOf(token) on a divisible NFT: {r.outcome()}; NEP-11 says it "
+                     f"returns an iterator of the token's co-owners")
+            return
+        if not owners:
+            self.add(FAIL, "ownerof.coowners", "ownerOf(token) yields no co-owner although tokens() lists the token")
+            return
+        bad = [o for o in owners if not (isinstance(o, (bytes, bytearray)) and len(o) == 20)]
+        if bad:
+            self.add(FAIL, "ownerof.coowners", f"ownerOf(token) yields {_show(bad[0])}, not a 20-byte account")
+        else:
+            self.add(PASS, "ownerof.coowners", f"ownerOf(token) yields {len(owners)} co-owner(s), each a 20-byte account")
+        if not accounts:
+            return
+        if self.has("royaltyInfo", 3):
+            self.royalty(tok)
+        owner_le = accounts[0]
+        owner = le_to_hash(owner_le)
+        b = self.script([("balanceOf", [owner_le, tok]), ("balanceOf", [hash_to_le(FRESH_A), tok])])
+        bal = _int(b.value(0)) if b.halt else 0
+        if not b.halt:
+            self.add(FAIL, "balanceof.token", f"balanceOf(co-owner, token): {b.outcome()}")
+        elif bal <= 0:
+            self.add(FAIL, "balanceof.token", f"ownerOf(token) lists {_who(owner)} but balanceOf(it, token) = "
+                     f"{_show(b.value(0))}")
+        elif b.value(1) != 0:
+            self.add(WARN, "balanceof.token", f"balanceOf(unused account, token) = {_show(b.value(1))}; NEP-11 says "
+                     f"it SHOULD return 0")
+        else:
+            self.add(PASS, "balanceof.token", f"balanceOf(co-owner, token) = {bal} and balanceOf(unused account, "
+                     f"token) = 0")
+        tr, owned, _ = self.collect("tokensOf", [owner_le], 16)
+        if not owned:
+            self.add(FAIL, "tokensof", f"tokensOf(co-owner) yields nothing although ownerOf lists it: {tr.outcome()}")
+        else:
+            self.add(PASS, "tokensof", "tokensOf(co-owner) yields at least one token")
+            self.iterators(owner, owned)
+        if bal <= 0:
+            return
+        self.notes.append(f"co-owner used for simulated transfers: {_who(owner)} (balance {bal})")
+        r = self.invoke("transfer", [h160(owner), h160(FRESH_B), integer(1), bytearray_(tok), ANY])
+        if r.halt and r.value() is True:
+            self.add(FAIL, "transfer.nowitness", "transfer(co-owner -> probe account, 1, token) with NO signer "
+                     "returned true: anyone can move anyone's share")
+        elif r.halt and r.value() is False:
+            self.add(PASS, "transfer.nowitness", "transfer without the sender's witness returns false")
+        else:
+            self.add(WARN, "transfer.nowitness", f"transfer without the sender's witness: {r.outcome()}; NEP-11 says "
+                     f"it SHOULD return false")
+        amount = 1
+        if bal < 2:
+            self.notes.append("the co-owner holds 1 unit, so the transfer probe moves all of it, not part")
+        to_le = hash_to_le(FRESH_B)
+        reads = [("balanceOf", [to_le, tok]), ("balanceOf", [owner_le, tok])]
+        # Stack (bottom to top): to, from, transfer result, to, from, [co-owners after], ownerOf iterator ended.
+        r = self.script(reads + [("transfer", [owner_le, to_le, amount, tok, None])] + reads, [signer(owner)],
+                        tail=self.collect_code("ownerOf", [tok]))
+        if not (r.halt and r.value(2) is True):
+            self.add(FAIL, "transfer.partial", f"transfer(co-owner -> probe account, {amount}, token) signed by the "
+                     f"co-owner: {_outcome_at(r, 2)}")
+            return
+        ev = r.events(self.contract, "Transfer")
+        if ev == [[owner_le, to_le, amount, tok]]:
+            self.add(PASS, "transfer.partial", f"transfer of {amount} unit by a co-owner returns true and emits exactly "
+                     f"Transfer(from, to, {amount}, tokenId)")
+        else:
+            self.add(FAIL, "transfer.partial", f"transfer of {amount} unit by a co-owner emitted "
+                     f"{[_args(e) for e in ev] or 'no Transfer'}, expected exactly one Transfer({_who(owner)}, "
+                     f"{_who(FRESH_B)}, {amount}, tokenId) (MUST)")
+        d_to, d_from = _int(r.value(3)) - _int(r.value(0)), _int(r.value(4)) - _int(r.value(1))
+        if d_to == amount and d_from == -amount:
+            self.add(PASS, "transfer.partial.deltas", f"balanceOf(account, token) moves by exactly the amount "
+                     f"(+{amount} / -{amount})")
+        else:
+            self.add(FAIL, "transfer.partial.deltas", f"after transferring {amount} unit of the token the receiver "
+                     f"changed by {d_to} and the sender by {d_from}")
+        after = [_unwrap(v) for v in r.value(5)] if isinstance(r.value(5), list) else []
+        keeps = _int(r.value(4)) > 0
+        if to_le in after and (owner_le in after) == keeps:
+            self.add(PASS, "transfer.partial.owners", f"after the transfer ownerOf(token) lists the receiver and "
+                     f"{'still lists' if keeps else 'no longer lists'} the sender")
+        elif r.value(6) is not True and to_le not in after:
+            self.notes.append(f"ownerOf(token) has more than {ITER_LIMIT} co-owners: the receiver check after the "
+                              f"transfer was not judged")
+        else:
+            self.add(FAIL, "transfer.partial.owners", f"after the transfer ownerOf(token) "
+                     f"{'omits the receiver' if to_le not in after else 'lists the sender' if not keeps else 'omits the sender'}"
+                     f" although balanceOf says receiver {_int(r.value(3))}, sender {_int(r.value(4))}")
+
+    # -- NEP-24 ---------------------------------------------------------------------
+    def royalty(self, tok: bytes) -> None:
+        """royaltyInfo(tokenId, GAS, salePrice): HALT, an Array of [Hash160, Integer] pairs, amounts <= salePrice."""
+        what = f"royaltyInfo(token, GAS, {SALE_PRICE})"
+        res = self.rpc.call("invokefunction", [self.contract, "royaltyInfo",
+                                               [bytearray_(tok), h160(GAS), integer(SALE_PRICE)]])
+        r = _run(res)
+        if not r.halt:
+            self.add(FAIL, "royalty.halt", f"{what}: {r.outcome()}; marketplaces that honour NEP-24 cannot sell it")
+            return
+        self.add(PASS, "royalty.halt", f"{what} HALTs")
+        raw = (res.get("stack") or [None])[0]
+        pairs = raw.get("value") if isinstance(raw, dict) and raw.get("type") in ("Array", "Struct") else None
+        ok = isinstance(pairs, list) and all(
+            isinstance(p, dict) and p.get("type") in ("Array", "Struct") and len(p.get("value") or []) == 2
+            and (p["value"][0] or {}).get("type") in ("ByteString", "Buffer")
+            and (p["value"][1] or {}).get("type") == "Integer" for p in pairs)
+        if not ok:
+            self.add(FAIL, "royalty.shape", f"{what} returned {_shape(raw)}; NEP-24 says an Array of "
+                     f"[royaltyRecipient: Hash160, royaltyAmount: Integer] pairs")
+            return
+        if not pairs:
+            self.add(PASS, "royalty.shape", f"{what} returns an empty Array (no royalty on this token)")
+            return
+        self.add(PASS, "royalty.shape", f"{what} returns an Array of {len(pairs)} [recipient, amount] pair(s)")
+        got = [(b64d(p["value"][0].get("value") or ""), int(p["value"][1]["value"])) for p in pairs]
+        bad = [h for h, _a in got if len(h) != 20]
+        if bad:
+            self.add(FAIL, "royalty.recipient", f"royaltyRecipient {_show(bad[0])} is {len(bad[0])} bytes; NEP-24: it "
+                     f"MUST be a 20-byte address")
+        else:
+            self.add(PASS, "royalty.recipient", f"each royaltyRecipient is a 20-byte account ({_show(got[0][0])}"
+                     f"{', …' if len(got) > 1 else ''})")
+        amounts = [a for _h, a in got]
+        if any(a < 0 or a > SALE_PRICE for a in amounts):
+            self.add(WARN, "royalty.amount", f"royaltyAmount(s) {amounts} for a salePrice of {SALE_PRICE}: a royalty "
+                     f"outside 0..salePrice cannot be paid out of the sale")
+        else:
+            self.add(PASS, "royalty.amount", f"each royaltyAmount is within 0..salePrice ({', '.join(map(str, amounts))}"
+                     f" of {SALE_PRICE})")
+
+
+def _shape(item: Any) -> str:
+    """'Array[Array[ByteString, Integer]]': the types of a raw RPC stack item, first three children deep."""
+    if not isinstance(item, dict):
+        return repr(item)
+    t = item.get("type", "?")
+    if t in ("Array", "Struct") and isinstance(item.get("value"), list):
+        kids = item["value"]
+        return f"{t}[{', '.join(_shape(k) for k in kids[:3])}{', …' if len(kids) > 3 else ''}]"
+    return t
 
 
 def _map_keys(item: dict[str, Any]) -> list[str]:

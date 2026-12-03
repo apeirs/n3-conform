@@ -1,0 +1,39 @@
+ForeL∞K (id 264)  0xbf48dcf320ae9381271aa68b3b7b263eaf0e635e
+  mainnet at block 15,410,641 · compiled by Neo.Compiler.CSharp 3.1.0 · declares NEP-11 · update counter 0
+  verdict: DOES NOT CONFORM  (3 fail, 4 warn, 7 info, 3 pass)
+
+Standards (manifest against the NEP interfaces)
+  FAIL  NEP-11: method transfer(to: Hash160, tokenId: ByteArray, data: Any) -> Boolean is missing (found transfer/5)
+  WARN  NEP-11: event Transfer parameter 0 is named 'arg1', the standard says 'from'
+  WARN  NEP-11: event Transfer parameter 1 is named 'arg2', the standard says 'to'
+  WARN  NEP-11: event Transfer parameter 2 is named 'arg3', the standard says 'amount'
+  WARN  NEP-11: event Transfer parameter 3 is named 'arg4', the standard says 'tokenId'
+  INFO  NEP-26 (NEP-11 receiver): implemented but not declared in supportedstandards (has 1 signature problem(s))
+  INFO  NEP-27 (NEP-17 receiver): implemented but not declared in supportedstandards (has 1 signature problem(s))
+  INFO  NEP-29 (_deploy callback): implemented but not declared in supportedstandards (matches it)
+
+Manifest
+  INFO  permissions: may call any method of any contract
+
+NEF
+  INFO  compiled by Neo.Compiler.CSharp 3.1.0, no source link in the NEF
+
+Bytecode (every path from each ABI method)
+  FAIL  Runtime.Notify('Redeem') at offset 2258 (reachable from onNEP11Payment/4): 'Redeem' is not declared in the manifest, so that path FAULTs (enforced since the Basilisk hardfork)
+  FAIL  Runtime.Notify('Redeem') at offset 2509 (reachable from onNEP11Payment/4): 'Redeem' is not declared in the manifest, so that path FAULTs (enforced since the Basilisk hardfork)
+  INFO  upgradeable: update/2 can call ContractManagement.update; a witness/caller check (CheckWitness) is on its paths
+  PASS  walked 3007 instructions from 39 ABI method(s); 4 method token(s), 13 distinct syscall(s)
+
+Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
+  INFO  symbol() = 'FLK::NFTD' (the standard recommends 3-8 uppercase letters)
+  PASS  decimals() = 6
+  PASS  totalSupply() = 0
+
+Calls out (constant targets found in the code)
+  ContractManagement.getContract  <- onNEP11Payment/4, onNEP17Payment/3, transfer/5
+  ContractManagement.update  <- update/2
+  StdLib.deserialize  <- getAmountIn/2, getAmountOut/2, judge/1, onNEP11Payment/4 …
+  StdLib.serialize  <- createPropositionPair/3, judge/1
+
+Notes
+  - no token id found (tokens() empty or absent and no --holder): ownership and transfer probes skipped

@@ -1,6 +1,6 @@
 GhostMarket.NFT (id 7)  0x577a51f7d39162c9de1db12a6b319c848e4c54e5
-  mainnet at block 15,311,881 · compiled by neo3-boa by COZ-1.2.0 · declares NEP-24, NEP-11 · update counter 16
-  verdict: CONFORMS WITH WARNINGS  (0 fail, 2 warn, 8 info, 14 pass)
+  mainnet at block 15,410,640 · compiled by neo3-boa by COZ-1.2.0 · declares NEP-24, NEP-11 · update counter 16
+  verdict: CONFORMS WITH WARNINGS  (0 fail, 2 warn, 8 info, 20 pass)
 
 Standards (manifest against the NEP interfaces)
   WARN  NEP-11: event Transfer parameter 0 is named 'from_addr', the standard says 'from'
@@ -28,8 +28,14 @@ Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
   PASS  decimals() = 0
   PASS  totalSupply() = 9254
   PASS  ownerOf(first token) = Ndr9zZP9R2bzHN62skQMEpQufLYuGXBucV
+  PASS  royaltyInfo(token, GAS, 100000000) HALTs
+  PASS  royaltyInfo(token, GAS, 100000000) returns an Array of 1 [recipient, amount] pair(s)
+  PASS  each royaltyRecipient is a 20-byte account (NMV6PXumvk74JHkrrgynh932dQKd2p9vGF)
+  PASS  each royaltyAmount is within 0..salePrice (10000000 of 100000000)
   PASS  balanceOf(owner) = 1742
   PASS  tokensOf(owner) yields at least one token
+  PASS  ownerOf agrees for every token tokensOf(owner) yields (16)
+  PASS  every token tokensOf(owner) yields (16) is also in tokens()
   PASS  properties(token) returns a Map with "name"
   PASS  transfer without the owner's witness returns false
   PASS  transfer by the owner returns true and emits exactly Transfer(owner, to, 1, tokenId)

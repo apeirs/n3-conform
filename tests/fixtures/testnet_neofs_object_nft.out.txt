@@ -1,0 +1,51 @@
+NeoFS Object NFT (id 315)  0xc8eb9fb6ea68798a7bc473f3b8bcb3555d6f5da7
+  testnet at block 21,551,583 · compiled by neo-go-0.98.3-pre-8-g13999252 · declares NEP-11 · update counter 0
+  verdict: CONFORMS WITH WARNINGS  (0 fail, 8 warn, 6 info, 13 pass)
+
+Standards (manifest against the NEP interfaces)
+  WARN  NEP-11: balanceOf/1 parameter 0 is named 'holder', the standard says 'owner'
+  WARN  NEP-11: tokensOf/1 parameter 0 is named 'holder', the standard says 'owner'
+  WARN  NEP-11: transfer/3 parameter 1 is named 'token', the standard says 'tokenId'
+  WARN  NEP-11: balanceOf/2 parameter 0 is named 'holder', the standard says 'owner'
+  WARN  NEP-11: balanceOf/2 parameter 1 is named 'token', the standard says 'tokenId'
+  WARN  NEP-11: ownerOf/1 parameter 0 is named 'token', the standard says 'tokenId'
+  WARN  NEP-11: transfer/5 parameter 3 is named 'token', the standard says 'tokenId'
+  WARN  NEP-11: properties/1 parameter 0 is named 'id', the standard says 'tokenId'
+  INFO  NEP-27 (NEP-17 receiver): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-30 (contract witness verification): implemented but not declared in supportedstandards (has 1 signature problem(s))
+  INFO  NEP-31 (contract destroy): implemented but not declared in supportedstandards (matches it)
+  PASS  NEP-11 (divisible): declared, every required method and event matches the standard
+
+NEF
+  INFO  compiled by neo-go-0.98.3-pre-8-g13999252, source https://github.com/nspcc-dev/neo-go/
+
+Bytecode (every path from each ABI method)
+  INFO  upgradeable: update/2 can call ContractManagement.update; a witness/caller check (CheckWitness) is on its paths
+  INFO  destroyable: destroy/0 can call ContractManagement.destroy; a witness/caller check (CheckWitness) is on its paths
+  PASS  walked 862 instructions from 16 ABI method(s); 7 method token(s), 13 distinct syscall(s)
+
+Behaviour probes (simulated with invokefunction: nothing signed, nothing sent)
+  PASS  symbol() = 'NFSO'
+  PASS  decimals() = 2
+  PASS  totalSupply() = 1
+  PASS  ownerOf(token) yields 1 co-owner(s), each a 20-byte account
+  PASS  balanceOf(co-owner, token) = 100 and balanceOf(unused account, token) = 0
+  PASS  tokensOf(co-owner) yields at least one token
+  PASS  every token tokensOf(owner) yields (1) is also in tokens()
+  PASS  transfer without the sender's witness returns false
+  PASS  transfer of 1 unit by a co-owner returns true and emits exactly Transfer(from, to, 1, tokenId)
+  PASS  balanceOf(account, token) moves by exactly the amount (+1 / -1)
+  PASS  after the transfer ownerOf(token) lists the receiver and still lists the sender
+
+Calls out (constant targets found in the code)
+  ContractManagement.destroy  <- destroy/0
+  ContractManagement.getContract  <- onNEP17Payment/3, transfer/3, transfer/5
+  ContractManagement.update  <- update/2
+  CryptoLib.ripemd160  <- onNEP17Payment/3
+  StdLib.base64Encode  <- properties/1
+  StdLib.deserialize  <- properties/1
+  StdLib.serialize  <- onNEP17Payment/3
+
+Notes
+  - token id used: NLqf9Pmdh3pCHojx4ALwNZJqoqtUVBwQsU
+  - co-owner used for simulated transfers: NSgwwTZP122oexuNGDju2u7uQZfKnG8ZLt (balance 100)
