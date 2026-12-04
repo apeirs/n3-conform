@@ -32,6 +32,12 @@ class Mainnet(unittest.TestCase):
         self.assertIn("transfer.ok", {f.code for f in res.findings})
 
 
+    def test_assert_and_abort_helpers_get_strings(self):
+        # GhostMarket NFT asserts through a helper, FlamingoSwapRouter (437) aborts through one: no Null message
+        for ref in ("7", "437"):
+            res = check_deployed(self.rpc, ref, probe=False)
+            self.assertNotIn("msg.null", {f.code for f in res.findings}, ref)
+
 @unittest.skipUnless(LIVE, "set N3_LIVE=1 to run live checks")
 class Testnet(unittest.TestCase):
     def test_gas_on_testnet(self):

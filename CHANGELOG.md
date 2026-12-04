@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.4.0 (2026-12-04)
+
+- Bytecode: new finding `msg.null`, an `ASSERTMSG` or `ABORTMSG` whose message is a constant Null. A passing
+  `ASSERTMSG` with a Null message FAULTs on Neo.VM builds without neo-vm#620, and neo-vm#622 (open) proposes that any
+  Null message FAULT from the Iara hardfork; its discussion turns on whether deployed contracts rely on Null. WARN
+  for `ASSERTMSG`, INFO for `ABORTMSG` (it FAULTs either way). The message is followed back to its push over
+  straight-line code, through locals and method-token calls (CALLT), and into every call of an `assert(cond, msg)`
+  helper when the message is one of the helper's arguments. Joined paths and computed messages are not judged.
+- Mainnet, ids 1-1000 at block 15,429,389: no contract gets `msg.null`. 403 of the 621 reachable `ASSERTMSG` sites
+  and 6,373 of the 6,493 `ABORTMSG` sites take a constant string; the rest compute the message (README).
 - CI: NeoGo (Go) compiler gate. `examples/neo-go` is a NEP-17 token built with the NeoGo 0.124.0 release binary
   (checksum pinned, Go 1.26). The `neo-go` job requires `--strict` CONFORMS, deploys the `.nef` on a neotest chain
   and transfers, and requires a copy without `balanceOf` in `safemethods` to be refused: NeoGo itself refuses it

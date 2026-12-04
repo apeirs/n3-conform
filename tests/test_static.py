@@ -207,6 +207,62 @@ class UpdateAndShape(unittest.TestCase):
         self.assertIn("transfer.no_witness", codes(f, WARN))
 
 
+class NullMessages(unittest.TestCase):
+    """ABORTMSG/ASSERTMSG with a Null message (neo-vm#620, neo-vm#622)."""
+
+    def test_assert_with_pushnull(self):
+        f, _ = run(asm("PUSHT", "PUSHNULL", "ASSERTMSG", "RET"), [method("go", 0)])
+        hit = [x for x in f if x.code == "msg.null"]
+        self.assertEqual([(x.level, x.detail) for x in hit], [(WARN, {"offset": 2, "null_at": 1, "call_at": None})])
+        self.assertIn("neo-vm#622", hit[0].message)
+
+    def test_abort_with_pushnull_is_info(self):
+        f, _ = run(asm("PUSHNULL", "ABORTMSG"), [method("go", 0)])
+        self.assertEqual([(x.level, x.code) for x in f if x.code == "msg.null"], [(INFO, "msg.null")])
+
+    def test_null_through_a_local(self):
+        s = asm(("INITSLOT", b"\x01\x01"), "PUSHNULL", "STLOC0", "LDARG0", "LDLOC0", "ASSERTMSG", "RET")
+        f, _ = run(s, [method("go", 0, [("x", "Boolean")])])
+        self.assertEqual(codes(f, WARN), ["msg.null"])
+
+    def test_walk_steps_over_a_method_token_call(self):
+        # PUSHT PUSHNULL LDARG0 CALLT #0 ASSERTMSG: the token (1 parameter, no return value) leaves the Null on top
+        tok = MethodToken(OTHER, "log", 1, False, 15)
+        f, _ = run(asm("PUSHT", "PUSHNULL", "LDARG0", ("CALLT", b"\x00\x00"), "ASSERTMSG", "RET"),
+                   [method("go", 0, [("x", "Integer")])], tokens=[tok])
+        self.assertEqual(codes(f, WARN), ["msg.null"])
+
+    def test_null_passed_to_an_assert_helper(self):
+        # C#-style helper: assert(cond, msg) { LDARG0 LDARG1 ASSERTMSG }, called with a string and with Null
+        helper = asm(("INITSLOT", b"\x00\x02"), "LDARG0", "LDARG1", "ASSERTMSG", "RET")  # 7 bytes
+        good = asm(("push", b"no"), "PUSHT", ("CALL", bytes([256 - 12])), "RET")  # CALL at 12 -> 0
+        f, _ = run(helper + good, [method("good", 7)])
+        self.assertNotIn("msg.null", codes(f))
+        bad = asm("PUSHNULL", "PUSHT", ("CALL", bytes([256 - 9])), "RET")  # CALL at 9 -> 0
+        f, _ = run(helper + bad, [method("bad", 7)])
+        hit = [x for x in f if x.code == "msg.null"]
+        self.assertEqual([(x.level, x.detail) for x in hit], [(WARN, {"offset": 5, "null_at": 7, "call_at": 9})])
+        self.assertIn("passed by the call at 9", hit[0].message)
+
+    def test_string_unknown_or_joined_messages_are_not_flagged(self):
+        for s in (asm("PUSHT", ("push", b"why"), "ASSERTMSG", "RET"),  # a string
+                  asm("PUSHT", ("push", b"\x01"), "PUSH0", "PICKITEM", "ASSERTMSG", "RET"),  # computed
+                  asm("LDARG0", ("JMPIF", bytes([3])), "PUSHNULL", "PUSHT", "SWAP", "ASSERTMSG", "RET")):  # join
+            f, _ = run(s, [method("go", 0, [("x", "Boolean")])])
+            self.assertNotIn("msg.null", codes(f))
+
+    def test_unreachable_code_is_not_flagged(self):
+        f, _ = run(asm("RET", "PUSHT", "PUSHNULL", "ASSERTMSG", "RET"), [method("go", 0)])
+        self.assertNotIn("msg.null", codes(f))
+
+    def test_real_contracts_have_string_messages(self):
+        # GhostMarket NFT (id 7, C# 3.7.4) asserts through a helper (ASSERTMSG at 3695) called with strings
+        st = replay("ghostmarket_nft.json").call("getcontractstate", [7])
+        f, a = static.check(Nef.from_json(st["nef"]), st["manifest"])
+        self.assertNotIn("msg.null", codes(f))
+        self.assertIn(3695, [i.offset for i in a.instrs if i.name == "ASSERTMSG"])
+
+
 class RealContracts(unittest.TestCase):
     def state(self, fixture, ref):
         st = replay(fixture).call("getcontractstate", [ref])

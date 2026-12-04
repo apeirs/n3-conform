@@ -273,6 +273,64 @@ def _const_call(instrs: list[Instr], i: int, targets: set[int] = frozenset()) ->
     return Call(le_to_hash(h), method, f"Contract.Call at {instrs[i].offset}", instrs[i].offset)
 
 
+def _origin(instrs: list[Instr], i: int, pos: int, targets: set[int], tokens: list = ()) -> Instr | None:
+    """The instruction that pushed the item at stack position `pos` (0 = top) just before instrs[i].
+
+    Same walk as _const_call: straight-line code only, through locals (LDLOC back to its STLOC) and over CALLT
+    (its method token gives the stack effect). None when another path joins, or an instruction with an unknown
+    stack effect computes the item.
+    """
+    where: Any = pos
+    for j in range(i - 1, max(i - 65, -1), -1):
+        if instrs[j + 1].offset in targets:
+            return None
+        ins = instrs[j]
+        if isinstance(where, tuple):
+            if ins.name.startswith("STLOC") and _slot(ins) == where[1]:
+                where = 0
+            continue
+        eff = _STACK.get(ins.name) or _STACK.get(ins.name.rstrip("0123456789"))
+        if ins.name == "CALLT" and int.from_bytes(ins.operand, "little") < len(tokens):
+            t = tokens[int.from_bytes(ins.operand, "little")]
+            eff = (t.paramcount, (None,) if t.hasreturnvalue else ())
+        if eff is None:
+            return None
+        pops, out = eff
+        if where >= len(out):
+            where += pops - len(out)
+        elif out[where] is not None:
+            where = out[where]
+        elif ins.name.startswith("LDLOC"):
+            where = ("loc", _slot(ins))
+        else:
+            return ins
+    return None
+
+
+def _null_message(instrs: list[Instr], k: int, targets: set[int], callers: dict[int, list[int]],
+                  tokens: list = ()) -> tuple[int, int | None] | None:
+    """Does ABORTMSG/ASSERTMSG at instrs[k] get a constant Null message? (PUSHNULL offset, call offset or None).
+
+    Follows the message back to its PUSH, and one call level up when it is an argument of the enclosing function
+    (a compiled `Assert(cond, msg)` helper): every CALL into that function is checked.
+    """
+    src = _origin(instrs, k, 0, targets, tokens)
+    if src is None:
+        return None
+    if src.name == "PUSHNULL":
+        return src.offset, None
+    if not src.name.startswith("LDARG"):
+        return None
+    e = k
+    while e >= 0 and instrs[e].name != "INITSLOT":
+        e -= 1
+    for c in callers.get(instrs[e].offset, []) if e >= 0 else []:
+        arg = _origin(instrs, c, _slot(src), targets, tokens)
+        if arg is not None and arg.name == "PUSHNULL":
+            return arg.offset, instrs[c].offset
+    return None
+
+
 def _slot(ins: Instr) -> int:
     """The local variable index of an LDLOC/STLOC (LDLOC0..6, or LDLOC with an operand)."""
     return ins.operand[0] if ins.operand else int(ins.name[5:])
@@ -429,6 +487,33 @@ def check(nef: Nef, manifest: dict[str, Any], local: bool = False,
     for i, t in enumerate(nef.tokens):
         if t.callflags & ~0x0F:
             out.append(Finding(FAIL, "nef", "token.flags", f"token #{i} {t.method} has invalid call flags {t.callflags}"))
+
+    # ABORTMSG/ASSERTMSG with a Null message (neo-vm#620, #622)
+    reach = set().union(*(mf.reach for mf in a.methods)) if a.methods else set()
+    targets = _jump_targets(a.instrs)
+    callers: dict[int, list[int]] = {}
+    for k, ins in enumerate(a.instrs):
+        if ins.name in ("CALL", "CALL_L"):
+            callers.setdefault(ins.jump_target(), []).append(k)
+    for k, ins in enumerate(a.instrs):
+        if ins.name not in ("ABORTMSG", "ASSERTMSG") or ins.offset not in reach:
+            continue
+        hit = _null_message(a.instrs, k, targets, callers, nef.tokens)
+        if hit is None:
+            continue
+        where = f"PUSHNULL at {hit[0]}" + (f", passed by the call at {hit[1]}" if hit[1] is not None else "")
+        who = ", ".join(sorted(mf.label for mf in a.methods if ins.offset in mf.reach)[:3])
+        if ins.name == "ASSERTMSG":
+            out.append(Finding(WARN, "bytecode", "msg.null",
+                               f"ASSERTMSG at offset {ins.offset} (reachable from {who}) gets a Null message ({where}): "
+                               f"a passing assertion with a Null message FAULTs on Neo.VM builds without neo-vm#620, and "
+                               f"neo-vm#622 proposes that any Null message FAULT from the Iara hardfork; pass a string",
+                               {"offset": ins.offset, "null_at": hit[0], "call_at": hit[1]}))
+        else:
+            out.append(Finding(INFO, "bytecode", "msg.null",
+                               f"ABORTMSG at offset {ins.offset} (reachable from {who}) gets a Null message ({where}): "
+                               f"it FAULTs with an empty reason (neo-vm#622 proposes allowing only strings)",
+                               {"offset": ins.offset, "null_at": hit[0], "call_at": hit[1]}))
 
     # Who can replace or destroy the contract
     for op in ("update", "destroy"):

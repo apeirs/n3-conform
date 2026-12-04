@@ -22,6 +22,7 @@ It checks three things:
    - calls to other contracts that the manifest `permissions` do not allow. Called contracts are resolved over RPC,
      so calls to safe methods are not flagged.
    - `safe` methods that can write storage.
+   - an `ASSERTMSG` or `ABORTMSG` whose message is a constant Null (see [Null messages](#null-messages-in-assertmsg-and-abortmsg)).
    - `update`/`destroy` paths with no witness or caller check.
    - a NEF checksum that ContractManagement would reject, and ABI offsets that are not instructions.
 3. **Behaviour, simulated on the live chain.** For NEP-17 and NEP-11 tokens it runs real transfers with
@@ -237,7 +238,7 @@ Exit code 1 stops the pipeline.
 ### As a GitHub Action
 
 ```yaml
-- uses: apeirs/n3-conform@v0.3.2
+- uses: apeirs/n3-conform@v0.4.0
   with:
     nef: bin/sc/Token.nef
     manifest: bin/sc/Token.manifest.json
@@ -377,6 +378,23 @@ n3-conform scan --ids 7,14,15,44,47,54,57,82,83,89,92,93,95,96,99,100,101,102,10
 | `tokensof.subset` WARN | 8 | the same 8: what `tokensOf` yields is not in `tokens()` |
 | `royalty.*` | 0 | 3 contracts implement `royaltyInfo`. GhostMarket (7) returns a 10% royalty and Pixudi (363) none, both well-formed; 535 has no token minted |
 | divisible codes | 0 | the only divisible NEP-11 (264, ForeL∞K) has no token minted. The divisible fixtures come from testnet |
+
+### Null messages in ASSERTMSG and ABORTMSG
+
+A passing `ASSERTMSG` whose message is `Null` FAULTs on Neo.VM builds without
+[neo-vm#620](https://github.com/neo-project/neo-vm/pull/620) (`PUSHT PUSHNULL ASSERTMSG`). The open proposal
+[neo-vm#622](https://github.com/neo-project/neo-vm/issues/622) would make any Null message FAULT from the Iara
+hardfork, and the question there is whether deployed contracts rely on Null. n3-conform follows each reachable
+message back to the instruction that pushed it: over straight-line code, through locals and method-token calls,
+and one call level up when the message is an argument of an `assert(cond, msg)` helper (every call into the helper
+is checked). `msg.null` is a WARN for `ASSERTMSG` and an INFO for `ABORTMSG`, which FAULTs either way.
+
+On mainnet (ids 1-1000, block 15,429,389, 4 December 2026), `n3-conform scan --ids 1-1000` reports `msg.null` for
+none of the 758 contracts. 227 of them can reach one of the two opcodes. Of the 621 reachable `ASSERTMSG` sites
+(53 contracts), 403 get a constant string and none a constant Null. 4 sit in assert helpers, whose 72 call sites
+pass 25 constant strings, no Null and 47 computed values. 204 (10 contracts, neo3-boa 1.1-1.5) read the message
+from a static field by index and 10 compute it otherwise; a static walk cannot judge those. Of the 6,493 reachable
+`ABORTMSG` sites (178 contracts), 6,373 get a constant string and none a constant Null.
 
 ## Limits
 
