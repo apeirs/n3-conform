@@ -7,7 +7,7 @@ manifest before you deploy it, from public RPC only.
 pip install git+https://github.com/apeirs/n3-conform   # in a venv, or: pipx install git+https://github.com/apeirs/n3-conform
 n3-conform check gas                       # a deployed contract: hash, N… address, id or native name
 n3-conform check --nef out/Token.nef --manifest out/Token.manifest.json --strict   # before deploy, in CI
-n3-conform scan --ids 1-900 --tokens       # every token on mainnet, one line each, plus totals
+n3-conform scan --ids 1-900 --tokens       # NEP-17/NEP-11 contracts among ids 1-900, one line each, plus totals
 ```
 
 It checks three things:
@@ -15,9 +15,9 @@ It checks three things:
 1. **The manifest against the NEP interfaces.** NEP-17, NEP-11 (both variants), NEP-22, NEP-24, NEP-26, NEP-27,
    NEP-29, NEP-30 and NEP-31: every method, parameter type, return type, `safe` flag and event. It reports every
    mismatch, not only the first, and it also finds standards a contract implements without declaring them.
-2. **The bytecode, path by path.** From each ABI method it walks every reachable instruction, including jumps,
-   calls and try/catch. It reports:
-   - every `Runtime.Notify` whose event is undeclared or has the wrong number of arguments. These FAULT since the
+2. **The bytecode, path by path.** From each ABI method it walks every instruction reachable through constant
+   jump and call targets, including try/catch (see [Limits](#limits)). It reports:
+   - every `Runtime.Notify` with a constant event name whose event is undeclared or has the wrong number of arguments. These FAULT since the
      Basilisk hardfork.
    - calls to other contracts that the manifest `permissions` do not allow. Called contracts are resolved over RPC,
      so calls to safe methods are not flagged.
@@ -28,13 +28,13 @@ It checks three things:
    - a NEF checksum that ContractManagement would reject, and ABI offsets that are not instructions.
 3. **Behaviour, simulated on the live chain.** For NEP-17 and NEP-11 tokens it runs real transfers with
    `invokefunction`/`invokescript`. A signer without a signature makes `CheckWitness` pass, so it can transfer
-   from a real holder. Nothing is signed and nothing is sent. The probes test the MUSTs in the standard:
+   from a real holder. Nothing is signed and nothing is sent. The probes test these MUSTs and SHOULDs of the standards:
    - `false` (not a FAULT) for an unauthorised transfer or one over the balance;
    - `true` and a `Transfer` event for an amount of 0 and for a self-transfer;
    - exact balance deltas;
    - `onNEP17Payment`/`onNEP11Payment` called on contract receivers;
-   - `ownerOf`, `tokensOf` and `properties` for NFTs, and that every token `tokensOf(owner)` yields is owned by
-     that owner and listed by `tokens()`;
+   - `ownerOf`, `tokensOf` and `properties` for NFTs, and that the first 16 tokens `tokensOf(owner)` yields are
+     owned by that owner and listed by `tokens()`;
    - for divisible NFTs: the `ownerOf` co-owner iterator, `balanceOf(owner, tokenId)`, and a partial
      `transfer(from, to, amount, tokenId, data)` with exact per-token balance deltas;
    - NEP-24 `royaltyInfo(tokenId, GAS, 1 GAS)`: it must HALT and return an Array of `[recipient, amount]` pairs with
@@ -56,8 +56,8 @@ Conformance checks for NEP standards exist only inside compilers, and only for t
   request: [CityOfZion/neo-mamba#372](https://github.com/CityOfZion/neo-mamba/issues/372), "compiler: check for
   known standards compliance". n3-conform does it today as a library call on the compiler's output; see
   [With neo-mamba](#with-neo-mamba-python-library).
-- Nothing checks a contract that is already deployed. Explorers, wallets and integrators have to trust what it
-  declares, whichever compiler built it and whenever.
+- A deployed contract's manifest is a declaration. Explorers, wallets and integrators show what it declares and
+  have to trust it, whichever compiler built it and whenever.
 - A token that throws where NEP-17 says "MUST return false" breaks every caller that branches on the return value
   (routers, vaults, batch payers): the whole transaction FAULTs instead.
 - Since the Basilisk hardfork, a `Runtime.Notify` with an undeclared event name, or with the wrong argument count
@@ -325,14 +325,14 @@ marked safe`).
 itself rejects a NEP-17 method without `[Safe]` (NC3006; `Nep17Token` declares NEP-17, so dropping
 `[SupportedStandards]` does not get past it) and a `[Safe]` method that writes storage (NC3011), but it compiles a
 `Runtime.Notify` of an event the manifest does not declare; the gate fails it (`'Minted' is not declared in the
-manifest`, a FAULT since Basilisk). The warning is real for every token built on the framework's `Nep17Token`: its
+manifest`, a FAULT since Basilisk). The warning is real for every token built on Framework 3.11.3's `Nep17Token`: its
 `balanceOf` parameter is named `owner`, the standard says `account`.
 
 ### After deploy
 
 The behaviour probes need a deployed contract. Run `check <hash> --network testnet` after a testnet deploy.
 `--holder N…` picks the account used for the simulated transfers. By default the tool reads candidate accounts
-from the token's storage and uses the one with the highest balance.
+from the keys in the first 3 pages of the token's storage (up to 120) and uses the one with the highest balance.
 
 ## What each finding means
 
@@ -418,8 +418,26 @@ TTMTokenMigration (id 477)  0xc79f2ae2e512bb3709dbdf7cceed71bcf3c89834
 ```
 
 Its `REMOVE` is the compiled `List.Remove(item)` helper (Neo.Compiler.CSharp 3.3.0), whose index is a loop
-counter checked against `SIZE`, so it is never out of range there. Within the limits below, no deployed contract
+counter checked against `SIZE`, so it is never out of range there. Within the limits below, no contract deployed at that block
 has a `REMOVE` that FAULTs today and that the proposal would let one of its own catch blocks handle.
+
+## Requirements and limitations
+
+`check` and `scan` use `getcontractstate`, `getblockcount`, `invokefunction`, `invokescript` and `findstorage`.
+None is a NeoGo extension, and no RPC session is opened. Run on mainnet on 2026-12-12 against NeoGo 0.124.0
+(`rpc10.n3.nspcc.ru`, `mainnet1.neo.coz.io`) and C# neo-cli 3.10.2 (`seed1.neo.org:10332`):
+
+| Command | NeoGo 0.124.0 | neo-cli 3.10.2 |
+|---|---|---|
+| `check gas` | CONFORMS | same verdict and counts |
+| `check 5` | DOES NOT CONFORM, holder `NaXrdJ48…` | same verdict, counts and holder; neo-cli's FAULT text has no instruction offset |
+| `check 7` (GhostMarket NFT) | CONFORMS WITH WARNINGS | same verdict and counts |
+| `check 334` | report | same report |
+| `scan --ids 1-100 --tokens` | 2.0 s | same lines, 3.9 s |
+| `check --nef … --manifest …` (`tests/fixtures/mamba_token`) | CONFORMS WITH WARNINGS | same output, and the same with no reachable node |
+
+`findstorage` pages differ (neo-cli sends an index as `next`, NeoGo a base64 key); both are handled. A node without
+`findstorage` gets a note to pass `--holder`.
 
 ## Limits
 
@@ -429,7 +447,7 @@ has a `REMOVE` that FAULTs today and that the proposal would let one of its own 
   It does not mean the check guards the right account.
 - The probes need a holder with a balance (NEP-17) or a token found through `tokens()`/`tokensOf()` (NEP-11). If
   none is found, the tool says so and skips those probes.
-- Iterators are read inside the VM with `invokescript`, not through RPC sessions, so any public node works.
+- Iterators are read inside the VM with `invokescript`, not through RPC sessions, so no node needs sessions enabled.
   `ownerOf` and `tokensOf` are read up to 16 items, and the co-owner check after a transfer up to 64.
 - Native contracts are checked through their manifest and the probes only.
 - `remove.try` follows `TRY` blocks in the contract itself. A caller in another contract can also catch an
