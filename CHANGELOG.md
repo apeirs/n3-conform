@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.5.0 (2026-12-12)
+
+- Bytecode: new finding `remove.try` (INFO), a reachable `REMOVE` between a `TRY` and its catch handler, or in a
+  function called from there. An out-of-range `REMOVE` index FAULTs past the catch today; neo-vm#618 (open)
+  proposes making it catchable at a future hardfork, so such a catch block would start to run. The innermost
+  `TRY` is named; finally-only `TRY`s and handlers in other contracts are not counted.
+- Mainnet, ids 1-1000 (758 contracts; the highest deployed id is 765) at block 15,653,568: 35 can reach `REMOVE` (40
+  sites), 181 have a `TRY` with a catch, and 1 gets `remove.try`: TTMTokenMigration (id 477), whose `REMOVE` is the
+  compiled `List.Remove(item)` helper with an in-range loop index, so its behaviour would not change.
+- Tests: assembled TRY/CALL/nested/finally-only cases and a recorded fixture and CLI golden output for id 477.
+
 ## 0.4.0 (2026-12-04)
 
 - Bytecode: new finding `msg.null`, an `ASSERTMSG` or `ABORTMSG` whose message is a constant Null. A passing

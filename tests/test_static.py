@@ -263,6 +263,53 @@ class NullMessages(unittest.TestCase):
         self.assertIn(3695, [i.offset for i in a.instrs if i.name == "ASSERTMSG"])
 
 
+class RemoveInTry(unittest.TestCase):
+    """REMOVE that a catch block of the same contract could catch (neo-vm#618)."""
+
+    def hits(self, script):
+        f, _ = run(script, [method("go", 0)])
+        return [(x.level, x.detail) for x in f if x.code == "remove.try"]
+
+    def test_remove_inside_try(self):
+        s = asm(("TRY", b"\x08\x00"), "NEWARRAY0", "PUSH5", "REMOVE", ("ENDTRY", b"\x05"),  # 0 3 4 5 6
+                "DROP", ("ENDTRY", b"\x02"), "RET")  # catch 8, 9, 11
+        self.assertEqual(self.hits(s), [(INFO, {"offset": 5, "try_at": 0, "catch_at": 8})])
+        f, _ = run(s, [method("go", 0)])
+        self.assertIn("neo-vm#618", next(x.message for x in f if x.code == "remove.try"))
+
+    def test_remove_in_a_function_called_from_try(self):
+        s = asm(("TRY", b"\x08\x00"), ("CALL", b"\x09"), "NOP", ("ENDTRY", b"\x05"),  # 0 3(->12) 5 6
+                "DROP", ("ENDTRY", b"\x02"), "RET",  # catch 8, 9, 11
+                "NEWARRAY0", "PUSH5", "REMOVE", "RET")  # 12 13 14 15
+        self.assertEqual(self.hits(s), [(INFO, {"offset": 14, "try_at": 0, "catch_at": 8})])
+
+    def test_innermost_try_is_named(self):
+        s = asm(("TRY", b"\x14\x00"), ("TRY", b"\x0b\x00"), "NEWARRAY0", "PUSH5", "REMOVE",  # 0 3 6 7 8
+                ("ENDTRY", b"\x08"), "NOP", "NOP", "NOP", "DROP", ("ENDTRY", b"\x02"),  # 9 11-13 catch 14, 15
+                ("ENDTRY", b"\x06"), "NOP", "DROP", ("ENDTRY", b"\x02"), "RET")  # 17 19 catch 20, 21, 23
+        self.assertEqual(self.hits(s), [(INFO, {"offset": 8, "try_at": 3, "catch_at": 14})])
+
+    def test_not_flagged(self):
+        for s in (asm(("TRY", b"\x06\x00"), "NOP", ("ENDTRY", b"\x07"),  # in the catch block itself
+                      "NEWARRAY0", "PUSH5", "REMOVE", ("ENDTRY", b"\x02"), "RET"),
+                  asm(("TRY", b"\x00\x08"), "NEWARRAY0", "PUSH5", "REMOVE",  # finally only: it rethrows
+                      ("ENDTRY", b"\x03"), "ENDFINALLY", "RET"),
+                  asm(("TRY", b"\x05\x00"), ("ENDTRY", b"\x04"), ("ENDTRY", b"\x02"),  # after the TRY
+                      "NEWARRAY0", "PUSH5", "REMOVE", "RET"),
+                  asm("RET", ("TRY", b"\x08\x00"), "NEWARRAY0", "PUSH5", "REMOVE",  # unreachable
+                      ("ENDTRY", b"\x05"), "DROP", ("ENDTRY", b"\x02"), "RET")):
+            self.assertEqual(self.hits(s), [])
+
+    def test_real_contract(self):
+        # TTMTokenMigration (id 477, C# 3.3.0): testSuite() wraps cancelMigration() in try/catch, and that reaches the
+        # compiled List.Remove helper (REMOVE at 2095); its index is a loop counter below SIZE, so it stays in range
+        st = replay("ttm_migration_remove_try.json").call("getcontractstate", [477])
+        f, _ = static.check(Nef.from_json(st["nef"]), st["manifest"])
+        hit = [x for x in f if x.code == "remove.try"]
+        self.assertEqual([(x.level, x.detail) for x in hit], [(INFO, {"offset": 2095, "try_at": 8166, "catch_at": 8190})])
+        self.assertIn("reachable from testSuite/0", hit[0].message)
+
+
 class RealContracts(unittest.TestCase):
     def state(self, fixture, ref):
         st = replay(fixture).call("getcontractstate", [ref])

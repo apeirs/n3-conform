@@ -60,6 +60,9 @@ class ReadmeOutput(unittest.TestCase):
     def test_ghostmarket(self):
         self.check("GhostMarket.NFT (id 7)", "7", "--replay", fixture_path("ghostmarket_nft.json"), code=0)
 
+    def test_remove_try(self):
+        self.check("$ n3-conform check 477", "477", "--replay", fixture_path("ttm_migration_remove_try.json"), code=0)
+
     def test_neo_mamba_gate(self):
         with open(fixture_path("mamba_token.nef"), "rb") as fh:
             nef = fh.read()

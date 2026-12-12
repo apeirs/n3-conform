@@ -1,0 +1,29 @@
+TTMTokenMigration (id 477)  0xc79f2ae2e512bb3709dbdf7cceed71bcf3c89834
+  mainnet at block 15,653,581 · compiled by Neo.Compiler.CSharp 3.3.0 · declares nothing · update counter 0
+  verdict: CONFORMS  (0 fail, 0 warn, 7 info, 1 pass)
+
+Standards (manifest against the NEP interfaces)
+  INFO  NEP-26 (NEP-11 receiver): implemented but not declared in supportedstandards (has 1 signature problem(s))
+  INFO  NEP-27 (NEP-17 receiver): implemented but not declared in supportedstandards (matches it)
+  INFO  NEP-29 (_deploy callback): implemented but not declared in supportedstandards (matches it)
+
+Manifest
+  INFO  permissions: may call any method of any contract
+
+NEF
+  INFO  compiled by Neo.Compiler.CSharp 3.3.0, no source link in the NEF
+
+Bytecode (every path from each ABI method)
+  INFO  REMOVE at offset 2095 can run inside the TRY at 8166 (reachable from testSuite/0), whose catch is at 8190: an out-of-range array index FAULTs the transaction today, past the catch; neo-vm#618 proposes making it catchable at a future hardfork, so the catch block would run
+  INFO  upgradeable: update/2 can call ContractManagement.update; a witness/caller check (CheckWitness) is on its paths
+  PASS  walked 4741 instructions from 28 ABI method(s); 5 method token(s), 16 distinct syscall(s)
+
+Calls out (constant targets found in the code)
+  ContractManagement.update  <- update/2
+  StdLib.base58CheckEncode  <- cancelMigration/2, getMigrationListBySenderHash/1, getMigrationSummary/2, getTotalMigration/0 …
+  StdLib.deserialize  <- cancelMigration/2, confirmMigration/1, getMigrationListBySenderHash/1, getMigrationSummary/2 …
+  StdLib.itoa  <- cancelMigration/2, confirmMigration/1, getMigrationListBySenderHash/1, getMigrationSummary/2 …
+  StdLib.serialize  <- cancelMigration/2, confirmMigration/1, migrate/4, setHistTokenHash/1 …
+
+Notes
+  - not a NEP-17 or NEP-11 token: no behaviour probes to run

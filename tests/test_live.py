@@ -4,7 +4,7 @@ import os
 import unittest
 
 from n3conform.conform import check_deployed
-from n3conform.report import FAIL, verdict
+from n3conform.report import FAIL, INFO, verdict
 from n3conform.rpc import Rpc
 
 LIVE = os.environ.get("N3_LIVE") == "1"
@@ -37,6 +37,11 @@ class Mainnet(unittest.TestCase):
         for ref in ("7", "437"):
             res = check_deployed(self.rpc, ref, probe=False)
             self.assertNotIn("msg.null", {f.code for f in res.findings}, ref)
+
+    def test_remove_under_try_catch(self):
+        # TTMTokenMigration (477): testSuite() catches around cancelMigration(), which reaches List.Remove's REMOVE
+        res = check_deployed(self.rpc, "477", probe=False)
+        self.assertIn("remove.try", {f.code for f in res.findings if f.level == INFO})
 
 @unittest.skipUnless(LIVE, "set N3_LIVE=1 to run live checks")
 class Testnet(unittest.TestCase):

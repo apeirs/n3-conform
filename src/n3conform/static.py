@@ -331,6 +331,41 @@ def _null_message(instrs: list[Instr], k: int, targets: set[int], callers: dict[
     return None
 
 
+def removes_in_try(a: Analysis) -> list[tuple[int, int, int]]:
+    """Reachable REMOVEs that run while a TRY with a catch handler is active: (REMOVE, TRY, catch) offsets.
+
+    The protected block of `TRY catch finally` is the code from the TRY up to its catch handler; a REMOVE counts
+    when it lies in that block or in a function CALLed from it (followed transitively). The innermost TRY is named.
+    Handlers in other contracts, CALLA targets and catch-less TRYs (a finally rethrows) are not followed.
+    """
+    reach = set().union(*(mf.reach for mf in a.methods)) if a.methods else set()
+    at = {ins.offset: k for k, ins in enumerate(a.instrs)}
+    hits: dict[int, tuple[int, int, int]] = {}
+    tries = []
+    for ins in a.instrs:
+        if ins.name in ("TRY", "TRY_L") and ins.offset in reach:
+            rel = int.from_bytes(ins.operand[:len(ins.operand) // 2], "little", signed=True)
+            if rel > 0:
+                tries.append((ins.offset, ins.offset + rel))
+    for t, catch in sorted(tries, key=lambda x: x[1] - x[0], reverse=True):  # inner TRYs overwrite outer ones
+        seen: set[int] = set()
+        todo = [ins.offset for ins in a.instrs if t < ins.offset < catch]
+        while todo:
+            off = todo.pop()
+            if off in seen or off not in at:
+                continue
+            seen.add(off)
+            ins = a.instrs[at[off]]
+            if ins.name == "REMOVE" and off in reach:
+                hits[off] = (off, t, catch)
+            if t < off < catch:
+                if ins.name in ("CALL", "CALL_L"):
+                    todo.append(ins.jump_target())
+            else:
+                todo.extend(_successors(ins, at))
+    return sorted(hits.values())
+
+
 def _slot(ins: Instr) -> int:
     """The local variable index of an LDLOC/STLOC (LDLOC0..6, or LDLOC with an operand)."""
     return ins.operand[0] if ins.operand else int(ins.name[5:])
@@ -514,6 +549,15 @@ def check(nef: Nef, manifest: dict[str, Any], local: bool = False,
                                f"ABORTMSG at offset {ins.offset} (reachable from {who}) gets a Null message ({where}): "
                                f"it FAULTs with an empty reason (neo-vm#622 proposes allowing only strings)",
                                {"offset": ins.offset, "null_at": hit[0], "call_at": hit[1]}))
+
+    # REMOVE that a catch block of this contract could catch (neo-vm#618)
+    for (rm, t, catch) in removes_in_try(a):
+        who = ", ".join(sorted(mf.label for mf in a.methods if t in mf.reach)[:3])
+        out.append(Finding(INFO, "bytecode", "remove.try",
+                           f"REMOVE at offset {rm} can run inside the TRY at {t} (reachable from {who}), whose catch is "
+                           f"at {catch}: an out-of-range array index FAULTs the transaction today, past the catch; "
+                           f"neo-vm#618 proposes making it catchable at a future hardfork, so the catch block would run",
+                           {"offset": rm, "try_at": t, "catch_at": catch}))
 
     # Who can replace or destroy the contract
     for op in ("update", "destroy"):

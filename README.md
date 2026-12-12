@@ -23,6 +23,7 @@ It checks three things:
      so calls to safe methods are not flagged.
    - `safe` methods that can write storage.
    - an `ASSERTMSG` or `ABORTMSG` whose message is a constant Null (see [Null messages](#null-messages-in-assertmsg-and-abortmsg)).
+   - a `REMOVE` that a catch block of the same contract could catch (see [REMOVE inside TRY](#remove-inside-try)).
    - `update`/`destroy` paths with no witness or caller check.
    - a NEF checksum that ContractManagement would reject, and ABI offsets that are not instructions.
 3. **Behaviour, simulated on the live chain.** For NEP-17 and NEP-11 tokens it runs real transfers with
@@ -238,7 +239,7 @@ Exit code 1 stops the pipeline.
 ### As a GitHub Action
 
 ```yaml
-- uses: apeirs/n3-conform@v0.4.0
+- uses: apeirs/n3-conform@v0.5.0
   with:
     nef: bin/sc/Token.nef
     manifest: bin/sc/Token.manifest.json
@@ -396,6 +397,30 @@ pass 25 constant strings, no Null and 47 computed values. 204 (10 contracts, neo
 from a static field by index and 10 compute it otherwise; a static walk cannot judge those. Of the 6,493 reachable
 `ABORTMSG` sites (178 contracts), 6,373 get a constant string and none a constant Null.
 
+### REMOVE inside TRY
+
+`REMOVE` with an out-of-range array index FAULTs the transaction even inside `TRY`: the catch block is skipped
+(`PICKITEM` and `SETITEM` throw catchable exceptions instead). The open proposal
+[neo-vm#618](https://github.com/neo-project/neo-vm/issues/618) would make it catchable at a future hardfork, so a
+contract whose `REMOVE` runs under a `try`/`catch` would run its catch block where it FAULTs today. `remove.try`
+(INFO) lists each reachable `REMOVE` that lies between a `TRY` and its catch handler, or in a function `CALL`ed
+from there (followed through further calls), and names the innermost such `TRY`. A `TRY` with only a finally
+block rethrows, so it is not counted.
+
+On mainnet (ids 1-1000, block 15,653,568, 12 December 2026; the highest deployed id is 765), 35 of the 758 contracts
+can reach `REMOVE` (40 sites) and 181 have a `TRY` with a catch handler. One contract gets `remove.try`:
+
+```
+$ n3-conform check 477
+TTMTokenMigration (id 477)  0xc79f2ae2e512bb3709dbdf7cceed71bcf3c89834
+...
+  INFO  REMOVE at offset 2095 can run inside the TRY at 8166 (reachable from testSuite/0), whose catch is at 8190: an out-of-range array index FAULTs the transaction today, past the catch; neo-vm#618 proposes making it catchable at a future hardfork, so the catch block would run
+```
+
+Its `REMOVE` is the compiled `List.Remove(item)` helper (Neo.Compiler.CSharp 3.3.0), whose index is a loop
+counter checked against `SIZE`, so it is never out of range there. Within the limits below, no deployed contract
+has a `REMOVE` that FAULTs today and that the proposal would let one of its own catch blocks handle.
+
 ## Limits
 
 - The bytecode analysis follows constant targets. A `Runtime.Notify` whose event name is computed at run time,
@@ -407,6 +432,8 @@ from a static field by index and 10 compute it otherwise; a static walk cannot j
 - Iterators are read inside the VM with `invokescript`, not through RPC sessions, so any public node works.
   `ownerOf` and `tokensOf` are read up to 16 items, and the co-owner check after a transfer up to 64.
 - Native contracts are checked through their manifest and the probes only.
+- `remove.try` follows `TRY` blocks in the contract itself. A caller in another contract can also catch an
+  exception thrown inside this one; those callers are not searched.
 
 ## Development
 
