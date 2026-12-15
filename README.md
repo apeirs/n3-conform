@@ -395,10 +395,10 @@ Cases F, G and H compare what indexers and wallets read, transfer history and ap
 blocks. F and H are tied to mainnet accounts and are skipped on other networks; G takes its block hash from node a.
 
 - **F**: neo-cli's TokensTracker leaves out transfers made outside a transaction (fees burnt in OnPersist, GAS
-  rewards in PostPersist), so the `getnep17transfers` history does not add up to `getnep17balances` (<issue-F>).
-- **G**: neo-cli's `getapplicationlog` with trigger `All` or `System` returns no executions (<issue-G>).
+  rewards in PostPersist), so the `getnep17transfers` history does not add up to `getnep17balances` (https://github.com/neo-project/neo-node/issues/1196).
+- **G**: neo-cli's `getapplicationlog` with trigger `All` or `System` returns no executions (https://github.com/neo-project/neo-node/issues/1197).
 - **H**: NeoGo's transfer logs leave out transfers by a contract deployed in the same block, such as the NNS mints
-  in its deploy transaction (<issue-H>).
+  in its deploy transaction (https://github.com/nspcc-dev/neo-go/issues/4583).
 
 Mainnet, 2026-12-15, C# neo-cli 3.10.2 against NeoGo 0.124.0 (`tests/fixtures/diff_mainnet.out.txt` has the full
 run; cases A-E give the same classes as on testnet):
