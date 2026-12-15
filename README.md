@@ -348,7 +348,7 @@ of answers in one of three classes:
   error code that breaks NEP-23 on either side: outside -1..-65536, or a reserved code that neither NEP-23 nor
   JSON-RPC defines. A case can also state the code NEP-23 calls for (`expect`).
 
-The 116 built-in cases are read-only requests: error paths and edge values (bad parameters, unknown hashes, unknown
+The 118 built-in cases are read-only requests: error paths and edge values (bad parameters, unknown hashes, unknown
 state roots, `count` 0 and -1, a hash where an index is expected, malformed invoke arguments and signers, trigger
 filters), JSON-RPC envelope checks sent as raw bodies (J1-J7, below), plus controls that should match. Cases that need
 a state root or a block hash take them from node a at height 1,000,000, so the same file runs on mainnet and
@@ -361,7 +361,7 @@ n3-conform 0.8.0 diff
   a: http://seed1t5.neo.org:20332  /Neo:3.11.3/
   b: https://rpc.t5.n3.nspcc.ru:20331  /NEO-GO:0.124.0/
   cases: built-in (114)
-  skipped, node a is on another network: F, H
+  skipped, node a is on another network: F, H, N7m, N8m
 
 DIVERGENCE  A1    getunclaimedgas []
             missing parameter

@@ -9,19 +9,22 @@
   body is read as "no reply", a batch reply response by response, and a response `jsonrpc` other than `"2.0"` is
   flagged. `reply` lists the ids the answer must carry responses for (`[]`: no reply at all). `expect` may now
   list `"result"` next to error codes.
-- 81 new built-in cases (116 in all): 74 read-only edge cases (block/header lookups, storage and state, invoke
+- 83 new built-in cases (118 in all): 76 read-only edge cases (block/header lookups, storage and state, invoke
   arguments and signers, NEP-11/NEP-17 trackers, `validateaddress`, `getapplicationlog` trigger filters) and J1-J7,
   raw envelope cases. Known, harmless differences are classed with `allow`/`ignore`: `confirmations` read a block
   apart, FAULT `exception` text and stack, applog `exception`/`invocations` keys, `getblockhash -1`, an uppercase
-  `0X` hash, an `InteropInterface` argument, the echoed type in `validateaddress [123]`.
+  `0X` hash, an `InteropInterface` argument, the echoed type in `validateaddress [123]`. N7 and N8 name a testnet
+  block (`network: testnet`); N7m and N8m are their mainnet twins at block 1,000,000.
 - Testnet, 2026-12-15, C# neo-cli 3.11.3 against NeoGo 0.124.0, the new cases: 51 same, 3 variance, 27 divergences.
   16 are more .NET HRESULT error codes from the C# node. New: NeoGo returns diagnostics `invokedcontracts` as an
   array where C# returns the tree object (I16); NeoGo replies to notifications, alone and in a batch (J1-J3), returns
   -32602 for a missing or non-"2.0" `jsonrpc` and echoes it back (J4, J5), and executes a body with trailing bytes
   instead of returning -32700 (J6). Also: `findstorage` with `start` equal to the prefix (S3), `{}` from C# for
   `getnep11properties` on NEO (K4, as C1), and trigger `All`/`System` on C# (L6, L8, as G).
-- The testnet recording (`tests/fixtures/diff_testnet.json`) gains the new answers; the mainnet recording covers the
-  0.7.0 cases, and its test runs those.
+- The testnet recording (`tests/fixtures/diff_testnet.json`) gains the new answers; the mainnet recording
+  (`diff_mainnet.json`, C# 3.10.2 against NeoGo 0.124.0) now holds the 0.7.0 cases and 81 of the new ones, N7m and N8m
+  among them (N7 and N8 are testnet-only). One more divergence there than on testnet: L2, an unknown trigger filter,
+  which C# 3.10.2 answers with a result and NeoGo (and C# 3.11.3) with -32602.
 
 ## 0.7.0 (2026-12-15)
 

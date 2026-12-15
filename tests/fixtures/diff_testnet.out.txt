@@ -2,7 +2,7 @@ n3-conform 0.8.0 diff
   a: http://seed1t5.neo.org:20332  /Neo:3.11.3/
   b: https://rpc.t5.n3.nspcc.ru:20331  /NEO-GO:0.124.0/
   cases: built-in (114)
-  skipped, node a is on another network: F, H
+  skipped, node a is on another network: F, H, N7m, N8m
 
 DIVERGENCE  A1    getunclaimedgas []
             missing parameter
