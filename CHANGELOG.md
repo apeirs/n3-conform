@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+## 0.6.0 (2026-12-15)
+
+- New command `diff --a URL --b URL [--cases FILE]`: sends the same JSON-RPC requests to two nodes and classes each
+  pair of answers as same, NEP-23 variance or divergence. Error codes are checked against NEP-23 on both sides
+  (outside -1..-65536, or reserved and undefined), a non-JSON-RPC answer such as a proxy's HTTP 502 page counts as a
+  divergence, and a case can state the code NEP-23 calls for (`expect`), accepted alternatives (`allow`) and result
+  fields to skip (`ignore`). `--only`, `-q`, `--json`, `--record` and `--replay` work as in `check`.
+- 32 built-in read-only cases (`src/n3conform/diff_cases.json`): bad parameters, unknown hashes, contracts, state
+  roots and sessions, `findstates` with `count` 0 and -1, `getstateroot` with a hash, heights beyond the tip, and
+  controls. `{stateroot:N}`/`{blockhash:N}` are filled from node a, so the file runs on mainnet and testnet.
+- Testnet, 2026-12-15, C# neo-cli 3.11.3 against NeoGo 0.124.0: 12 same, 5 variance, 15 divergences. The C# node
+  returns .NET HRESULTs as error codes for 8 requests, -32602 instead of -105 for an unknown `getapplicationlog`
+  hash, and `{}` instead of -608 for a faulting `getnep11properties`. NeoGo answers `findstates` with `count` -1 with
+  an HTTP 502 and with `count` 0 with an empty truncated page, and `getstateroot` takes a block hash, not a state
+  root hash. The run is recorded in `tests/fixtures/diff_testnet.json` with its expected output.
+- Tests: NEP-23 code rules, classification, placeholders, a record/replay round trip against a local HTTP node, and
+  the recorded testnet run.
+
 ## 0.5.0 (2026-12-12)
 
 - Bytecode: new finding `remove.try` (INFO), a reachable `REMOVE` between a `TRY` and its catch handler, or in a

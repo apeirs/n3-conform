@@ -37,6 +37,8 @@ jobs:
           test $? -eq 1 && grep -q "Insufficient balance" bad.txt
           n3-conform check --nef tests/fixtures/panda_kisses.nef --manifest tests/fixtures/panda_kisses.manifest.json > local.txt
           test $? -eq 1 && grep -q "decimals/0 is not marked safe" local.txt
+          n3-conform diff --replay tests/fixtures/diff_testnet.json > diff.txt  # the built-in cases ship in the wheel
+          test $? -eq 1 && cmp diff.txt tests/fixtures/diff_testnet.out.txt
 
   action:
     name: the GitHub Action (uses ./)

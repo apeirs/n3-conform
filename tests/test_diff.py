@@ -1,0 +1,269 @@
+"""n3-conform diff: NEP-23 code rules, pair classification, and a recorded testnet run (C# 3.11.3 vs NeoGo 0.124.0)."""
+
+import json
+import os
+import tempfile
+import threading
+import unittest
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+from helpers import fixture_path, read_fixture, run_cli
+
+from n3conform import diff
+from n3conform.diff import DIVERGENCE, SAME, VARIANCE, classify, code_problem, read
+
+RUN = fixture_path("diff_testnet.json")  # recorded 2026-12-15 against seed1t5.neo.org and rpc.t5.n3.nspcc.ru
+
+
+def reply(**body):
+    return {"http": 200, "body": {"jsonrpc": "2.0", "id": 1, **body}}
+
+
+def error(code, message="m"):
+    return read(reply(error={"code": code, "message": message}))
+
+
+def result(value):
+    return read(reply(result=value))
+
+
+class Codes(unittest.TestCase):
+    def test_allowed(self):
+        for code in (-32700, -32600, -32601, -32602, -32603, -32000, -32099, -101, -109, -302, -500, -513, -600,
+                     -608, -10000, -15000):
+            self.assertIsNone(code_problem(code), code)
+
+    def test_hresult_is_outside_the_range(self):
+        self.assertEqual(code_problem(-2147024809), "outside NEP-23's -1..-65536")
+        self.assertEqual(code_problem(5), "outside NEP-23's -1..-65536")
+
+    def test_undefined_code_in_a_group_is_reserved(self):
+        for code in (-100, -110, -150, -400, -514, -609, -32604, -32100):
+            self.assertEqual(code_problem(code), "not defined by NEP-23 or JSON-RPC (reserved)", code)
+
+    def test_not_an_integer(self):
+        self.assertIn("not an integer", code_problem("-32602"))
+        self.assertIn("not an integer", code_problem(True))
+
+
+class Read(unittest.TestCase):
+    def test_proxy_error_page(self):
+        ans = read({"http": 502, "text": "<html><head><title>502 Bad Gateway</title></head><body>nginx</body>"})
+        self.assertEqual((ans.kind, ans.message), ("broken", "HTTP 502, not JSON (502 Bad Gateway)"))
+        self.assertEqual(ans.problems, ["no JSON-RPC answer"])
+
+    def test_no_answer(self):
+        ans = read({"fail": "timed out"})
+        self.assertEqual((ans.kind, ans.message, ans.problems), ("broken", "no answer: timed out", []))
+
+    def test_neither_result_nor_error(self):
+        self.assertEqual(read({"http": 200, "body": {"id": 1}}).kind, "broken")
+        self.assertEqual(read({"http": 200, "body": [1]}).kind, "broken")
+
+    def test_error_shape(self):
+        ans = read(reply(error={"code": -32602, "message": 5, "data": {"x": 1}}))
+        self.assertEqual(ans.problems, ["message is not a string", "data is not a string"])
+        self.assertEqual(read(reply(error={"code": -32602, "message": "m", "data": "trace"})).problems, [])
+
+
+class Classify(unittest.TestCase):
+    def cls(self, a, b, method="getblock", **case):
+        return classify({"method": method, **case}, a, b)[0]
+
+    def test_same(self):
+        self.assertEqual(self.cls(result({"a": [1, 2]}), result({"a": [1, 2]})), SAME)
+        self.assertEqual(self.cls(error(-101), error(-101)), SAME)
+
+    def test_different_results(self):
+        got = classify({"method": "findstates"}, result({"results": [1, 2], "truncated": True}),
+                       result({"results": [], "truncated": True}))
+        self.assertEqual(got, (DIVERGENCE, "results differ at .results: 2 items vs 0 items"))
+
+    def test_ignore(self):
+        self.assertEqual(self.cls(result({"a": 1, "t": 5}), result({"a": 1, "t": 6}), ignore=["t"]), SAME)
+
+    def test_codes_nep23_lists_for_the_method(self):
+        self.assertEqual(self.cls(error(-101), error(-109)), VARIANCE)
+        self.assertEqual(self.cls(error(-101), error(-109), method="getblockhash"), DIVERGENCE)
+
+    def test_generic_code_against_a_specific_one(self):
+        self.assertEqual(self.cls(error(-32602), error(-106), method="getstateroot"), DIVERGENCE)
+        self.assertEqual(self.cls(error(-32602), error(-109), allow=[-32602, -109]), VARIANCE)
+
+    def test_result_against_error(self):
+        self.assertEqual(self.cls(result(False), error(-601), method="terminatesession"), DIVERGENCE)
+        self.assertEqual(self.cls(result(False), error(-601), allow=["result", -601]), VARIANCE)
+        self.assertEqual(self.cls(result(False), error(-602), allow=["result", -601]), DIVERGENCE)
+
+    def test_code_outside_nep23_on_both_sides_is_flagged(self):
+        a, b = error(-2146233033), error(-2146233033)
+        cls, why = classify({"method": "getcontractstate"}, a, b)
+        self.assertEqual(cls, DIVERGENCE)
+        self.assertIn("a and b", why)
+
+    def test_expect(self):
+        a, b = error(-32602), error(-105)
+        self.assertEqual(classify({"method": "getapplicationlog", "expect": [-105]}, a, b)[0], DIVERGENCE)
+        self.assertEqual(a.problems, ["NEP-23 expects -105"])
+        self.assertEqual(b.problems, [])
+        a, b = result({}), error(-608)
+        classify({"method": "getnep11properties", "expect": [-608]}, a, b)
+        self.assertEqual(a.problems, ["NEP-23 expects -608"])
+        a = error(-1)
+        classify({"method": "m", "expect": "result"}, a, result(1))
+        self.assertIn("a result is expected", a.problems)
+
+    def test_broken_answer(self):
+        broken = read({"http": 502, "text": "<title>502 Bad Gateway</title>"})
+        self.assertEqual(self.cls(result({}), broken, method="findstates", expect=[-32602]), DIVERGENCE)
+        self.assertEqual(broken.problems, ["no JSON-RPC answer"])  # no "expects" on top of it
+
+
+class Placeholders(unittest.TestCase):
+    def test_filled_from_node_a_once(self):
+        asked = []
+
+        def ask(side, method, params):
+            asked.append((side, method, params))
+            if method == "getstateroot":
+                return reply(result={"index": params[0], "roothash": "0xroot"})
+            return reply(result="0xblock")
+
+        fill = diff.resolver(ask)
+        self.assertEqual(fill(["{stateroot:7}", "x", "{blockhash:7}", "{stateroot:7}", 1]),
+                         ["0xroot", "x", "0xblock", "0xroot", 1])
+        self.assertEqual(asked, [("a", "getstateroot", [7]), ("a", "getblockhash", [7])])
+
+    def test_unanswered(self):
+        fill = diff.resolver(lambda s, m, p: reply(error={"code": -106, "message": "Unknown state root"}))
+        with self.assertRaises(LookupError):
+            fill(["{stateroot:7}"])
+
+
+class BuiltinCases(unittest.TestCase):
+    def test_every_case_is_read_only_and_unique(self):
+        cases = diff.load_cases()["cases"]
+        ids = [c["id"] for c in cases]
+        self.assertEqual(len(ids), len(set(ids)))
+        writes = {"sendrawtransaction", "submitblock", "sendfrom", "sendmany", "sendtoaddress", "openwallet",
+                  "importprivkey", "submitoracleresponse", "calculatenetworkfee"}
+        self.assertFalse({c["method"] for c in cases} & writes)
+        for want in ("A1", "A7", "B", "C1", "D1", "D2", "E1", "E2"):
+            self.assertIn(want, ids)
+
+
+class RecordedRun(unittest.TestCase):
+    """The built-in cases against C# 3.11.3 (a) and NeoGo 0.124.0 (b) on testnet, replayed."""
+
+    def test_output(self):
+        code, out, err = run_cli("diff", "--replay", RUN)
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(out, read_fixture("diff_testnet.out.txt"))
+
+    def test_classes(self):
+        code, out, _ = run_cli("diff", "--replay", RUN, "--json")
+        self.assertEqual(code, 1)
+        doc = json.loads(out)
+        self.assertEqual((doc["a"]["useragent"], doc["b"]["useragent"]), ("/Neo:3.11.3/", "/NEO-GO:0.124.0/"))
+        by = {c: [x["id"] for x in doc["cases"] if x["class"] == c] for c in (SAME, VARIANCE, DIVERGENCE)}
+        self.assertEqual(by[DIVERGENCE], ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "B", "C1", "C2", "D1",
+                                          "D2", "E1", "E2"])
+        self.assertEqual(by[VARIANCE], ["m12", "m13", "m14", "m15", "m17"])
+        cases = {x["id"]: x for x in doc["cases"]}
+        for cid in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8"):  # .NET HRESULTs from the C# node
+            self.assertEqual(cases[cid]["a"]["problems"], ["outside NEP-23's -1..-65536"], cid)
+            self.assertLess(cases[cid]["a"]["code"], -65536)
+        self.assertEqual(cases["B"]["a"]["code"], -32602)
+        self.assertEqual(cases["B"]["b"]["code"], -105)
+        self.assertEqual(cases["C1"]["a"]["result"], {})
+        self.assertEqual(cases["D1"]["b"]["kind"], "broken")
+        self.assertEqual(cases["D1"]["b"]["message"], "HTTP 502, not JSON (502 Bad Gateway)")
+        self.assertEqual(len(cases["D2"]["a"]["result"]["results"]), 100)
+        self.assertEqual(cases["D2"]["b"]["result"], {"results": [], "truncated": True})
+        self.assertEqual(cases["E1"]["b"]["code"], -106)
+        self.assertEqual(cases["E2"]["b"]["result"]["index"], 1000000)
+
+    def test_only_and_quiet(self):
+        code, out, _ = run_cli("diff", "--replay", RUN, "--only", "m1,B", "-q")
+        self.assertEqual(code, 1)
+        self.assertIn("DIVERGENCE  B ", out)
+        self.assertNotIn("m1", out.split("\n\n")[1])
+        self.assertIn("2 requests: 1 same, 0 NEP-23 variance, 1 divergence", out)
+        code, out, _ = run_cli("diff", "--replay", RUN, "--only", "m2,m12")
+        self.assertEqual(code, 0)
+
+    def test_usage_errors(self):
+        self.assertEqual(run_cli("diff", "--replay", RUN, "--only", "Z9")[0], 2)
+        self.assertEqual(run_cli("diff", "--a", "http://x")[0], 2)
+        with tempfile.TemporaryDirectory() as d:
+            bad = os.path.join(d, "cases.json")
+            with open(bad, "w") as fh:
+                json.dump({"cases": [{"params": []}]}, fh)
+            code, _, err = run_cli("diff", "--replay", RUN, "--cases", bad)
+        self.assertEqual(code, 2)
+        self.assertIn("--cases", err)
+
+    def test_missing_answer_in_the_tape(self):
+        with tempfile.TemporaryDirectory() as d:
+            cases = os.path.join(d, "cases.json")
+            with open(cases, "w") as fh:
+                json.dump({"cases": [{"id": "x", "method": "getpeers", "params": []}]}, fh)
+            code, out, err = run_cli("diff", "--replay", RUN, "--cases", cases)
+        self.assertEqual((code, out), (2, ""))
+        self.assertIn("not in fixture", err)
+
+
+class Node(BaseHTTPRequestHandler):
+    """A local stand-in node: getversion, one JSON-RPC error and one proxy error page."""
+
+    agent = "/Test:1/"
+
+    def do_POST(self):
+        req = json.loads(self.rfile.read(int(self.headers["content-length"])))
+        if req["method"] == "boom":
+            self.send_response(502)
+            body = b"<html><head><title>502 Bad Gateway</title></head></html>"
+        else:
+            self.send_response(200)
+            res = {"getversion": {"result": {"useragent": self.agent}}}.get(
+                req["method"], {"error": {"code": -2146233033, "message": "bad"}})
+            body = json.dumps({"jsonrpc": "2.0", "id": req["id"], **res}).encode()
+        self.send_header("content-length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+class Transport(unittest.TestCase):
+    def test_record_then_replay(self):
+        server = HTTPServer(("127.0.0.1", 0), Node)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        url = f"http://127.0.0.1:{server.server_port}"
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                cases, tape = os.path.join(d, "cases.json"), os.path.join(d, "tape.json")
+                with open(cases, "w") as fh:
+                    json.dump({"cases": [{"id": "x", "method": "getthing", "params": [1]},
+                                         {"id": "y", "method": "boom", "params": []}]}, fh)
+                live = run_cli("diff", "--a", url, "--b", url, "--cases", cases, "--record", tape)
+                again = run_cli("diff", "--replay", tape, "--cases", cases)
+        finally:
+            server.shutdown()
+            server.server_close()
+        self.assertEqual(live[0], 1)
+        self.assertEqual(live, again)
+        out = live[1]
+        self.assertIn("a: error -2146233033 \"bad\"  <- outside NEP-23's -1..-65536", out)
+        self.assertIn("a: HTTP 502, not JSON (502 Bad Gateway)  <- no JSON-RPC answer", out)
+        self.assertIn("/Test:1/", out)
+
+    def test_unreachable_node_is_an_error(self):
+        code, out, err = run_cli("diff", "--a", "http://127.0.0.1:9", "--b", "http://127.0.0.1:9", "--timeout", "2")
+        self.assertEqual((code, out), (2, ""))
+        self.assertIn("no getversion answer from a and b", err)
+
+
+if __name__ == "__main__":
+    unittest.main()

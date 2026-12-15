@@ -1,0 +1,126 @@
+n3-conform 0.6.0 diff
+  a: http://seed1t5.neo.org:20332  /Neo:3.11.3/
+  b: https://rpc.t5.n3.nspcc.ru:20331  /NEO-GO:0.124.0/
+  cases: built-in (32)
+
+DIVERGENCE  A1    getunclaimedgas []
+            missing parameter
+            a: error -2147024809 "Required parameter 'address' is missing"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+DIVERGENCE  A2    getcontractstate ["zz"]
+            not a hash, id or name
+            a: error -2146233033 "Invalid UInt160 string format: expected 40 hexadecimal characters, bu…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+DIVERGENCE  A3    getnep11properties ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","zz"]
+            token id is not hex
+            a: error -2146233033 "Failed to convert hex string to bytes: The input contains invalid hex…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+DIVERGENCE  A4    getstate ["0x0adfcc46db9d6902f375f8f13cd8f49d456dc1929c85ac03399e6abcc97f35af","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","/w=="]
+            key not in the trie
+            a: error -2146232969 "The given key was not present in the dictionary."  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+DIVERGENCE  A5    getstate ["0x0000000000000000000000000000000000000000000000000000000000000000","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","Cw=="]
+            unknown state root
+            a: error -2146233079 "Internal error, can't resolve hash when mpt get"  <- outside NEP-23's -1..-65536
+            b: error -102 "Unknown contract"
+DIVERGENCE  A6    findstates ["0x0adfcc46db9d6902f375f8f13cd8f49d456dc1929c85ac03399e6abcc97f35af","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","Cw==","DQ=="]
+            start key outside the prefix
+            a: error -2146233079 "invalid from key"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+DIVERGENCE  A7    verifyproof ["0x0adfcc46db9d6902f375f8f13cd8f49d456dc1929c85ac03399e6abcc97f35af","AA=="]
+            truncated proof
+            a: error -2147024858 "Unable to read beyond the end of the stream."  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+DIVERGENCE  A8    getproof ["0x0000000000000000000000000000000000000000000000000000000000000000","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","Cw=="]
+            unknown state root
+            a: error -2146233079 "Internal error, can't resolve hash when mpt get"  <- outside NEP-23's -1..-65536
+            b: error -102 "Unknown contract"
+DIVERGENCE  B     getapplicationlog ["0x0000000000000000000000000000000000000000000000000000000000000000"]
+            unknown block or transaction hash
+            a: error -32602 "Invalid params - Unknown transaction/blockhash"  <- NEP-23 expects -105
+            b: error -105 "Unknown script container"
+DIVERGENCE  C1    getnep11properties ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","00"]
+            not a NEP-11 contract (NEO): properties call faults
+            a: result {}  <- NEP-23 expects -608
+            b: error -608 "Execution failed"
+DIVERGENCE  C2    getnep11properties ["0x0000000000000000000000000000000000000000","00"]
+            no such contract
+            a: result {}  <- NEP-23 expects -102, -608
+            b: error -608 "Execution failed"
+DIVERGENCE  D1    findstates ["0x0adfcc46db9d6902f375f8f13cd8f49d456dc1929c85ac03399e6abcc97f35af","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","","",-1]
+            count -1
+            a: result {"firstProof":"Bfv///8BB/0SAgAD…","lastProof":"Gfv///8UMd1zf7k+…","results":<100 items>,"truncated":true}
+            b: HTTP 502, not JSON (502 Bad Gateway)  <- no JSON-RPC answer
+DIVERGENCE  D2    findstates ["0x0adfcc46db9d6902f375f8f13cd8f49d456dc1929c85ac03399e6abcc97f35af","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","","",0]
+            count 0
+            a: result {"firstProof":"Bfv///8BB/0SAgAD…","lastProof":"Gfv///8UMd1zf7k+…","results":<100 items>,"truncated":true}
+            b: result {"results":[],"truncated":true}
+            (results differ at .results: 100 items vs 0 items)
+DIVERGENCE  E1    getstateroot ["0x0adfcc46db9d6902f375f8f13cd8f49d456dc1929c85ac03399e6abcc97f35af"]
+            a state root hash that exists (NeoGo docs/rpc.md: accepted instead of an index)
+            a: error -32602 "Invalid params - Invalid System.UInt32 value: \"0x0adfcc46db9d6902f375…"
+            b: error -106 "Unknown state root"
+            (-32602 vs -106)
+DIVERGENCE  E2    getstateroot ["0x8bd219f8d56a5b1692eba95396d45be8f40fbdddb709cbbc26470a0cbe9a16ab"]
+            the block hash of the same height
+            a: error -32602 "Invalid params - Invalid System.UInt32 value: \"0x8bd219f8d56a5b1692eb…"
+            b: result {"index":1000000,"roothash":"0x0adfcc46db9d69…","version":0,"witnesses":<0 items>}
+            (a returns an error, b a result)
+same        m1    nosuchmethod []
+            both: error -32601 "Method not found - nosuchmethod"
+same        m2    getblockhash [1000000]
+            both: result "0x8bd219f8d56a5b1692eba95396d45be8f40fbdddb709cbbc26470a0cbe9a16ab"
+same        m3    getstateroot [1000000]
+            both: result {"index":1000000,"roothash":"0x0adfcc46db9d69…","version":0,"witnesses":<0 items>}
+same        m4    findstates ["0x0adfcc46db9d6902f375f8f13cd8f49d456dc1929c85ac03399e6abcc97f35af","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","","",1]
+            count 1
+            both: result {"firstProof":"Bfv///8BB/0SAgAD…","results":<1 items>,"truncated":true}
+same        m5    getstate ["0x0adfcc46db9d6902f375f8f13cd8f49d456dc1929c85ac03399e6abcc97f35af","0x0000000000000000000000000000000000000000","Cw=="]
+            unknown contract
+            both: error -102 "Unknown contract"
+same        m6    getcontractstate [99999]
+            id not deployed
+            both: error -102 "Unknown contract"
+same        m7    getrawtransaction ["0x0000000000000000000000000000000000000000000000000000000000000000",true]
+            both: error -103 "Unknown transaction"
+same        m8    gettransactionheight ["0x0000000000000000000000000000000000000000000000000000000000000000"]
+            both: error -103 "Unknown transaction"
+same        m9    getstorage ["0x0000000000000000000000000000000000000000","AA=="]
+            unknown contract
+            both: error -102 "Unknown contract"
+same        m10   getstorage ["0xd2a4cff31913016155e38e474a2c06d08be276cf","/w=="]
+            missing key
+            both: error -104 "Unknown storage item"
+same        m11   invokecontractverify ["0x0000000000000000000000000000000000000000"]
+            unknown contract
+            both: error -102 "Unknown contract"
+variance    m12   getblock [4000000000,true]
+            far beyond the tip
+            a: error -101 "Unknown block"
+            b: error -109 "Unknown height"
+            (-101 vs -109, NEP-23 lists both for getblock)
+variance    m13   getblockheader [4000000000,true]
+            far beyond the tip
+            a: error -101 "Unknown block"
+            b: error -109 "Unknown height"
+            (-101 vs -109, NEP-23 lists both for getblockheader)
+variance    m14   getblock [-1,true]
+            negative height
+            a: error -32602 "Invalid params - Invalid block hash or index format: -1"
+            b: error -109 "Unknown height"
+            (-32602 vs -109, both allowed for this request)
+variance    m15   getblockhash [4294967296]
+            height above uint32
+            a: error -32602 "Invalid params - Invalid System.UInt32 value: 4294967296"
+            b: error -109 "Unknown height"
+            (-32602 vs -109, both allowed for this request)
+same        m16   validateaddress ["NotAnAddress"]
+            both: result {"address":"NotAnAddress","isvalid":false}
+variance    m17   terminatesession ["00000000-0000-0000-0000-000000000000"]
+            unknown session; a node may have sessions disabled
+            a: result false
+            b: error -601 "Sessions disabled"
+            (a result vs -601, both allowed for this request)
+
+32 requests: 12 same, 5 NEP-23 variance, 15 divergence
+divergent: A1, A2, A3, A4, A5, A6, A7, A8, B, C1, C2, D1, D2, E1, E2

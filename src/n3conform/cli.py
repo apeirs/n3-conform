@@ -1,4 +1,4 @@
-"""Command line interface: n3-conform check | scan."""
+"""Command line interface: n3-conform check | scan | diff."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 from collections import Counter
 from typing import Any
 
-from . import __version__
+from . import __version__, diff
 from .conform import Result, analyse_state, check_deployed, check_local, manifest_lookup, sort_key
 from .codec import to_hash
 from .nef import Nef, NefError
@@ -229,6 +229,57 @@ def scan_totals(rows: list[dict[str, Any]], missing: int) -> str:
     return "\n".join(out) + "\n"
 
 
+def cmd_diff(args: argparse.Namespace) -> int:
+    """The same JSON-RPC requests to two nodes; each answer pair is same, NEP-23 variance or divergence."""
+    try:
+        doc = diff.load_cases(args.cases)
+    except (OSError, ValueError) as exc:
+        print(f"error: --cases: {exc}", file=sys.stderr)
+        return EXIT_ERROR
+    cases = doc["cases"]
+    if args.only:
+        want = [x.strip() for x in args.only.split(",") if x.strip()]
+        cases = [c for c in cases if c.get("id") in want]
+        if len(cases) != len(want):
+            print(f"error: --only: no case {sorted(set(want) - {c.get('id') for c in cases})}", file=sys.stderr)
+            return EXIT_ERROR
+    if args.replay:
+        with open(args.replay, encoding="utf-8") as fh:
+            source: Any = diff.Replay(json.load(fh))
+    elif args.a and args.b:
+        tape = {"urls": {"a": args.a, "b": args.b}} if args.record else None
+        source = diff.Live(args.a, args.b, timeout=args.timeout, tape=tape)
+    else:
+        print("error: give --a URL and --b URL (or --replay FILE)", file=sys.stderr)
+        return EXIT_ERROR
+    try:
+        agents = {s: diff.version(source, s) for s in ("a", "b")}
+        down = [s for s, v in agents.items() if v.startswith("(")]
+        if down:
+            print(f"error: no getversion answer from {' and '.join(down)}", file=sys.stderr)
+            return EXIT_ERROR
+        outcomes = diff.run(source, cases)
+    except (KeyError, LookupError) as exc:
+        print(f"error: {exc.args[0] if exc.args else exc}", file=sys.stderr)
+        return EXIT_ERROR
+    finally:
+        if args.record and isinstance(source, diff.Live):
+            with open(args.record, "w", encoding="utf-8") as fh:
+                json.dump(source.tape, fh, indent=0, sort_keys=True)
+                fh.write("\n")
+    urls = source.urls
+    if args.json:
+        json.dump({"tool": f"n3-conform {__version__}", "a": {"url": urls["a"], "useragent": agents["a"]},
+                   "b": {"url": urls["b"], "useragent": agents["b"]}, "cases": [o.to_json() for o in outcomes]},
+                  sys.stdout, indent=2)
+        sys.stdout.write("\n")
+    else:
+        head = [f"n3-conform {__version__} diff", f"  a: {urls['a']}  {agents['a']}", f"  b: {urls['b']}  {agents['b']}",
+                f"  cases: {args.cases or 'built-in'} ({len(cases)})"]
+        sys.stdout.write(diff.render(outcomes, head, show_same=not args.quiet))
+    return EXIT_FAIL if any(o.cls == diff.DIVERGENCE for o in outcomes) else EXIT_OK
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="n3-conform",
@@ -260,6 +311,18 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--tokens", action="store_true", help="only list NEP-17 / NEP-11 tokens")
     s.add_argument("--probe", action="store_true", help="also run the behaviour probes on tokens (slower)")
     s.set_defaults(func=cmd_scan)
+
+    d = sub.add_parser("diff", help="send the same JSON-RPC requests to two nodes and compare the answers (NEP-23)")
+    d.add_argument("--a", metavar="URL", help="first node's RPC URL")
+    d.add_argument("--b", metavar="URL", help="second node's RPC URL")
+    d.add_argument("--cases", metavar="FILE", help="JSON case file (default: the built-in diff_cases.json)")
+    d.add_argument("--only", metavar="IDS", help="run only these case ids, e.g. A1,B,D1")
+    d.add_argument("--timeout", type=float, default=30.0)
+    d.add_argument("--json", action="store_true", help="machine-readable output")
+    d.add_argument("--quiet", "-q", action="store_true", help="hide requests both nodes answer the same")
+    d.add_argument("--record", metavar="FILE", help="save every answer to FILE (for offline tests)")
+    d.add_argument("--replay", metavar="FILE", help="answer from a recorded FILE instead of the network")
+    d.set_defaults(func=cmd_diff)
     return p
 
 

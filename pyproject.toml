@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "n3-conform"
-version = "0.5.0"
+version = "0.6.0"
 description = "Does a Neo N3 contract really conform to the NEP standards it claims? Manifest, bytecode and live behaviour checks from public RPC"
 readme = "README.md"
 license = "Apache-2.0"
@@ -27,3 +27,6 @@ n3-conform = "n3conform.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+n3conform = ["diff_cases.json"]

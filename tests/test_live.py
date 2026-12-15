@@ -45,6 +45,13 @@ class Mainnet(unittest.TestCase):
 
 @unittest.skipUnless(LIVE, "set N3_LIVE=1 to run live checks")
 class Testnet(unittest.TestCase):
+    def test_diff_controls_match(self):
+        # C# and NeoGo testnet nodes: block hash, state root and an unknown contract agree; beyond the tip is variance
+        from helpers import run_cli
+        code, out, err = run_cli("diff", "--a", "http://seed1t5.neo.org:20332", "--b",
+                                 "https://rpc.t5.n3.nspcc.ru:20331", "--only", "m2,m3,m6,m12")
+        self.assertEqual((code, err), (0, ""), out)
+
     def test_gas_on_testnet(self):
         res = check_deployed(Rpc.for_network("testnet", [], timeout=30), "gas", probe=False)
         self.assertEqual(res.name, "GasToken")
