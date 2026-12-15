@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## 0.8.0 (unreleased)
+## 0.8.1 (2026-12-16)
 
 - `diff`: raw requests. A case with `raw` sends that exact request body, so the JSON-RPC 2.0 envelope can be
   checked: notifications, batches, the `jsonrpc` member, bodies that are not valid JSON. For raw cases an empty
@@ -17,9 +17,9 @@
   block (`network: testnet`); N7m and N8m are their mainnet twins at block 1,000,000.
 - Testnet, 2026-12-15, C# neo-cli 3.11.3 against NeoGo 0.124.0, the new cases: 51 same, 3 variance, 27 divergences.
   16 are more .NET HRESULT error codes from the C# node. New: NeoGo returns diagnostics `invokedcontracts` as an
-  array where C# returns the tree object (I16); NeoGo replies to notifications, alone and in a batch (J1-J3), returns
+  array where C# returns the tree object (I16, <URL:neo-go-G>); NeoGo replies to notifications, alone and in a batch (J1-J3), returns
   -32602 for a missing or non-"2.0" `jsonrpc` and echoes it back (J4, J5), and executes a body with trailing bytes
-  instead of returning -32700 (J6). Also: `findstorage` with `start` equal to the prefix (S3), `{}` from C# for
+  instead of returning -32700 (J6); J1-J6: <URL:neo-go-JK>. Also: `findstorage` with `start` equal to the prefix (S3), `{}` from C# for
   `getnep11properties` on NEO (K4, as C1), and trigger `All`/`System` on C# (L6, L8, as G).
 - The testnet recording (`tests/fixtures/diff_testnet.json`) gains the new answers; the mainnet recording
   (`diff_mainnet.json`, C# 3.10.2 against NeoGo 0.124.0) now holds the 0.7.0 cases and 81 of the new ones, N7m and N8m

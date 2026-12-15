@@ -15,11 +15,8 @@ from n3conform.diff import DIVERGENCE, SAME, VARIANCE, classify, code_problem, r
 
 RUN = fixture_path("diff_testnet.json")  # recorded 2026-12-15 against seed1t5.neo.org and rpc.t5.n3.nspcc.ru
 MAINNET = fixture_path("diff_mainnet.json")  # recorded 2026-12-15 against seed1.neo.org and rpc10.n3.nspcc.ru
-# The mainnet recording covers the 0.7.0 cases and the 0.8.0 ones that can run on mainnet (recorded 2026-12-15 15:00,
+# The mainnet recording covers the 0.7.0 cases and the 0.8.1 ones that can run on mainnet (recorded 2026-12-15 15:00,
 # same nodes; C# 3.10.2 there, 3.11.3 on testnet). N7 and N8 name a testnet block, so N7m and N8m stand in.
-OLD_IDS = ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "B", "C1", "C2", "D1", "D2", "E1", "E2", "F", "G", "H"]
-NEW_IDS = ['N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7m', 'N8m', 'N9', 'N10', 'N11', 'N12', 'N13', 'N14', 'N15', 'N16', 'N17', 'S1', 'S2', 'S3', 'S4', 'S5', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'I7', 'I8', 'I9', 'I10', 'I11', 'I12', 'I13', 'I14', 'I15', 'I16', 'I17', 'I18', 'I19', 'I20', 'I21', 'V1', 'V2', 'F1', 'F2', 'K1', 'K2', 'K3', 'K4', 'U1', 'U2', 'U3', 'L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'S6', 'J1', 'J2', 'J3', 'J4', 'J5', 'J6', 'J7']
-MAINNET_CASES = ",".join(OLD_IDS + [f"m{i}" for i in range(1, 18)] + NEW_IDS)
 
 
 def reply(**body):
@@ -321,7 +318,7 @@ class MainnetRun(unittest.TestCase):
     """The built-in cases against C# 3.10.2 (a) and NeoGo 0.124.0 (b) on mainnet, replayed."""
 
     def test_output(self):
-        code, out, err = run_cli("diff", "--replay", MAINNET, "--only", MAINNET_CASES)
+        code, out, err = run_cli("diff", "--replay", MAINNET)
         self.assertEqual((code, err), (1, ""))
         self.assertEqual(out, read_fixture("diff_mainnet.out.txt"))
 
