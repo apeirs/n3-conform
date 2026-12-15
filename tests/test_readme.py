@@ -63,6 +63,11 @@ class ReadmeOutput(unittest.TestCase):
     def test_remove_try(self):
         self.check("$ n3-conform check 477", "477", "--replay", fixture_path("ttm_migration_remove_try.json"), code=0)
 
+    def test_diff(self):
+        got, out, err = run_cli("diff", "--replay", fixture_path("diff_testnet.json"))
+        self.assertEqual((got, err), (1, ""))
+        self.assert_shown(block("$ n3-conform diff --a"), out)
+
     def test_neo_mamba_gate(self):
         with open(fixture_path("mamba_token.nef"), "rb") as fh:
             nef = fh.read()

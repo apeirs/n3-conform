@@ -8,6 +8,7 @@ pip install git+https://github.com/apeirs/n3-conform   # in a venv, or: pipx ins
 n3-conform check gas                       # a deployed contract: hash, N… address, id or native name
 n3-conform check --nef out/Token.nef --manifest out/Token.manifest.json --strict   # before deploy, in CI
 n3-conform scan --ids 1-900 --tokens       # NEP-17/NEP-11 contracts among ids 1-900, one line each, plus totals
+n3-conform diff --a URL --b URL            # the same RPC requests to two nodes, answers compared against NEP-23
 ```
 
 It checks three things:
@@ -239,7 +240,7 @@ Exit code 1 stops the pipeline.
 ### As a GitHub Action
 
 ```yaml
-- uses: apeirs/n3-conform@v0.5.0
+- uses: apeirs/n3-conform@v0.6.0
   with:
     nef: bin/sc/Token.nef
     manifest: bin/sc/Token.manifest.json
@@ -333,6 +334,82 @@ manifest`, a FAULT since Basilisk). The warning is real for every token built on
 The behaviour probes need a deployed contract. Run `check <hash> --network testnet` after a testnet deploy.
 `--holder N…` picks the account used for the simulated transfers. By default the tool reads candidate accounts
 from the keys in the first 3 pages of the token's storage (up to 120) and uses the one with the highest balance.
+
+## Comparing two nodes: `diff`
+
+`diff` sends the same JSON-RPC requests to two nodes, for example a C# node and a NeoGo node, and puts each pair
+of answers in one of three classes:
+
+- **same**: equal results, or errors with the same code.
+- **variance**: different error codes that NEP-23 allows. Either its table lists both codes for the method
+  (`getblock` beyond the tip: -101 or -109), or the case lists them in `allow`.
+- **divergence**: everything else. That covers a result against an error, results that differ (the first
+  differing field is shown), and an answer that is not JSON-RPC (an HTTP 502 page, for example). It also covers an
+  error code that breaks NEP-23 on either side: outside -1..-65536, or a reserved code that neither NEP-23 nor
+  JSON-RPC defines. A case can also state the code NEP-23 calls for (`expect`).
+
+The built-in cases are read-only requests: error paths and edge values (bad parameters, unknown hashes, unknown
+state roots, `count` 0 and -1, a hash where an index is expected), plus controls that should match. Cases that need
+a state root or a block hash take them from node a at height 1,000,000, so the same file runs on mainnet and
+testnet. Exit code 1 means at least one divergence, and 2 means a node did not answer `getversion`. Testnet,
+2026-12-15, C# neo-cli 3.11.3 against NeoGo 0.124.0 (`tests/fixtures/diff_testnet.out.txt` has the full output):
+
+```
+$ n3-conform diff --a http://seed1t5.neo.org:20332 --b https://rpc.t5.n3.nspcc.ru:20331
+n3-conform 0.6.0 diff
+  a: http://seed1t5.neo.org:20332  /Neo:3.11.3/
+  b: https://rpc.t5.n3.nspcc.ru:20331  /NEO-GO:0.124.0/
+  cases: built-in (32)
+
+DIVERGENCE  A1    getunclaimedgas []
+            missing parameter
+            a: error -2147024809 "Required parameter 'address' is missing"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+...
+DIVERGENCE  B     getapplicationlog ["0x0000000000000000000000000000000000000000000000000000000000000000"]
+            unknown block or transaction hash
+            a: error -32602 "Invalid params - Unknown transaction/blockhash"  <- NEP-23 expects -105
+            b: error -105 "Unknown script container"
+DIVERGENCE  C1    getnep11properties ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","00"]
+            not a NEP-11 contract (NEO): properties call faults
+            a: result {}  <- NEP-23 expects -608
+            b: error -608 "Execution failed"
+...
+DIVERGENCE  D1    findstates ["0x0adfcc46db9d6902f375f8f13cd8f49d456dc1929c85ac03399e6abcc97f35af","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","","",-1]
+            count -1
+            a: result {"firstProof":"Bfv///8BB/0SAgAD…","lastProof":"Gfv///8UMd1zf7k+…","results":<100 items>,"truncated":true}
+            b: HTTP 502, not JSON (502 Bad Gateway)  <- no JSON-RPC answer
+...
+variance    m12   getblock [4000000000,true]
+            far beyond the tip
+            a: error -101 "Unknown block"
+            b: error -109 "Unknown height"
+            (-101 vs -109, NEP-23 lists both for getblock)
+...
+32 requests: 12 same, 5 NEP-23 variance, 15 divergence
+divergent: A1, A2, A3, A4, A5, A6, A7, A8, B, C1, C2, D1, D2, E1, E2
+```
+
+`--only A1,D1` runs some cases, `-q` hides the `same` ones and `--json` gives every answer in full. `--cases FILE`
+takes your own case file in the same format as the built-in
+[`src/n3conform/diff_cases.json`](src/n3conform/diff_cases.json):
+
+```json
+{"cases": [
+  {"id": "B", "method": "getapplicationlog", "params": ["0x00…00"], "note": "unknown hash", "expect": [-105]},
+  {"id": "m14", "method": "getblock", "params": [-1, true], "allow": [-109, -32602]},
+  {"id": "s1", "method": "findstates", "params": ["{stateroot:1000000}", "0xef40…63f5", "", "", 1],
+   "ignore": ["truncated"]}
+]}
+```
+
+`expect` lists the error codes NEP-23 calls for, or `"result"`. `allow` lists codes, and `"result"`, that count as
+variance, and `ignore` names result fields left out of the comparison. `{stateroot:N}` and `{blockhash:N}` are filled
+from node a. `--record FILE` saves every answer, and `--replay FILE` runs offline from it.
+
+The NEP-23 table is informative, and `diff` treats it that way: a code from the right group that the table does not
+list for the method only counts against a different code from the other node. Error messages and `data` are not
+compared; NEP-23 lets them differ.
 
 ## What each finding means
 
@@ -436,6 +513,8 @@ None is a NeoGo extension, and no RPC session is opened. Run on mainnet on 2026-
 | `scan --ids 1-100 --tokens` | 2.0 s | same lines, 3.9 s |
 | `check --nef … --manifest …` (`tests/fixtures/mamba_token`) | CONFORMS WITH WARNINGS | same output, and the same with no reachable node |
 
+`diff` sends only the read-only requests in its case file, one at a time to each node.
+
 `findstorage` pages differ (neo-cli sends an index as `next`, NeoGo a base64 key); both are handled. A node without
 `findstorage` gets a note to pass `--holder`.
 
@@ -461,7 +540,8 @@ N3_LIVE=1 PYTHONPATH=src:tests python -m unittest tests.test_live -v   # live ma
 ```
 
 `tests/fixtures/` holds the recorded RPC answers for thirteen mainnet contracts, three testnet contracts and a
-60-id scan, plus a token compiled by neo-mamba, together with the expected text output. Mainnet has no divisible
+60-id scan, plus a token compiled by neo-mamba and a `diff` run on testnet (C# 3.11.3 against NeoGo 0.124.0),
+together with the expected text output. Mainnet has no divisible
 NEP-11 with a minted token and no NEP-24 contract that breaks the royalty shape, so those paths are recorded on
 testnet: NeoFS Object NFT (divisible, passes), ForeL∞K `0x4569e0…` (divisible, `ownerOf` yields no co-owner) and
 SampleRoyaltyNEP11Token (royalty pairs returned as Maps). The CLI tests replay them and compare the
