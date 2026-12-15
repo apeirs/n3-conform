@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+## 0.8.0 (unreleased)
+
+- `diff`: raw requests. A case with `raw` sends that exact request body, so the JSON-RPC 2.0 envelope can be
+  checked: notifications, batches, the `jsonrpc` member, bodies that are not valid JSON. For raw cases an empty
+  body is read as "no reply", a batch reply response by response, and a response `jsonrpc` other than `"2.0"` is
+  flagged. `reply` lists the ids the answer must carry responses for (`[]`: no reply at all). `expect` may now
+  list `"result"` next to error codes.
+- 81 new built-in cases (116 in all): 74 read-only edge cases (block/header lookups, storage and state, invoke
+  arguments and signers, NEP-11/NEP-17 trackers, `validateaddress`, `getapplicationlog` trigger filters) and J1-J7,
+  raw envelope cases. Known, harmless differences are classed with `allow`/`ignore`: `confirmations` read a block
+  apart, FAULT `exception` text and stack, applog `exception`/`invocations` keys, `getblockhash -1`, an uppercase
+  `0X` hash, an `InteropInterface` argument, the echoed type in `validateaddress [123]`.
+- Testnet, 2026-12-15, C# neo-cli 3.11.3 against NeoGo 0.124.0, the new cases: 51 same, 3 variance, 27 divergences.
+  16 are more .NET HRESULT error codes from the C# node. New: NeoGo returns diagnostics `invokedcontracts` as an
+  array where C# returns the tree object (I16); NeoGo replies to notifications, alone and in a batch (J1-J3), returns
+  -32602 for a missing or non-"2.0" `jsonrpc` and echoes it back (J4, J5), and executes a body with trailing bytes
+  instead of returning -32700 (J6). Also: `findstorage` with `start` equal to the prefix (S3), `{}` from C# for
+  `getnep11properties` on NEO (K4, as C1), and trigger `All`/`System` on C# (L6, L8, as G).
+- The testnet recording (`tests/fixtures/diff_testnet.json`) gains the new answers; the mainnet recording covers the
+  0.7.0 cases, and its test runs those.
+
 ## 0.7.0 (2026-12-15)
 
 - `diff`: three new built-in cases at fixed mainnet blocks, where the C# and NeoGo nodes disagree outside consensus:

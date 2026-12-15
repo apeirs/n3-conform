@@ -240,7 +240,7 @@ Exit code 1 stops the pipeline.
 ### As a GitHub Action
 
 ```yaml
-- uses: apeirs/n3-conform@v0.7.0
+- uses: apeirs/n3-conform@v0.8.0
   with:
     nef: bin/sc/Token.nef
     manifest: bin/sc/Token.manifest.json
@@ -348,18 +348,19 @@ of answers in one of three classes:
   error code that breaks NEP-23 on either side: outside -1..-65536, or a reserved code that neither NEP-23 nor
   JSON-RPC defines. A case can also state the code NEP-23 calls for (`expect`).
 
-The built-in cases are read-only requests: error paths and edge values (bad parameters, unknown hashes, unknown
-state roots, `count` 0 and -1, a hash where an index is expected), plus controls that should match. Cases that need
+The 116 built-in cases are read-only requests: error paths and edge values (bad parameters, unknown hashes, unknown
+state roots, `count` 0 and -1, a hash where an index is expected, malformed invoke arguments and signers, trigger
+filters), JSON-RPC envelope checks sent as raw bodies (J1-J7, below), plus controls that should match. Cases that need
 a state root or a block hash take them from node a at height 1,000,000, so the same file runs on mainnet and
 testnet. Exit code 1 means at least one divergence, and 2 means a node did not answer `getversion`. Testnet,
 2026-12-15, C# neo-cli 3.11.3 against NeoGo 0.124.0 (`tests/fixtures/diff_testnet.out.txt` has the full output):
 
 ```
 $ n3-conform diff --a http://seed1t5.neo.org:20332 --b https://rpc.t5.n3.nspcc.ru:20331
-n3-conform 0.7.0 diff
+n3-conform 0.8.0 diff
   a: http://seed1t5.neo.org:20332  /Neo:3.11.3/
   b: https://rpc.t5.n3.nspcc.ru:20331  /NEO-GO:0.124.0/
-  cases: built-in (33)
+  cases: built-in (114)
   skipped, node a is on another network: F, H
 
 DIVERGENCE  A1    getunclaimedgas []
@@ -387,9 +388,16 @@ variance    m12   getblock [4000000000,true]
             b: error -109 "Unknown height"
             (-101 vs -109, NEP-23 lists both for getblock)
 ...
-33 requests: 12 same, 5 NEP-23 variance, 16 divergence
-divergent: A1, A2, A3, A4, A5, A6, A7, A8, B, C1, C2, D1, D2, E1, E2, G
+114 requests: 63 same, 8 NEP-23 variance, 43 divergence
+divergent: A1, A2, A3, A4, A5, A6, A7, A8, B, C1, C2, D1, D2, E1, E2, G, N11, S1, S3, S5, T10, I2, I3, I4, I7, I12, I14, I16, I17, I19, I21, F2, K3, K4, U3, L6, L8, J1, J2, J3, J4, J5, J6
 ```
+
+Of the 27 divergences in the cases added in 0.8.0, 16 are more .NET HRESULT codes from the C# node (missing
+parameters, malformed invoke arguments and signers, bad base64 and keys). The others: `invokefunction` with
+diagnostics on returns `invokedcontracts` as an object on C# and as a one-element array on NeoGo (I16), `findstorage`
+with `start` equal to the prefix gives `next` `"Cg=="` against `""` (S3), `getnep11properties` on a non-NEP-11
+contract is `{}` on C# (K4, as C1), trigger `All` and `System` filter out every execution on C# (L6, L8, as G), and
+the JSON-RPC envelope cases J1-J6.
 
 Cases F, G and H compare what indexers and wallets read, transfer history and application logs, at fixed mainnet
 blocks. F and H are tied to mainnet accounts and are skipped on other networks; G takes its block hash from node a.
@@ -434,10 +442,56 @@ takes your own case file in the same format as the built-in
 ]}
 ```
 
-`expect` lists the error codes NEP-23 calls for, or `"result"`. `allow` lists codes, and `"result"`, that count as
+`expect` lists the error codes NEP-23 calls for, or `"result"` (a list may also hold `"result"`). `allow` lists codes, and `"result"`, that count as
 variance, and `ignore` names result fields left out of the comparison. `network` (`mainnet` or `testnet`) runs
 a case only when node a is on that network. `{stateroot:N}` and `{blockhash:N}` are filled
 from node a. `--record FILE` saves every answer, and `--replay FILE` runs offline from it.
+
+### Raw requests: the JSON-RPC 2.0 envelope
+
+A case with `raw` sends that string as the request body, byte for byte, instead of building
+`{"jsonrpc":"2.0","id":1,...}` from `method` and `params`. That covers what a built request cannot: notifications
+(no `id`), batches, a missing or wrong `jsonrpc` member, and a body that is not valid JSON. `method` still names the
+method the body calls. For raw cases `diff` also accepts no reply at all (an empty body), reads a batch reply
+response by response, and flags a response whose `jsonrpc` is not `"2.0"`. `reply` lists the ids the answer must
+carry responses for: `[]` means no reply at all, as JSON-RPC 2.0 requires for a notification or a batch of only
+notifications (never an empty array).
+
+```json
+{"id": "J2", "method": "getblockhash", "reply": [2],
+ "raw": "[{\"jsonrpc\":\"2.0\",\"method\":\"getblockhash\",\"params\":[0]},{\"jsonrpc\":\"2.0\",\"method\":\"getblockhash\",\"params\":[0],\"id\":2}]"},
+{"id": "J6", "method": "getblockhash", "expect": [-32700],
+ "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"getblockhash\",\"params\":[0],\"id\":1} trailing"}
+```
+
+The built-in J1-J7 are such cases. The C# node keeps these rules; NeoGo 0.124.0 answers notifications, also inside
+a batch, returns -32602 for a missing or non-`"2.0"` `jsonrpc` and echoes the client's value back, and runs a body
+with bytes after the JSON value instead of returning -32700. A C# node answers a request without `jsonrpc` as if it
+were there; J4 and J5 accept that (`"expect": ["result", -32600]`). Testnet, 2026-12-15:
+
+```
+$ n3-conform diff --a http://seed1t5.neo.org:20332 --b https://rpc.t5.n3.nspcc.ru:20331 --only J1,J2,J4,J6,J7
+DIVERGENCE  J1    getblockhash raw {"jsonrpc":"2.0","method":"getblockhash","params":[0]}
+            notification (no id): no reply
+            a: no reply (HTTP 200, empty body)
+            b: result "0x9d3276785e7306daf59a3f3b9e31912c095598bbfb8a4476b821b0e59be4c57a"  <- responses for ids [null], JSON-RPC wants no reply (notifications)
+DIVERGENCE  J2    getblockhash raw [{"jsonrpc":"2.0","method":"getblockhash","params":[0]},{"jsonrpc":"2.0","method":"getblockhash","params":[0],"id":2}]
+            batch of a notification and a call: one response, for id 2
+            a: batch [{"id":2,"jsonrpc":"2.0","result":"0x9d3276785e7306daf59a3f3b9e31912c095598bbfb8a4476b821b0e59be4c57a"}]
+            b: batch [{"id":null,"jsonrpc":"2.0","result":"0x9d3276785e7306…"},{"id":2,"jsonrpc":"2.0","result":"0x9d3276785e7306……  <- responses for ids [null, 2], JSON-RPC wants [2]
+DIVERGENCE  J4    getblockhash raw {"method":"getblockhash","params":[0],"id":1}
+            no "jsonrpc" member: -32600 (a node that ignores the member may answer)
+            a: result "0x9d3276785e7306daf59a3f3b9e31912c095598bbfb8a4476b821b0e59be4c57a"
+            b: error -32602 "Invalid params"  <- response "jsonrpc" is "", not "2.0"; JSON-RPC expects result, -32600
+DIVERGENCE  J6    getblockhash raw {"jsonrpc":"2.0","method":"getblockhash","params":[0],"id":1} trailing
+            bytes after the JSON value: not valid JSON, -32700
+            a: error -32700 "Bad request"
+            b: result "0x9d3276785e7306daf59a3f3b9e31912c095598bbfb8a4476b821b0e59be4c57a"  <- JSON-RPC expects -32700
+same        J7    getblockhash raw {"jsonrpc":"2.0","method":"getblockhash","params":[0],"id":7}
+            control: a plain call sent raw
+...
+5 requests: 1 same, 0 NEP-23 variance, 4 divergence
+```
 
 The NEP-23 table is informative, and `diff` treats it that way: a code from the right group that the table does not
 list for the method only counts against a different code from the other node. Error messages and `data` are not

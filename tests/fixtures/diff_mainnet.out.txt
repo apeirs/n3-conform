@@ -1,4 +1,4 @@
-n3-conform 0.7.0 diff
+n3-conform 0.8.0 diff
   a: http://seed1.neo.org:10332  /Neo:3.10.2/
   b: https://rpc10.n3.nspcc.ru:10331  /NEO-GO:0.124.0/
   cases: built-in (35)
