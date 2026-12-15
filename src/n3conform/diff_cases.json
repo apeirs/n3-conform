@@ -1,5 +1,5 @@
 {
-  "about": "Built-in cases for n3-conform diff: error paths and edge values where node implementations can differ, plus controls that should match. Read-only methods only. {stateroot:N} and {blockhash:N} are filled from node a. expect: the error codes NEP-23 calls for (or \"result\"); allow: codes (and \"result\") accepted as variance; ignore: result keys left out of the comparison.",
+  "about": "Built-in cases for n3-conform diff: error paths and edge values where node implementations can differ, plus controls that should match. Read-only methods only. {stateroot:N} and {blockhash:N} are filled from node a. expect: the error codes NEP-23 calls for (or \"result\"); allow: codes (and \"result\") accepted as variance; ignore: result keys left out of the comparison; network: run only when node a is on that network (mainnet or testnet).",
   "cases": [
     {"id": "A1", "method": "getunclaimedgas", "params": [], "note": "missing parameter"},
     {"id": "A2", "method": "getcontractstate", "params": ["zz"], "note": "not a hash, id or name"},
@@ -16,6 +16,9 @@
     {"id": "D2", "method": "findstates", "params": ["{stateroot:1000000}", "0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5", "", "", 0], "note": "count 0"},
     {"id": "E1", "method": "getstateroot", "params": ["{stateroot:1000000}"], "note": "a state root hash that exists (NeoGo docs/rpc.md: accepted instead of an index)"},
     {"id": "E2", "method": "getstateroot", "params": ["{blockhash:1000000}"], "note": "the block hash of the same height"},
+    {"id": "F", "method": "getnep17transfers", "params": ["Nc5V8hQzU7fNKkFcbVAeyho11jaTQWyeck", 1797313572705, 1797313692705], "network": "mainnet", "note": "block 15,730,669: the GAS fees of tx 0x2861…8012, burnt in OnPersist, change the balance and belong in the history", "expect": "result", "ignore": ["transferaddress"]},
+    {"id": "G", "method": "getapplicationlog", "params": ["{blockhash:15730669}", "All"], "note": "trigger \"All\": every execution of the block (OnPersist and PostPersist)", "expect": "result"},
+    {"id": "H", "method": "getnep11transfers", "params": ["Nj39M97Rk2e23JiULBBMQmvpcnKaRHqxFf", 1664372069690, 1664372189690], "network": "mainnet", "note": "block 2,256,086: NNS mints neo.neo and ngd.neo in the transaction that deploys NNS", "expect": "result", "ignore": ["transferaddress"]},
     {"id": "m1", "method": "nosuchmethod", "params": [], "expect": [-32601]},
     {"id": "m2", "method": "getblockhash", "params": [1000000]},
     {"id": "m3", "method": "getstateroot", "params": [1000000]},

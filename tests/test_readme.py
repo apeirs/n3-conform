@@ -67,6 +67,9 @@ class ReadmeOutput(unittest.TestCase):
         got, out, err = run_cli("diff", "--replay", fixture_path("diff_testnet.json"))
         self.assertEqual((got, err), (1, ""))
         self.assert_shown(block("$ n3-conform diff --a"), out)
+        got, out, err = run_cli("diff", "--replay", fixture_path("diff_mainnet.json"), "--only", "F,G,H")
+        self.assertEqual((got, err), (1, ""))
+        self.assert_shown(block("$ n3-conform diff --a http://seed1.neo.org"), out)
 
     def test_neo_mamba_gate(self):
         with open(fixture_path("mamba_token.nef"), "rb") as fh:

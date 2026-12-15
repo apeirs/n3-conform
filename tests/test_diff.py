@@ -13,6 +13,7 @@ from n3conform import diff
 from n3conform.diff import DIVERGENCE, SAME, VARIANCE, classify, code_problem, read
 
 RUN = fixture_path("diff_testnet.json")  # recorded 2026-12-15 against seed1t5.neo.org and rpc.t5.n3.nspcc.ru
+MAINNET = fixture_path("diff_mainnet.json")  # recorded 2026-12-15 against seed1.neo.org and rpc10.n3.nspcc.ru
 
 
 def reply(**body):
@@ -148,8 +149,9 @@ class BuiltinCases(unittest.TestCase):
         writes = {"sendrawtransaction", "submitblock", "sendfrom", "sendmany", "sendtoaddress", "openwallet",
                   "importprivkey", "submitoracleresponse", "calculatenetworkfee"}
         self.assertFalse({c["method"] for c in cases} & writes)
-        for want in ("A1", "A7", "B", "C1", "D1", "D2", "E1", "E2"):
+        for want in ("A1", "A7", "B", "C1", "D1", "D2", "E1", "E2", "F", "G", "H"):
             self.assertIn(want, ids)
+        self.assertEqual({c["network"] for c in cases if "network" in c}, {"mainnet"})
 
 
 class RecordedRun(unittest.TestCase):
@@ -167,7 +169,8 @@ class RecordedRun(unittest.TestCase):
         self.assertEqual((doc["a"]["useragent"], doc["b"]["useragent"]), ("/Neo:3.11.3/", "/NEO-GO:0.124.0/"))
         by = {c: [x["id"] for x in doc["cases"] if x["class"] == c] for c in (SAME, VARIANCE, DIVERGENCE)}
         self.assertEqual(by[DIVERGENCE], ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "B", "C1", "C2", "D1",
-                                          "D2", "E1", "E2"])
+                                          "D2", "E1", "E2", "G"])
+        self.assertEqual(doc["skipped"], ["F", "H"])  # fixed mainnet accounts and blocks
         self.assertEqual(by[VARIANCE], ["m12", "m13", "m14", "m15", "m17"])
         cases = {x["id"]: x for x in doc["cases"]}
         for cid in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8"):  # .NET HRESULTs from the C# node
@@ -182,6 +185,8 @@ class RecordedRun(unittest.TestCase):
         self.assertEqual(cases["D2"]["b"]["result"], {"results": [], "truncated": True})
         self.assertEqual(cases["E1"]["b"]["code"], -106)
         self.assertEqual(cases["E2"]["b"]["result"]["index"], 1000000)
+        self.assertEqual(cases["G"]["a"]["result"]["executions"], [])
+        self.assertEqual([x["trigger"] for x in cases["G"]["b"]["result"]["executions"]], ["OnPersist", "PostPersist"])
 
     def test_only_and_quiet(self):
         code, out, _ = run_cli("diff", "--replay", RUN, "--only", "m1,B", "-q")
@@ -211,6 +216,37 @@ class RecordedRun(unittest.TestCase):
             code, out, err = run_cli("diff", "--replay", RUN, "--cases", cases)
         self.assertEqual((code, out), (2, ""))
         self.assertIn("not in fixture", err)
+
+
+class MainnetRun(unittest.TestCase):
+    """The built-in cases against C# 3.10.2 (a) and NeoGo 0.124.0 (b) on mainnet, replayed."""
+
+    def test_output(self):
+        code, out, err = run_cli("diff", "--replay", MAINNET)
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(out, read_fixture("diff_mainnet.out.txt"))
+
+    def test_rpc_cases(self):
+        code, out, _ = run_cli("diff", "--replay", MAINNET, "--only", "F,G,H", "--json")
+        self.assertEqual(code, 1)
+        doc = json.loads(out)
+        self.assertEqual((doc["a"]["useragent"], doc["b"]["useragent"], doc["skipped"]),
+                         ("/Neo:3.10.2/", "/NEO-GO:0.124.0/", []))
+        cases = {x["id"]: x for x in doc["cases"]}
+        for cid in "FGH":  # both nodes answer; the results differ
+            self.assertEqual((cases[cid]["class"], cases[cid]["a"]["kind"], cases[cid]["b"]["kind"]),
+                             (DIVERGENCE, "result", "result"), cid)
+        burn = "0x04f1f5385ca398b044fdd1982b250faff522ae0e5979900674e13c44b61e01fb"  # block 15730669
+        f = cases["F"]
+        self.assertEqual(f["why"], "results differ at .sent: 1 items vs 2 items")
+        self.assertEqual([t["txhash"] for t in f["b"]["result"]["sent"]][1:], [burn])
+        self.assertEqual(f["b"]["result"]["sent"][1]["amount"], "320944")  # sysfee 215925 + netfee 105019
+        g = cases["G"]
+        self.assertEqual((g["params"], g["why"]), ([burn, "All"], "results differ at .executions: 0 items vs 2 items"))
+        h = cases["H"]
+        self.assertEqual(h["why"], "results differ at .received: 2 items vs 0 items")
+        self.assertEqual({bytes.fromhex(t["tokenid"]).decode() for t in h["a"]["result"]["received"]},
+                         {"neo.neo", "ngd.neo"})
 
 
 class Node(BaseHTTPRequestHandler):

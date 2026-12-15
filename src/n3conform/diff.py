@@ -304,6 +304,17 @@ def version(source: Any, side: str) -> str:
     return res.get("useragent", "?") if isinstance(res, dict) else "(getversion failed)"
 
 
+NETWORKS = {"mainnet": 860833102, "testnet": 894710606}
+
+
+def off_network(source: Any, cases: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Cases tied to a network (fixed mainnet blocks and accounts) that node a is not on."""
+    body = source.ask("a", "getversion", []).get("body") or {}
+    res = body.get("result") if isinstance(body, dict) else None
+    magic = (res.get("protocol") or {}).get("network") if isinstance(res, dict) else None
+    return [c for c in cases if "network" in c and NETWORKS.get(c["network"]) != magic]
+
+
 def run(source: Any, cases: list[dict[str, Any]]) -> list[Outcome]:
     fill = resolver(source.ask)
     outcomes = []
