@@ -1,7 +1,8 @@
-n3-conform 0.6.0 diff
+n3-conform 0.7.0 diff
   a: http://seed1t5.neo.org:20332  /Neo:3.11.3/
   b: https://rpc.t5.n3.nspcc.ru:20331  /NEO-GO:0.124.0/
-  cases: built-in (32)
+  cases: built-in (33)
+  skipped, node a is on another network: F, H
 
 DIVERGENCE  A1    getunclaimedgas []
             missing parameter
@@ -66,6 +67,11 @@ DIVERGENCE  E2    getstateroot ["0x8bd219f8d56a5b1692eba95396d45be8f40fbdddb709c
             a: error -32602 "Invalid params - Invalid System.UInt32 value: \"0x8bd219f8d56a5b1692eb…"
             b: result {"index":1000000,"roothash":"0x0adfcc46db9d69…","version":0,"witnesses":<0 items>}
             (a returns an error, b a result)
+DIVERGENCE  G     getapplicationlog ["0x90eba996c8b2eb1bb0cd23263086a58ee788378bdf460ab16cac2ef0e34c98e0","All"]
+            trigger "All": every execution of the block (OnPersist and PostPersist)
+            a: result {"blockhash":"0x90eba996c8b2eb1bb0cd23263086a58ee788378bdf460ab16cac2ef0e34c98e0","executions":[]}
+            b: result {"blockhash":"0x90eba996c8b2eb…","executions":<2 items>}
+            (results differ at .executions: 0 items vs 2 items)
 same        m1    nosuchmethod []
             both: error -32601 "Method not found - nosuchmethod"
 same        m2    getblockhash [1000000]
@@ -122,5 +128,5 @@ variance    m17   terminatesession ["00000000-0000-0000-0000-000000000000"]
             b: error -601 "Sessions disabled"
             (a result vs -601, both allowed for this request)
 
-32 requests: 12 same, 5 NEP-23 variance, 15 divergence
-divergent: A1, A2, A3, A4, A5, A6, A7, A8, B, C1, C2, D1, D2, E1, E2
+33 requests: 12 same, 5 NEP-23 variance, 16 divergence
+divergent: A1, A2, A3, A4, A5, A6, A7, A8, B, C1, C2, D1, D2, E1, E2, G

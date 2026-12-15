@@ -867,6 +867,17 @@
 },
 "http": 200
 },
+"[\"getapplicationlog\",[\"0x90eba996c8b2eb1bb0cd23263086a58ee788378bdf460ab16cac2ef0e34c98e0\",\"All\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"blockhash": "0x90eba996c8b2eb1bb0cd23263086a58ee788378bdf460ab16cac2ef0e34c98e0",
+"executions": []
+}
+},
+"http": 200
+},
 "[\"getblock\",[-1,true]]": {
 "body": {
 "error": {
@@ -895,6 +906,14 @@
 "id": 1,
 "jsonrpc": "2.0",
 "result": "0x8bd219f8d56a5b1692eba95396d45be8f40fbdddb709cbbc26470a0cbe9a16ab"
+},
+"http": 200
+},
+"[\"getblockhash\",[15730669]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": "0x90eba996c8b2eb1bb0cd23263086a58ee788378bdf460ab16cac2ef0e34c98e0"
 },
 "http": 200
 },
@@ -1305,6 +1324,57 @@
 },
 "id": 1,
 "jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"0x90eba996c8b2eb1bb0cd23263086a58ee788378bdf460ab16cac2ef0e34c98e0\",\"All\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"blockhash": "0x90eba996c8b2eb1bb0cd23263086a58ee788378bdf460ab16cac2ef0e34c98e0",
+"executions": [
+{
+"exception": null,
+"gasconsumed": "0",
+"invocations": null,
+"notifications": [],
+"stack": [],
+"trigger": "OnPersist",
+"vmstate": "HALT"
+},
+{
+"exception": null,
+"gasconsumed": "0",
+"invocations": null,
+"notifications": [
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "Any"
+},
+{
+"type": "ByteString",
+"value": "V72l4gU5b4v7Gv9JQIxqlCYmcaw="
+},
+{
+"type": "Integer",
+"value": "10000000"
+}
+]
+}
+}
+],
+"stack": [],
+"trigger": "PostPersist",
+"vmstate": "HALT"
+}
+]
+}
 },
 "http": 200
 },

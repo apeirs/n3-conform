@@ -240,7 +240,7 @@ Exit code 1 stops the pipeline.
 ### As a GitHub Action
 
 ```yaml
-- uses: apeirs/n3-conform@v0.6.0
+- uses: apeirs/n3-conform@v0.7.0
   with:
     nef: bin/sc/Token.nef
     manifest: bin/sc/Token.manifest.json
@@ -356,10 +356,11 @@ testnet. Exit code 1 means at least one divergence, and 2 means a node did not a
 
 ```
 $ n3-conform diff --a http://seed1t5.neo.org:20332 --b https://rpc.t5.n3.nspcc.ru:20331
-n3-conform 0.6.0 diff
+n3-conform 0.7.0 diff
   a: http://seed1t5.neo.org:20332  /Neo:3.11.3/
   b: https://rpc.t5.n3.nspcc.ru:20331  /NEO-GO:0.124.0/
-  cases: built-in (32)
+  cases: built-in (33)
+  skipped, node a is on another network: F, H
 
 DIVERGENCE  A1    getunclaimedgas []
             missing parameter
@@ -386,8 +387,38 @@ variance    m12   getblock [4000000000,true]
             b: error -109 "Unknown height"
             (-101 vs -109, NEP-23 lists both for getblock)
 ...
-32 requests: 12 same, 5 NEP-23 variance, 15 divergence
-divergent: A1, A2, A3, A4, A5, A6, A7, A8, B, C1, C2, D1, D2, E1, E2
+33 requests: 12 same, 5 NEP-23 variance, 16 divergence
+divergent: A1, A2, A3, A4, A5, A6, A7, A8, B, C1, C2, D1, D2, E1, E2, G
+```
+
+Cases F, G and H compare what indexers and wallets read, transfer history and application logs, at fixed mainnet
+blocks. F and H are tied to mainnet accounts and are skipped on other networks; G takes its block hash from node a.
+
+- **F**: neo-cli's TokensTracker leaves out transfers made outside a transaction (fees burnt in OnPersist, GAS
+  rewards in PostPersist), so the `getnep17transfers` history does not add up to `getnep17balances` (https://github.com/neo-project/neo-node/issues/1196).
+- **G**: neo-cli's `getapplicationlog` with trigger `All` or `System` returns no executions (https://github.com/neo-project/neo-node/issues/1197).
+- **H**: NeoGo's transfer logs leave out transfers by a contract deployed in the same block, such as the NNS mints
+  in its deploy transaction (https://github.com/nspcc-dev/neo-go/issues/4583).
+
+Mainnet, 2026-12-15, C# neo-cli 3.10.2 against NeoGo 0.124.0 (`tests/fixtures/diff_mainnet.out.txt` has the full
+run; cases A-E give the same classes as on testnet):
+
+```
+$ n3-conform diff --a http://seed1.neo.org:10332 --b https://rpc10.n3.nspcc.ru:10331 --only F,G,H
+...
+DIVERGENCE  F     getnep17transfers ["Nc5V8hQzU7fNKkFcbVAeyho11jaTQWyeck",1797313572705,1797313692705]
+            block 15,730,669: the GAS fees of tx 0x2861…8012, burnt in OnPersist, change the balance and belong in the history
+            a: result {"address":"Nc5V8hQzU7fNKkFc…","received":<0 items>,"sent":<1 items>}
+            b: result {"address":"Nc5V8hQzU7fNKkFc…","received":<0 items>,"sent":<2 items>}
+            (results differ at .sent: 1 items vs 2 items)
+DIVERGENCE  G     getapplicationlog ["0x04f1f5385ca398b044fdd1982b250faff522ae0e5979900674e13c44b61e01fb","All"]
+            trigger "All": every execution of the block (OnPersist and PostPersist)
+            (results differ at .executions: 0 items vs 2 items)
+DIVERGENCE  H     getnep11transfers ["Nj39M97Rk2e23JiULBBMQmvpcnKaRHqxFf",1664372069690,1664372189690]
+            block 2,256,086: NNS mints neo.neo and ngd.neo in the transaction that deploys NNS
+            (results differ at .received: 2 items vs 0 items)
+
+3 requests: 0 same, 0 NEP-23 variance, 3 divergence
 ```
 
 `--only A1,D1` runs some cases, `-q` hides the `same` ones and `--json` gives every answer in full. `--cases FILE`
@@ -404,7 +435,8 @@ takes your own case file in the same format as the built-in
 ```
 
 `expect` lists the error codes NEP-23 calls for, or `"result"`. `allow` lists codes, and `"result"`, that count as
-variance, and `ignore` names result fields left out of the comparison. `{stateroot:N}` and `{blockhash:N}` are filled
+variance, and `ignore` names result fields left out of the comparison. `network` (`mainnet` or `testnet`) runs
+a case only when node a is on that network. `{stateroot:N}` and `{blockhash:N}` are filled
 from node a. `--record FILE` saves every answer, and `--replay FILE` runs offline from it.
 
 The NEP-23 table is informative, and `diff` treats it that way: a code from the right group that the table does not
@@ -540,7 +572,7 @@ N3_LIVE=1 PYTHONPATH=src:tests python -m unittest tests.test_live -v   # live ma
 ```
 
 `tests/fixtures/` holds the recorded RPC answers for thirteen mainnet contracts, three testnet contracts and a
-60-id scan, plus a token compiled by neo-mamba and a `diff` run on testnet (C# 3.11.3 against NeoGo 0.124.0),
+60-id scan, plus a token compiled by neo-mamba and `diff` runs on testnet (C# 3.11.3) and mainnet (C# 3.10.2) against NeoGo 0.124.0,
 together with the expected text output. Mainnet has no divisible
 NEP-11 with a minted token and no NEP-24 contract that breaks the royalty shape, so those paths are recorded on
 testnet: NeoFS Object NFT (divisible, passes), ForeL∞K `0x4569e0…` (divisible, `ownerOf` yields no co-owner) and

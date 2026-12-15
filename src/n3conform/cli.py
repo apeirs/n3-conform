@@ -258,6 +258,8 @@ def cmd_diff(args: argparse.Namespace) -> int:
         if down:
             print(f"error: no getversion answer from {' and '.join(down)}", file=sys.stderr)
             return EXIT_ERROR
+        skipped = diff.off_network(source, cases)
+        cases = [c for c in cases if c not in skipped]
         outcomes = diff.run(source, cases)
     except (KeyError, LookupError) as exc:
         print(f"error: {exc.args[0] if exc.args else exc}", file=sys.stderr)
@@ -270,12 +272,16 @@ def cmd_diff(args: argparse.Namespace) -> int:
     urls = source.urls
     if args.json:
         json.dump({"tool": f"n3-conform {__version__}", "a": {"url": urls["a"], "useragent": agents["a"]},
-                   "b": {"url": urls["b"], "useragent": agents["b"]}, "cases": [o.to_json() for o in outcomes]},
+                   "b": {"url": urls["b"], "useragent": agents["b"]}, "cases": [o.to_json() for o in outcomes],
+                   "skipped": [c.get("id") or c["method"] for c in skipped]},
                   sys.stdout, indent=2)
         sys.stdout.write("\n")
     else:
         head = [f"n3-conform {__version__} diff", f"  a: {urls['a']}  {agents['a']}", f"  b: {urls['b']}  {agents['b']}",
                 f"  cases: {args.cases or 'built-in'} ({len(cases)})"]
+        if skipped:
+            ids = ", ".join(c.get("id") or c["method"] for c in skipped)
+            head.append(f"  skipped, node a is on another network: {ids}")
         sys.stdout.write(diff.render(outcomes, head, show_same=not args.quiet))
     return EXIT_FAIL if any(o.cls == diff.DIVERGENCE for o in outcomes) else EXIT_OK
 

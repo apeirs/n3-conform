@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+## 0.7.0 (2026-12-15)
+
+- `diff`: three new built-in cases at fixed mainnet blocks, where the C# and NeoGo nodes disagree outside consensus:
+  - F, `getnep17transfers`: neo-cli's TokensTracker records balance changes from OnPersist and PostPersist (fee
+    burns, GAS rewards) but not their history, so a sender's GAS history is short by its fees. Block 15,730,669:
+    1 transfer on neo-cli, 2 on NeoGo (the 320944 fee burn under the block hash). https://github.com/neo-project/neo-node/issues/1196
+  - G, `getapplicationlog` with trigger `All`: neo-cli 3.10.2 and 3.11.3 return no executions (the filter compares
+    names, not flags); NeoGo returns OnPersist and PostPersist. https://github.com/neo-project/neo-node/issues/1197
+  - H, `getnep11transfers`: NeoGo leaves out transfers by a contract deployed in the same block. NNS mints
+    `neo.neo` and `ngd.neo` in its deploy transaction at block 2,256,086; neo-cli lists both. https://github.com/nspcc-dev/neo-go/issues/4583
+- A case can name a `network` (`mainnet` or `testnet`); it is skipped, and listed as skipped, when node a is on
+  another network. F and H are mainnet-only; G takes its block hash from node a and also diverges on testnet.
+- Mainnet, 2026-12-15, C# neo-cli 3.10.2 against NeoGo 0.124.0: 35 requests, 12 same, 5 variance, 18 divergences;
+  A-E unchanged from 0.6.0. Recorded in `tests/fixtures/diff_mainnet.json` with its expected output; the testnet
+  recording gains G (testnet: 33 requests, 16 divergences).
+
 ## 0.6.0 (2026-12-15)
 
 - New command `diff --a URL --b URL [--cases FILE]`: sends the same JSON-RPC requests to two nodes and classes each
