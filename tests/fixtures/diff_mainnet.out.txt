@@ -1,7 +1,8 @@
-n3-conform 0.7.0 diff
+n3-conform 0.8.1 diff
   a: http://seed1.neo.org:10332  /Neo:3.10.2/
   b: https://rpc10.n3.nspcc.ru:10331  /NEO-GO:0.124.0/
-  cases: built-in (35)
+  cases: built-in (116)
+  skipped, node a is on another network: N7, N8
 
 DIVERGENCE  A1    getunclaimedgas []
             missing parameter
@@ -136,6 +137,288 @@ variance    m17   terminatesession ["00000000-0000-0000-0000-000000000000"]
             a: result false
             b: error -601 "Sessions disabled"
             (a result vs -601, both allowed for this request)
+same        N1    getblockheader [0,true]
+            genesis header verbose
+            both: result {"confirmations":15739889,"hash":"0x1f4d1defa46faa…","index":0,"merkleroot":"0x00000000000000…","nextblockhas…
+same        N2    getblockheader ["0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",true]
+            header by hash verbose
+            both: result {"confirmations":14739890,"hash":"0x7339b8a32e6ff7…","index":1000000,"merkleroot":"0x60f556e19f9576…","nextbl…
+same        N3    getblock [0,true]
+            genesis block verbose
+            both: result {"confirmations":15739890,"hash":"0x1f4d1defa46faa…","index":0,"merkleroot":"0x00000000000000…","nextblockhas…
+same        N4    getblock ["0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",false]
+            block raw by hash
+            both: result "AAAAAH8qoBlvfnG6…"
+same        N5    getblockheader [1000000,false]
+            header raw
+            both: result "AAAAAH8qoBlvfnG6…"
+variance    N6    getblockhash [-1]
+            negative index (-32602 or -109)
+            a: error -32602 "Invalid params - Invalid System.UInt32 value: -1 -    at Neo.Plugins.…"
+            b: error -109 "Unknown height"
+            (-32602 vs -109, both allowed for this request)
+same        N7m   getblock ["7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",true]
+            hash without 0x (block 1000000 on mainnet)
+            both: result {"confirmations":14739891,"hash":"0x7339b8a32e6ff7…","index":1000000,"merkleroot":"0x60f556e19f9576…","nextbl…
+variance    N8m   getblock ["0X7339B8A32E6FF7E8AFFBBB7A7BE62D95F09C7A9426F2BEA582D910F2228FDED0",true]
+            uppercase 0X hash (C# accepts it, NeoGo -32602)
+            a: result {"confirmations":14739892,"hash":"0x7339b8a32e6ff7…","index":1000000,"merkleroot":"0x60f556e19f9576…","nextbl…
+            b: error -32602 "Invalid params"
+            (a result vs -32602, both allowed for this request)
+same        N9    getblock ["1000000",true]
+            index as string
+            both: result {"confirmations":14739892,"hash":"0x7339b8a32e6ff7…","index":1000000,"merkleroot":"0x60f556e19f9576…","nextbl…
+same        N10   getblock [1.5,true]
+            fractional index
+            both: error -32602 "Invalid params - Invalid block hash or index format: 1.5 -    at Neo.…"
+DIVERGENCE  N11   getblockheader []
+            missing param
+            a: error -2147024809 "Required parameter 'blockHashOrIndex' is missing -    at Neo.Plugins.…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+same        N12   getrawmempool [true]
+            verbose mempool
+            both: result {"height":15739892,"unverified":[],"verified":[]}
+same        N13   getrawtransaction ["zz",true]
+            bad hash
+            both: error -32602 "Invalid params - Invalid UInt256: \"zz\" -    at Neo.Plugins.RpcServer.…"
+same        N14   getrawtransaction ["0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",true]
+            a block hash, not a tx
+            both: error -103 "Unknown transaction -    at Neo.Plugins.RpcServer.Result.NotNull_Or[T…"
+same        N15   gettransactionheight ["zz"]
+            bad hash
+            both: error -32602 "Invalid params - Invalid UInt256: \"zz\" -    at Neo.Plugins.RpcServer.…"
+same        N16   getblockheadercount []
+            header count
+            both: result 15739894
+same        N17   getblock [1000000,1]
+            verbose as number 1
+            both: result {"confirmations":14739895,"hash":"0x7339b8a32e6ff7…","index":1000000,"merkleroot":"0x60f556e19f9576…","nextbl…
+DIVERGENCE  S1    getstorage ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","zz"]
+            bad base64 key
+            a: error -2146233033 "The input is not a valid Base-64 string as it contains a non-base 64 …"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+same        S2    getcontractstate ["neotoken"]
+            native name lowercase
+            both: result {"hash":"0xef4073a0f2b305…","id":-5,"manifest":{"abi":{"events":<4 items>,"methods":<21 items>},"extra":null,…
+DIVERGENCE  S3    findstorage ["0xcc5e4edd9f5f8dba8bb65734541df7a1c081c67b","Cg==","Cg=="]
+            start equals prefix
+            a: error -32602 "Invalid params - Invalid System.Int32 value: \"Cg==\" -    at Neo.Plugi…"
+            b: result {"next":"","results":[],"truncated":false}
+            (a returns an error, b a result)
+same        S4    findstorage ["0xcc5e4edd9f5f8dba8bb65734541df7a1c081c67b","zz"]
+            bad base64 prefix
+            both: error -32602 "Invalid params - Invalid Base64 string: zz -    at Neo.Plugins.RpcSer…"
+DIVERGENCE  S5    getcontractstate []
+            missing param
+            a: error -2147024809 "Required parameter 'contractNameOrHashOrId' is missing -    at Neo.Pl…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+same        T1    getstateroot [-1]
+            negative index
+            both: error -32602 "Invalid params - Invalid System.UInt32 value: -1 -    at Neo.Plugins.…"
+same        T2    getstateroot [4000000000]
+            beyond tip
+            both: error -106 "Unknown state root -    at Neo.Plugins.RpcServer.Result.NotNull_Or[T]…"
+same        T3    getproof ["0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5",""]
+            empty key
+            both: error -104 "Unknown storage item -    at Neo.Plugins.RpcServer.Result.True_Or(Boo…"
+same        T4    getproof ["0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","zz"]
+            bad base64 key
+            both: error -32602 "Invalid params - Invalid key: zz -    at Neo.Plugins.RpcServer.Result…"
+same        T5    verifyproof ["0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089","zz"]
+            bad base64 proof
+            both: error -32602 "Invalid params - Invalid proof: zz -    at Neo.Plugins.RpcServer.Resu…"
+same        T6    findstates ["0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","","",1000000]
+            huge count
+            both: result {"firstProof":"Bfv///8BBvIAA9O4…","lastProof":"Gfv///8UAmDNBEx7…","results":<100 items>,"truncated":true}
+same        T7    findstates ["0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","","","5"]
+            count as string
+            both: result {"firstProof":"Bfv///8BBvIAA9O4…","lastProof":"Gfv///8UABFGUGYV…","results":<5 items>,"truncated":true}
+same        T8    findstates ["0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","Cw==","Cw=="]
+            start equals prefix
+            both: result {"results":[],"truncated":false}
+same        T9    findstates ["0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","","zz"]
+            bad base64 start
+            both: error -32602 "Invalid params - Invalid Base64-encoded bytes: \"zz\" -    at Neo.Plugi…"
+DIVERGENCE  T10   getstate ["0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5",""]
+            empty key
+            a: error -2146232969 "The given key was not present in the dictionary. -    at Neo.Cryptogr…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+same        T11   findstates ["0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089","0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","","",1.5]
+            fractional count
+            both: error -32602 "Invalid params - Invalid System.Int32 value: 1.5 -    at Neo.Plugins.…"
+same        I1    invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","symbol"]
+            plain call
+            both: result {"exception":null,"gasconsumed":"32802","notifications":<0 items>,"script":"wh8MBnN5bWJvbAwU…","stack":<1 ite…
+DIVERGENCE  I2    invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","balanceOf",[{"type":"Hash160","value":"zz"}]]
+            bad Hash160 value
+            a: error -2147024809 "Invalid value for parameter 'args' -    at Neo.Plugins.RpcServer.RpcS…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+DIVERGENCE  I3    invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","balanceOf",[{"type":"Integer","value":"115792089237316195423570985008687907853269984665640564039457584007913129639936"}]]
+            2^256 integer argument
+            a: error -2146233086 "Specified argument was out of the range of valid values. (Parameter '…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+DIVERGENCE  I4    invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","balanceOf",[{"type":"Integer","value":"1e3"}]]
+            exponent integer string
+            a: error -2147024809 "Invalid value for parameter 'args' -    at Neo.Plugins.RpcServer.RpcS…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+same        I5    invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","balanceOf",[{"type":"Boolean","value":"yes"}]]
+            bad boolean
+            both: result {"exception":"Invalid UInt160 …","gasconsumed":"67604","notifications":<0 items>,"script":"CBHAHwwJYmFsYW5j…"…
+same        I6    invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","symbol",[],[{"account":"0x0000000000000000000000000000000000000000","scopes":"Bogus"}]]
+            unknown scope
+            both: error -32602 "Invalid params - Invalid 'scopes' in Signer. -    at Neo.Plugins.RpcS…"
+DIVERGENCE  I7    invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","symbol",[],[{"account":"0x0000000000000000000000000000000000000000","scopes":"Global, CalledByEntry"}]]
+            Global combined
+            a: error -2147024809 "Invalid value for parameter 'signersAndWitnesses' -    at Neo.Plugins…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+same        I8    invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","symbol",[],[{"account":"0x0000000000000000000000000000000000000000","scopes":"WitnessRules"}]]
+            WitnessRules scope without rules
+            both: result {"exception":null,"gasconsumed":"32802","notifications":<0 items>,"script":"wh8MBnN5bWJvbAwU…","stack":<1 ite…
+same        I9    invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","symbol",[],[{"account":"zz","scopes":"CalledByEntry"}]]
+            bad signer account
+            both: error -32602 "Invalid params - Invalid Address: zz -    at Neo.Plugins.RpcServer.Re…"
+variance    I10   invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","balanceOf",[{"type":"InteropInterface"}]]
+            InteropInterface param (C# builds a FAULTing script, NeoGo -32602)
+            a: result {"exception":"The argument `ac…","gasconsumed":"67604","notifications":<0 items>,"script":"CxHAHwwJYmFsYW5j…"…
+            b: error -32602 "Invalid params"
+            (a result vs -32602, both allowed for this request)
+same        I11   invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","balanceOf",[{"type":"Any"}]]
+            Any param no value
+            both: result {"exception":"The argument `ac…","gasconsumed":"67604","notifications":<0 items>,"script":"CxHAHwwJYmFsYW5j…"…
+DIVERGENCE  I12   invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","balanceOf",[{"type":"PublicKey","value":"zz"}]]
+            bad PublicKey
+            a: error -2147024809 "Invalid value for parameter 'args' -    at Neo.Plugins.RpcServer.RpcS…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+same        I13   invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","balanceOf",[{"type":"Signature","value":"AA=="}]]
+            short Signature
+            both: result {"exception":"Invalid UInt160 …","gasconsumed":"67611","notifications":<0 items>,"script":"DAEAEcAfDAliYWxh…"…
+DIVERGENCE  I14   invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","balanceOf",[{"type":"Array","value":"x"}]]
+            Array with non-array value
+            a: error -2147024809 "Invalid value for parameter 'args' -    at Neo.Plugins.RpcServer.RpcS…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+same        I15   invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5",""]
+            empty method name
+            both: result {"exception":"Method \"\" with 0…","gasconsumed":"32801","notifications":<0 items>,"script":"wh8MAAwU9WPqQLwo…
+DIVERGENCE  I16   invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","symbol",[],[],true]
+            diagnostics on
+            a: result {"diagnostics":{"invokedcontracts":{"call":<1 items>,"hash":"0x9debb930138344…"},"storagechanges":<0 items>,"…
+            b: result {"diagnostics":{"invokedcontracts":<1 items>,"storagechanges":<0 items>},"exception":null,"gasconsumed":"3280…
+            (results differ at .diagnostics.invokedcontracts: {"call":<1 items>,"hash":"0x9debb930138… vs [{"call":<1 items>,"hash":"0x9debb93013…)
+DIVERGENCE  I17   invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","balanceOf",[{"type":"Bogus","value":"1"}]]
+            unknown param type
+            a: error -2147024809 "Invalid value for parameter 'args' -    at Neo.Plugins.RpcServer.RpcS…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+same        I18   invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","symbol",[],[{"account":"0x0000000000000000000000000000000000000000","scopes":"CalledByEntry"},{"account":"0x0000000000000000000000000000000000000000","scopes":"CalledByEntry"}]]
+            duplicate signers
+            both: result {"exception":null,"gasconsumed":"32802","notifications":<0 items>,"script":"wh8MBnN5bWJvbAwU…","stack":<1 ite…
+DIVERGENCE  I19   invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","balanceOf",[{"type":"Hash160","value":"Nj39M97Rk2e23JiULBBMQmvpcnKaRHqxFf"}]]
+            Hash160 given as address
+            a: error -2147024809 "Invalid value for parameter 'args' -    at Neo.Plugins.RpcServer.RpcS…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+same        I20   invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","symbol",[],[{"account":"0x0000000000000000000000000000000000000000","scopes":"CustomContracts"}]]
+            CustomContracts without allowedcontracts
+            both: result {"exception":null,"gasconsumed":"32802","notifications":<0 items>,"script":"wh8MBnN5bWJvbAwU…","stack":<1 ite…
+DIVERGENCE  I21   invokefunction ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5","balanceOf",[{"type":"ByteArray","value":"!!"}]]
+            bad base64 ByteArray
+            a: error -2147024809 "Invalid value for parameter 'args' -    at Neo.Plugins.RpcServer.RpcS…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+same        V1    invokecontractverify ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5"]
+            native without verify
+            both: error -512 "Invalid contract verification function - The smart contract 0xef4073a…"
+same        V2    invokescript ["",[]]
+            empty script with empty signers
+            both: result {"exception":null,"gasconsumed":"0","notifications":[],"script":"","stack":[],"state":"HALT"}
+same        F1    calculatenetworkfee ["zz"]
+            bad base64
+            both: error -32602 "Invalid params - Invalid Base64-encoded bytes: \"zz\" -    at Neo.Plugi…"
+DIVERGENCE  F2    calculatenetworkfee []
+            missing param
+            a: error -2147024809 "Required parameter 'tx' is missing -    at Neo.Plugins.RpcServer.RpcS…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+same        K1    getnep17transfers ["Nj39M97Rk2e23JiULBBMQmvpcnKaRHqxFf",18446744073709551616]
+            start > uint64
+            both: error -32602 "Invalid params - Invalid System.UInt64 value: 1.8446744073709552E+19 …"
+same        K2    getnep11transfers ["zz"]
+            bad address
+            both: error -32602 "Invalid params - Invalid Address: zz -    at Neo.Plugins.RpcServer.Re…"
+DIVERGENCE  K3    getnep17balances []
+            missing param
+            a: error -2147024809 "Required parameter 'address' is missing -    at Neo.Plugins.RpcServer…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+DIVERGENCE  K4    getnep11properties ["0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5",""]
+            empty token id on NEO, not NEP-11: properties call faults (as C1)
+            a: result {}  <- NEP-23 expects -608
+            b: error -608 "Execution failed"
+same        U1    validateaddress [""]
+            empty string
+            both: result {"address":"","isvalid":false}
+same        U2    validateaddress [123]
+            number (the echoed address is "123" or 123)
+            both: result {"address":"123","isvalid":false}
+DIVERGENCE  U3    validateaddress []
+            missing param
+            a: error -2147024809 "Required parameter 'address' is missing -    at Neo.Plugins.RpcServer…"  <- outside NEP-23's -1..-65536
+            b: error -32602 "Invalid params"
+same        L1    getapplicationlog ["zz"]
+            bad hash
+            both: error -32602 "Invalid params - Invalid UInt256: \"zz\" -    at Neo.Plugins.RpcServer.…"
+DIVERGENCE  L2    getapplicationlog ["0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0","Bogus"]
+            unknown trigger filter
+            a: result {"blockhash":"0x7339b8a32e6ff7…","executions":<2 items>}
+            b: error -32602 "Invalid params"
+            (a returns a result, b an error)
+same        L3    getapplicationlog ["0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0","OnPersist"]
+            trigger filter
+            both: result {"blockhash":"0x7339b8a32e6ff7…","executions":<1 items>}
+same        L4    getapplicationlog ["0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0"]
+            block log
+            both: result {"blockhash":"0x7339b8a32e6ff7…","executions":<2 items>}
+same        L5    getapplicationlog ["0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0","onpersist"]
+            lowercase trigger filter
+            both: result {"blockhash":"0x7339b8a32e6ff7…","executions":<1 items>}
+DIVERGENCE  L6    getapplicationlog ["0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0","All"]
+            trigger All
+            a: result {"blockhash":"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0","executions":[]}
+            b: result {"blockhash":"0x7339b8a32e6ff7…","executions":<2 items>}
+            (results differ at .executions: 0 items vs 2 items)
+same        L7    getapplicationlog ["0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0","Application"]
+            trigger Application on a block
+            both: result {"blockhash":"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0","executions":[]}
+DIVERGENCE  L8    getapplicationlog ["0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0","System"]
+            trigger System (documented by C#)
+            a: result {"blockhash":"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0","executions":[]}
+            b: error -32602 "Invalid params"
+            (a returns a result, b an error)
+same        S6    getcontractstate [1]
+            deployed contract id 1, raw state JSON
+            both: result {"hash":"0xb776afb6ad0c11…","id":1,"manifest":{"abi":{"events":<0 items>,"methods":<9 items>},"extra":{"Autho…
+DIVERGENCE  J1    getblockhash raw {"jsonrpc":"2.0","method":"getblockhash","params":[0]}
+            notification (no id): no reply
+            a: no reply (HTTP 200, empty body)
+            b: result "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"  <- responses for ids [null], JSON-RPC wants no reply (notifications)
+DIVERGENCE  J2    getblockhash raw [{"jsonrpc":"2.0","method":"getblockhash","params":[0]},{"jsonrpc":"2.0","method":"getblockhash","params":[0],"id":2}]
+            batch of a notification and a call: one response, for id 2
+            a: batch [{"id":2,"jsonrpc":"2.0","result":"0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"}]
+            b: batch [{"id":null,"jsonrpc":"2.0","result":"0x1f4d1defa46faa…"},{"id":2,"jsonrpc":"2.0","result":"0x1f4d1defa46faa……  <- responses for ids [null, 2], JSON-RPC wants [2]
+DIVERGENCE  J3    getblockhash raw [{"jsonrpc":"2.0","method":"getblockhash","params":[0]},{"jsonrpc":"2.0","method":"getblockhash","params":[0]}]
+            batch of notifications only: no reply, not an empty array
+            a: no reply (HTTP 200, empty body)
+            b: batch [{"id":null,"jsonrpc":"2.0","result":"0x1f4d1defa46faa…"},{"id":null,"jsonrpc":"2.0","result":"0x1f4d1defa46f…  <- responses for ids [null, null], JSON-RPC wants no reply (notifications)
+DIVERGENCE  J4    getblockhash raw {"method":"getblockhash","params":[0],"id":1}
+            no "jsonrpc" member: -32600 (a node that ignores the member may answer)
+            a: result "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"
+            b: error -32602 "Invalid params"  <- response "jsonrpc" is "", not "2.0"; JSON-RPC expects result, -32600
+DIVERGENCE  J5    getblockhash raw {"jsonrpc":"1.0","method":"getblockhash","params":[0],"id":1}
+            "jsonrpc" is "1.0": -32600 (a node that ignores the member may answer)
+            a: result "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"
+            b: error -32602 "Invalid params"  <- response "jsonrpc" is "1.0", not "2.0"; JSON-RPC expects result, -32600
+DIVERGENCE  J6    getblockhash raw {"jsonrpc":"2.0","method":"getblockhash","params":[0],"id":1} trailing
+            bytes after the JSON value: not valid JSON, -32700
+            a: error -32700 "Bad request"
+            b: result "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"  <- JSON-RPC expects -32700
+same        J7    getblockhash raw {"jsonrpc":"2.0","method":"getblockhash","params":[0],"id":7}
+            control: a plain call sent raw
+            both: result "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"
 
-35 requests: 12 same, 5 NEP-23 variance, 18 divergence
-divergent: A1, A2, A3, A4, A5, A6, A7, A8, B, C1, C2, D1, D2, E1, E2, F, G, H
+116 requests: 62 same, 8 NEP-23 variance, 46 divergence
+divergent: A1, A2, A3, A4, A5, A6, A7, A8, B, C1, C2, D1, D2, E1, E2, F, G, H, N11, S1, S3, S5, T10, I2, I3, I4, I7, I12, I14, I16, I17, I19, I21, F2, K3, K4, U3, L2, L6, L8, J1, J2, J3, J4, J5, J6

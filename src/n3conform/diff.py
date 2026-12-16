@@ -4,7 +4,10 @@ Each request (a "case") gets one class:
   same       both nodes return an equal result, or an error with the same code;
   variance   different error codes that NEP-23 allows for that method (or that the case lists in "allow");
   divergence anything else: a result against an error, different results, a non-JSON-RPC answer (HTTP 502),
-             an error code outside NEP-23, or an answer the case's "expect" rules out.
+             an error code outside NEP-23, or an answer the case's "expect" or "reply" rules out.
+
+A case with "raw" sends that exact request body instead of a built one, for checks of the JSON-RPC 2.0 envelope:
+notifications (no "id"), batches, the "jsonrpc" member and bodies that are not valid JSON.
 """
 
 from __future__ import annotations
@@ -66,9 +69,12 @@ def table_codes(method: str) -> set[int]:
 
 # -- transport ---------------------------------------------------------------
 
-def post(url: str, method: str, params: list[Any], timeout: float = 30.0) -> dict[str, Any]:
-    """One JSON-RPC call, kept raw: {"http": status, "body": JSON} or {"http": status, "text": ...} or {"fail": ...}."""
-    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
+def post(url: str, method: str, params: list[Any], timeout: float = 30.0, raw: str | None = None) -> dict[str, Any]:
+    """One JSON-RPC call, kept raw: {"http": status, "body": JSON} or {"http": status, "text": ...} or {"fail": ...}.
+    `raw` is sent as the request body as it is."""
+    if raw is None:
+        raw = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params})
+    body = raw.encode()
     req = urllib.request.Request(url, data=body, headers={"content-type": "application/json", "user-agent": USER_AGENT})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -92,11 +98,15 @@ class Live:
         self.timeout = timeout
         self.tape = tape
 
-    def ask(self, side: str, method: str, params: list[Any]) -> dict[str, Any]:
-        reply = post(self.urls[side], method, params, self.timeout)
+    def ask(self, side: str, method: str, params: list[Any], raw: str | None = None) -> dict[str, Any]:
+        reply = post(self.urls[side], method, params, self.timeout, raw)
         if self.tape is not None:
-            self.tape.setdefault(side, {})[_key(method, params)] = reply
+            self.tape.setdefault(side, {})[tape_key(method, params, raw)] = reply
         return reply
+
+
+def tape_key(method: str, params: list[Any], raw: str | None = None) -> str:
+    return _key(method, params) if raw is None else _key("(raw)", [raw])
 
 
 class Replay:
@@ -106,8 +116,8 @@ class Replay:
         self.tape = tape
         self.urls = tape.get("urls", {"a": "a", "b": "b"})
 
-    def ask(self, side: str, method: str, params: list[Any]) -> dict[str, Any]:
-        key = _key(method, params)
+    def ask(self, side: str, method: str, params: list[Any], raw: str | None = None) -> dict[str, Any]:
+        key = tape_key(method, params, raw)
         if key not in self.tape.get(side, {}):
             raise KeyError(f"not in fixture ({side}): {key[:160]}")
         return self.tape[side][key]
@@ -117,19 +127,21 @@ class Replay:
 
 @dataclass
 class Answer:
-    kind: str  # "result", "error" or "broken" (no JSON-RPC answer: HTTP error page, timeout, bad JSON)
+    kind: str  # "result", "error", "broken" (no JSON-RPC answer: HTTP error page, timeout, bad JSON),
+    # and for raw requests "none" (empty body) or "batch" (a list of responses, kept in `result`)
     result: Any = None
     code: Any = None
     message: str = ""
     problems: list[str] = field(default_factory=list)
+    ids: list[Any] | None = None  # raw requests: the ids the reply carries responses for
 
     def summary(self) -> str:
         if self.kind == "error":
             msg = self.message if len(self.message) <= 70 else self.message[:69] + "…"
             return f"error {self.code} {json.dumps(msg, ensure_ascii=False)}"
-        if self.kind == "broken":
+        if self.kind in ("broken", "none"):
             return self.message
-        return "result " + short(self.result, 110)
+        return f"{self.kind} " + short(self.result, 110)
 
 
 def compact(value: Any, top: bool = True) -> Any:
@@ -183,6 +195,23 @@ def read(reply: dict[str, Any]) -> Answer:
     return ans
 
 
+def read_raw(reply: dict[str, Any]) -> Answer:
+    """read() for a raw request, which may also be answered with no body or with a batch."""
+    if reply.get("text") == "" and reply.get("http") in (200, 204):
+        return Answer("none", message=f"no reply (HTTP {reply['http']}, empty body)", ids=[])
+    body = reply.get("body")
+    if not isinstance(body, list) or not body:
+        ans = read(reply)
+        if ans.kind != "broken":
+            ans.ids = [body.get("id")]
+            if body.get("jsonrpc") != "2.0":
+                ans.problems.append(f'response "jsonrpc" is {json.dumps(body.get("jsonrpc"))}, not "2.0"')
+        return ans
+    parts = [read_raw({"http": reply.get("http"), "body": x}) for x in body]
+    return Answer("batch", result=body, problems=[p for x in parts for p in x.problems],
+                  ids=[x.ids[0] if x.ids else None for x in parts])
+
+
 # -- one case ----------------------------------------------------------------
 
 @dataclass
@@ -196,8 +225,9 @@ class Outcome:
 
     def to_json(self) -> dict[str, Any]:
         side = lambda x: {"kind": x.kind, "code": x.code, "message": x.message, "problems": x.problems,
-                          **({"result": x.result} if x.kind == "result" else {})}
+                          **({"result": x.result} if x.kind in ("result", "batch") else {})}
         return {"id": self.case.get("id"), "method": self.case["method"], "params": self.params,
+                **({"raw": self.case["raw"]} if "raw" in self.case else {}),
                 "class": self.cls, "why": self.why, "a": side(self.a), "b": side(self.b)}
 
 
@@ -228,14 +258,19 @@ def strip(value: Any, ignore: list[str]) -> Any:
 
 def classify(case: dict[str, Any], a: Answer, b: Answer) -> tuple[str, str]:
     """(class, one-line reason) for one pair of answers."""
-    expect = case.get("expect")
+    expect, want = case.get("expect"), case.get("reply")
+    spec = "JSON-RPC" if "raw" in case else "NEP-23"
     for side, ans in (("a", a), ("b", b)):
-        if expect is None or ans.kind == "broken":
+        if ans.kind == "broken":
             continue
         if expect == "result" and ans.kind != "result":
             ans.problems.append("a result is expected")
-        elif isinstance(expect, list) and not (ans.kind == "error" and ans.code in expect):
-            ans.problems.append(f"NEP-23 expects {', '.join(map(str, expect))}")
+        elif isinstance(expect, list) and not (ans.kind == "error" and ans.code in expect
+                                               or ans.kind == "result" and "result" in expect):
+            ans.problems.append(f"{spec} expects {', '.join(map(str, expect))}")
+        if want is not None and sorted(map(json.dumps, ans.ids or [])) != sorted(map(json.dumps, want)):
+            ans.problems.append(f"responses for ids {json.dumps(ans.ids)}, JSON-RPC wants "
+                                + (json.dumps(want) if want else "no reply (notifications)"))
     flagged = [s for s, ans in (("a", a), ("b", b)) if ans.problems]
     if flagged:
         sides = " and ".join(flagged)
@@ -243,11 +278,14 @@ def classify(case: dict[str, Any], a: Answer, b: Answer) -> tuple[str, str]:
     allow = set(case.get("allow", []))
     if a.kind != b.kind:
         err = a if a.kind == "error" else b
-        if "result" in allow and err.code in allow:
+        if {a.kind, b.kind} == {"result", "error"} and "result" in allow and err.code in allow:
             return VARIANCE, f"a result vs {err.code}, both allowed for this request"
-        return DIVERGENCE, f"a returns {'a result' if a.kind == 'result' else 'an error'}, b " \
-                           f"{'a result' if b.kind == 'result' else 'an error'}"
-    if a.kind == "result":
+        what = {"result": "a result", "error": "an error", "none": "no reply", "batch": "a batch",
+                "broken": "no answer"}
+        return DIVERGENCE, f"a returns {what[a.kind]}, b {what[b.kind]}"
+    if a.kind == "none":
+        return SAME, "no reply from either"
+    if a.kind in ("result", "batch"):
         x, y = strip(a.result, case.get("ignore", [])), strip(b.result, case.get("ignore", []))
         return (SAME, "equal results") if x == y else (DIVERGENCE, "results differ at " + first_difference(x, y))
     if a.code == b.code:
@@ -267,6 +305,8 @@ def load_cases(path: str | None = None) -> dict[str, Any]:
         doc = json.load(fh)
     if not isinstance(doc.get("cases"), list) or not all("method" in c for c in doc["cases"]):
         raise ValueError("a case file needs {\"cases\": [{\"method\": ..., \"params\": [...]}, ...]}")
+    if not all(isinstance(c.get("raw", ""), str) for c in doc["cases"]):
+        raise ValueError("\"raw\" is the request body as a string")
     return doc
 
 
@@ -320,9 +360,9 @@ def run(source: Any, cases: list[dict[str, Any]]) -> list[Outcome]:
     outcomes = []
     with ThreadPoolExecutor(2) as pool:
         for case in cases:
-            params = fill(case.get("params", []))
-            ra, rb = pool.map(lambda s: source.ask(s, case["method"], params), ("a", "b"))
-            out = Outcome(case, params, read(ra), read(rb))
+            params, raw = fill(case.get("params", [])), case.get("raw")
+            ra, rb = pool.map(lambda s: source.ask(s, case["method"], params, raw), ("a", "b"))
+            out = Outcome(case, params, *((read_raw(ra), read_raw(rb)) if raw is not None else (read(ra), read(rb))))
             out.cls, out.why = classify(case, out.a, out.b)
             outcomes.append(out)
     return outcomes
@@ -335,7 +375,8 @@ def render(outcomes: list[Outcome], head: list[str], show_same: bool = True) -> 
         if o.cls == SAME and not show_same:
             continue
         cid = o.case.get("id", "")
-        out.append(f"{label[o.cls]:<10}  {cid:<5} {o.case['method']} {json.dumps(o.params, separators=(',', ':'))}")
+        sent = f"raw {o.case['raw']}" if "raw" in o.case else json.dumps(o.params, separators=(',', ':'))
+        out.append(f"{label[o.cls]:<10}  {cid:<5} {o.case['method']} {sent}")
         if o.case.get("note"):
             out.append(f"            {o.case['note']}")
         if o.cls == SAME:

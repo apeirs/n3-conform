@@ -1,5 +1,116 @@
 {
 "a": {
+"[\"(raw)\",[\"[{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0]},{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0],\\\"id\\\":2}]\"]]": {
+"body": [
+{
+"id": 2,
+"jsonrpc": "2.0",
+"result": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"
+}
+],
+"http": 200
+},
+"[\"(raw)\",[\"[{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0]},{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0]}]\"]]": {
+"http": 200,
+"text": ""
+},
+"[\"(raw)\",[\"{\\\"jsonrpc\\\":\\\"1.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0],\\\"id\\\":1}\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"
+},
+"http": 200
+},
+"[\"(raw)\",[\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0],\\\"id\\\":1} trailing\"]]": {
+"body": {
+"error": {
+"code": -32700,
+"message": "Bad request"
+},
+"id": null,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"(raw)\",[\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0],\\\"id\\\":7}\"]]": {
+"body": {
+"id": 7,
+"jsonrpc": "2.0",
+"result": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"
+},
+"http": 200
+},
+"[\"(raw)\",[\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0]}\"]]": {
+"http": 200,
+"text": ""
+},
+"[\"(raw)\",[\"{\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0],\\\"id\\\":1}\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"
+},
+"http": 200
+},
+"[\"calculatenetworkfee\",[\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToBytes(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid params - Invalid Base64-encoded bytes: \"zz\" -    at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToBytes(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"calculatenetworkfee\",[]]": {
+"body": {
+"error": {
+"code": -2147024809,
+"data": "   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Required parameter 'tx' is missing -    at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\",\"\",\"5\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"firstProof": "Bfv///8BBvIAA9O4SRi2ZNk1AC+zchBrRo5U3hqJztGohhK4rLMiUJ3jA6XPkiuY1/J68kwObmMEnAKEpuYTdgKrwe/KaHNPZ8xEA6YtHRPH7m69tUo7az6rAV1B7zPQoMJub9W0jq8LgGejA7mLN27BKtPTynVj9lSAlAfeTOf6IusZAbUVn4Y6v61lA9+TViR9iy1Tx2aA946/m05UTdPXWJcXt+2hVD1WPTSsA4eDL7EoByregxY3ua1gfR1AyLy9vw1RkKgh9H8R2+RPBAQEBAQEBAQEA9XbpBDyEzExILfaMHWDQIRI2vM9RfCbIQN5CeKcA425BNIABAQEBAQEBANVRCmM80LNm6x5UC6F4WLJn5vbFo06QLlC7UYIkcBbtwM5chR3mISSpL71B/CNI1BQ8U47IL+fL5TA4MVZ0A3w5QPbJTrOKWK37JMkpbWD/AbvHG98aEUW4AzCGLxmbGc2DgN2nxxUbfq5zyM0/fBjvsHimRhVx2b//uZvw4OU5MM4ygMWw6Fzk9FqnmfSqi3oBdmaYO4+/J8oE2UsrUuhKAhVKwQEBAOiXG+IYAGqKJivTM4KRHfhSuco1eWj2deGay3wbW+FkwQpAQYPDw8PDw8DhDlxme07tDMNk+ohXL2gXjL0xo6GAIf3Peb2ZxDg7EVyAAOylrYy37nOmelTrVaEGpwR2HaZ8ZHjn4Drh3G87R+NbAMTx4rkhxYfwuMzLN3VVYPM03m2ph6okjOYZoqFhqunlAP60bpPbC7O1XZTfmOmU2ICX5fZwH+sYkknJXXtFKwlowQEBAQEBAQEBAQEBAQEkgAEA2VptyP56U6cJIKHCik1kUIDWKkQUPs8pg4OJqERPAKnBAQEBAQEBAQEA944RnK9vzDf9rIwJt9ByzvXip6x7ayny/3XcVX/oHlZBAOxBaJ+GB85hqJq+i5ij7zKxlDd2eeBQuk87Mphs+DK+AOpPThVzXOfZuEpRFCnQKJp82NPxy5J1Up0K51xQLP+5AQEBgIE7N44Ag==",
+"lastProof": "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",
+"results": [
+{
+"key": "AQ==",
+"value": "7N44Ag=="
+},
+{
+"key": "Cw==",
+"value": "AOH1BQ=="
+},
+{
+"key": "DQ==",
+"value": "AOh2SBc="
+},
+{
+"key": "Dg==",
+"value": "QBVBAighA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuIQQsi7YAQQIoIQOyCf1PU6cXDqRETgywprtqU8K9AWkmmJz4X5sPuhenDCED5AYuQQIoIQJIb9FXAsRJCiZwMRKlzB0JI/1pejNAa9WhwA4AE7CacCEDfjAfQQIoIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVCEDqAIfQQIoIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5niED1/weQQIoIQI5o3Q2ZS9Bs7gCykTLy31l06oLiMmgOAJDvb4aqlyzWyEDgPceQQIoIQO42dV3HY9ROqCGm5zI1QmGQDt4xto2iQY4w9RqWtzgSiED9u0eQQIoIQLfSPYOjz4BxI/0C5t/ExDXqLKhkxiL7+HC4990DolQkyED8oceQQIoIQNT96/wFdPSBO7NUI9Kpn9EffTRXsS6ZJ9PqRvbenijVCEDjk0PQQIoIQIvG+rpTPDSZtfSZpG0MZWMjRN2gQOrIK7YF7V1aNopPyEDd0kPQQIoIQOJugCFb1i9wrfD/Wwuc+1IKSUvOAg8HilVdMpZnpP+giEDQUIPQQIoIQLsFD8AuIUkyvNqASHC3gnu8FGd2+HHEKAPDiZjIB7kwCEDG8ULQQIoIQKUYkj3G98Ukz5nNdqYZ+gcye6gtYlTKap/ced0XPQGWSEDJCkLQQIoIQNdV0zGqQToLf2C1/b8nCygQtRBCkkQ7MjAegfbSdxlEyED+QELQQIoIQLMENDpKcp1LP00CL7doGRj4tk/1DXkwrhqiVs3kt7kyCEDnroKQQIoIQJIo34Ex6X7n9yfAyOylVqUy7IpbSrR/qzqJOx3SofEpCEDQboKQQIoIQP9BN6YP04EyWKas8/IP0G+dDG5a/hSqRhzw4yo9zfuLCEDVbQKQQIoIQOS+9HYCaPGL33N6PJUVKFXCDCiHksBSz82Knm69BPhFSEDJLMKQQIoIQIjcwmgYz/5MNUYVtsB0XyCmlsuXMJjjpwDtM+o6cn5cSEDbK4KQQIoIQLk4NuTFKQr68t+NIp+GrjUqH9Rg3FIWw1m28A2j4z1jSED+K0KQQIoIQOjq6jtrNgg8LbFXwutJbczrwBpTIGUwEtxzmKMGX++mCEDCqgK"
+},
+{
+"key": "FAARRlBmFQu/FEAdX6DPmhx9nkF7",
+"value": "QQQhAW0hAzHvDAAhAA=="
+}
+],
+"truncated": true
+}
+},
+"http": 200
+},
 "[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\",\"\",-1]]": {
 "body": {
 "id": 1,
@@ -828,6 +939,432 @@
 },
 "http": 200
 },
+"[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\",\"\",1.5]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.ParameterConverter.ToNumeric[T](JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid params - Invalid System.Int32 value: 1.5 -    at Neo.Plugins.RpcServer.ParameterConverter.ToNumeric[T](JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\",\"\",1000000]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"firstProof": "Bfv///8BBvIAA9O4SRi2ZNk1AC+zchBrRo5U3hqJztGohhK4rLMiUJ3jA6XPkiuY1/J68kwObmMEnAKEpuYTdgKrwe/KaHNPZ8xEA6YtHRPH7m69tUo7az6rAV1B7zPQoMJub9W0jq8LgGejA7mLN27BKtPTynVj9lSAlAfeTOf6IusZAbUVn4Y6v61lA9+TViR9iy1Tx2aA946/m05UTdPXWJcXt+2hVD1WPTSsA4eDL7EoByregxY3ua1gfR1AyLy9vw1RkKgh9H8R2+RPBAQEBAQEBAQEA9XbpBDyEzExILfaMHWDQIRI2vM9RfCbIQN5CeKcA425BNIABAQEBAQEBANVRCmM80LNm6x5UC6F4WLJn5vbFo06QLlC7UYIkcBbtwM5chR3mISSpL71B/CNI1BQ8U47IL+fL5TA4MVZ0A3w5QPbJTrOKWK37JMkpbWD/AbvHG98aEUW4AzCGLxmbGc2DgN2nxxUbfq5zyM0/fBjvsHimRhVx2b//uZvw4OU5MM4ygMWw6Fzk9FqnmfSqi3oBdmaYO4+/J8oE2UsrUuhKAhVKwQEBAOiXG+IYAGqKJivTM4KRHfhSuco1eWj2deGay3wbW+FkwQpAQYPDw8PDw8DhDlxme07tDMNk+ohXL2gXjL0xo6GAIf3Peb2ZxDg7EVyAAOylrYy37nOmelTrVaEGpwR2HaZ8ZHjn4Drh3G87R+NbAMTx4rkhxYfwuMzLN3VVYPM03m2ph6okjOYZoqFhqunlAP60bpPbC7O1XZTfmOmU2ICX5fZwH+sYkknJXXtFKwlowQEBAQEBAQEBAQEBAQEkgAEA2VptyP56U6cJIKHCik1kUIDWKkQUPs8pg4OJqERPAKnBAQEBAQEBAQEA944RnK9vzDf9rIwJt9ByzvXip6x7ayny/3XcVX/oHlZBAOxBaJ+GB85hqJq+i5ij7zKxlDd2eeBQuk87Mphs+DK+AOpPThVzXOfZuEpRFCnQKJp82NPxy5J1Up0K51xQLP+5AQEBgIE7N44Ag==",
+"lastProof": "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",
+"results": [
+{
+"key": "AQ==",
+"value": "7N44Ag=="
+},
+{
+"key": "Cw==",
+"value": "AOH1BQ=="
+},
+{
+"key": "DQ==",
+"value": "AOh2SBc="
+},
+{
+"key": "Dg==",
+"value": "QBVBAighA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuIQQsi7YAQQIoIQOyCf1PU6cXDqRETgywprtqU8K9AWkmmJz4X5sPuhenDCED5AYuQQIoIQJIb9FXAsRJCiZwMRKlzB0JI/1pejNAa9WhwA4AE7CacCEDfjAfQQIoIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVCEDqAIfQQIoIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5niED1/weQQIoIQI5o3Q2ZS9Bs7gCykTLy31l06oLiMmgOAJDvb4aqlyzWyEDgPceQQIoIQO42dV3HY9ROqCGm5zI1QmGQDt4xto2iQY4w9RqWtzgSiED9u0eQQIoIQLfSPYOjz4BxI/0C5t/ExDXqLKhkxiL7+HC4990DolQkyED8oceQQIoIQNT96/wFdPSBO7NUI9Kpn9EffTRXsS6ZJ9PqRvbenijVCEDjk0PQQIoIQIvG+rpTPDSZtfSZpG0MZWMjRN2gQOrIK7YF7V1aNopPyEDd0kPQQIoIQOJugCFb1i9wrfD/Wwuc+1IKSUvOAg8HilVdMpZnpP+giEDQUIPQQIoIQLsFD8AuIUkyvNqASHC3gnu8FGd2+HHEKAPDiZjIB7kwCEDG8ULQQIoIQKUYkj3G98Ukz5nNdqYZ+gcye6gtYlTKap/ced0XPQGWSEDJCkLQQIoIQNdV0zGqQToLf2C1/b8nCygQtRBCkkQ7MjAegfbSdxlEyED+QELQQIoIQLMENDpKcp1LP00CL7doGRj4tk/1DXkwrhqiVs3kt7kyCEDnroKQQIoIQJIo34Ex6X7n9yfAyOylVqUy7IpbSrR/qzqJOx3SofEpCEDQboKQQIoIQP9BN6YP04EyWKas8/IP0G+dDG5a/hSqRhzw4yo9zfuLCEDVbQKQQIoIQOS+9HYCaPGL33N6PJUVKFXCDCiHksBSz82Knm69BPhFSEDJLMKQQIoIQIjcwmgYz/5MNUYVtsB0XyCmlsuXMJjjpwDtM+o6cn5cSEDbK4KQQIoIQLk4NuTFKQr68t+NIp+GrjUqH9Rg3FIWw1m28A2j4z1jSED+K0KQQIoIQOjq6jtrNgg8LbFXwutJbczrwBpTIGUwEtxzmKMGX++mCEDCqgK"
+},
+{
+"key": "FAARRlBmFQu/FEAdX6DPmhx9nkF7",
+"value": "QQQhAW0hAzHvDAAhAA=="
+},
+{
+"key": "FAAUnUGucntODWmFic36GhgyI5Z2",
+"value": "QQQhATIhA0mIBwAhAA=="
+},
+{
+"key": "FAAcDM6zpE5oUQ1kFgSfjZ5XBM9C",
+"value": "QQQhAQohA0YOBwAhAA=="
+},
+{
+"key": "FAApzFLB4Rzhb6ZNk2NXsTcS2r/4",
+"value": "QQQhAuUCIQOb+A4oIQIjcwmgYz/5MNUYVtsB0XyCmlsuXMJjjpwDtM+o6cn5cSEHVoeErLYtCw=="
+},
+{
+"key": "FAA5y+dWZsiCBPP/7f7YRmhEnbh6",
+"value": "QQQhAQQhA2tsBwAhAA=="
+},
+{
+"key": "FAA6sI8mep/llAF5QyHZNx6Yp6lz",
+"value": "QQQhAUwhA7nhCAAhAA=="
+},
+{
+"key": "FABE/ZHDmPc3QY37N8LHzgO0+895",
+"value": "QQQhAS4hA8pkCSghApRiSPcb3xSTPmc12phn6BzJ7qC1iVMpqn9x53Rc9AZZIQfo7Tms4E4K"
+},
+{
+"key": "FABFkOMBLT4r4H3IDfb1RSfIBIc/",
+"value": "QQQhAlcWIQO6wgIAIQA="
+},
+{
+"key": "FABRg2rSrxxkY0OXxxdc/KeLGu3Y",
+"value": "QQQhAqwXIQPFqgMAIQA="
+},
+{
+"key": "FABRt4fDxypQKKd0BamiycmgGqEP",
+"value": "QQQhAQMhA5t7DgAhAA=="
+},
+{
+"key": "FABW6sqGVUdKiY1+DZs4kxRw+RVM",
+"value": "QQQhAUMhA6DbCighA/0E3pg/TgTJYpqzz8g/Qb50Mblr+FKpGHPDjKj3N+4sIQepnB49AmoL"
+},
+{
+"key": "FABhxvXcXF32PT16vfWL0z41X+BJ",
+"value": "QQQhAQUhA6nxBAAhAA=="
+},
+{
+"key": "FABmDQWWdOSBJ0DmtNdPFteVLI01",
+"value": "QQQhAoIAIQOlHg8AIQA="
+},
+{
+"key": "FABrCzX9AL2T7N9AtsMA2VZyblcO",
+"value": "QQQhAq0AIQMPDgQAIQA="
+},
+{
+"key": "FABuBRzKGalwdTCWr95c8PQR6Jku",
+"value": "QQQhAn4EIQOsOQ8oIQJIo34Ex6X7n9yfAyOylVqUy7IpbSrR/qzqJOx3SofEpCEHGr/e6Y2eDQ=="
+},
+{
+"key": "FAB13VY9VxW+5Rpt+bpvjuW4LIb5",
+"value": "QQQhAs0GIQNBsw0oIQLk4NuTFKQr68t+NIp+GrjUqH9Rg3FIWw1m28A2j4z1jSEHljxHph3aDA=="
+},
+{
+"key": "FAB6EeJv22US/zOPYN3UTgWheg8w",
+"value": "QQQhAS4hA7A/CwAhAA=="
+},
+{
+"key": "FAB8V5VYcMKL80M1qy40RQQq5pWQ",
+"value": "QQQhAW8hA3iBDAAhAA=="
+},
+{
+"key": "FACVbQ8iBayq5wAYu6UXv3zxs9Dh",
+"value": "QQQhASMhA7S2DQAhAA=="
+},
+{
+"key": "FACdmzkfknzKJEYDkgUfFNwtKmKI",
+"value": "QQQhAW8hA+Q3CgAhAA=="
+},
+{
+"key": "FACgtgzFOZ51reBvGHeWJIw5dKQq",
+"value": "QQQhAQEhAzYNDQAhAA=="
+},
+{
+"key": "FACjam4yHpWu+mvdOpFiYro7uqfV",
+"value": "QQQhATIhAxAYDyghAuTg25MUpCvry340in4auNSof1GDcUhbDWbbwDaPjPWNIQccaKQTJIcN"
+},
+{
+"key": "FAC1zVV/7Xo5edtiuhguXupCGPgi",
+"value": "QQQhAuMAIQN7pwMAIQA="
+},
+{
+"key": "FADGioIyjUxTkdgmeZtFvB6fTRjN",
+"value": "QQQhAqkAIQMf6wIAIQA="
+},
+{
+"key": "FADKJKYS+vKu123T78QGMiHTserL",
+"value": "QQQhApABIQPtqQAoIQOyCf1PU6cXDqRETgywprtqU8K9AWkmmJz4X5sPuhenDCEGVRtUsd0h"
+},
+{
+"key": "FADY20ZuSsdZg4Sxo8TuE/V6ZQkt",
+"value": "QQQhArsBIQO8rwYAIQA="
+},
+{
+"key": "FADaVo26faBI7tg+87sga+oVirYY",
+"value": "QQQhAWQhA+g1CQAhAA=="
+},
+{
+"key": "FADbAkw+bY+Af1GnbiNtgY+NTIOp",
+"value": "QQQhAUEhAzAGCAAhAA=="
+},
+{
+"key": "FADgWkvKWKpBxmzXioZ0y09dxpB4",
+"value": "QQQhAUEhA9q4BwAhAA=="
+},
+{
+"key": "FADhEhm8J1MamNOhQeUbi95gZ0Jq",
+"value": "QQQhAgABIQO9RAwoIQO42dV3HY9ROqCGm5zI1QmGQDt4xto2iQY4w9RqWtzgSiEH58/v9icEBA=="
+},
+{
+"key": "FADxO2roDbogdNKw4V9KDc9mZ9bG",
+"value": "QQQhARAhA7jtAgAhAA=="
+},
+{
+"key": "FAD2SsTAjvBtodDYLHbmzw0VtKC8",
+"value": "QQQhAu0BIQPYsQ4AIQA="
+},
+{
+"key": "FAD9CmI48euIjOLvcZByy+mkl1En",
+"value": "QQQhAQQhAy1mCgAhAA=="
+},
+{
+"key": "FAD/leMBJSDUONaCFtDbZSm6gb93",
+"value": "QQQhAWUhA92TAgAhAA=="
+},
+{
+"key": "FAEAehOvfBbzzdXRMaJUn2vucDhB",
+"value": "QQQhAQEhA87PAwAhAA=="
+},
+{
+"key": "FAEVJBEbdJ7pKpHFkbtYM4jn+UN0",
+"value": "QQQhARchA+gGDgAhAA=="
+},
+{
+"key": "FAEcOKkdt+i4LYR6tHsNNsJN0fp6",
+"value": "QQQhApoAIQP7QwQAIQA="
+},
+{
+"key": "FAErbgBzYHwBFvFq3TOTSyueKJfZ",
+"value": "QQQhATAhA64cBwAhAA=="
+},
+{
+"key": "FAE630B8jm++6iETQCeoYwdxhkQV",
+"value": "QQQhAQYhA5zrBQAhAA=="
+},
+{
+"key": "FAFBcyH9YXTx+u7w9VN/Pz/zb8S/",
+"value": "QQQhAQYhAyymDQAhAA=="
+},
+{
+"key": "FAFE7rQzveWHb4Gf11mPdJfVjaud",
+"value": "QQQhAQohA1oiAgAhAA=="
+},
+{
+"key": "FAFJgAmA0v5P+xu6W+7I0s+b8b/T",
+"value": "QQQhAQYhA3GHDQAhAA=="
+},
+{
+"key": "FAFNHDGpavFJGGpG8o5S3mA8hE0h",
+"value": "QQQhArEBIQNBogsAIQA="
+},
+{
+"key": "FAFP7z7YOYrfgfrjOxH3/z0Pj/xn",
+"value": "QQQhAR0hA75UDAAhAA=="
+},
+{
+"key": "FAFbFWbog3Wjg0gkQNpNr+fi0bkZ",
+"value": "QQQhAugDIQNvmgcAIQA="
+},
+{
+"key": "FAFfHFxbqcyDL+FJg6R/1ZQjABps",
+"value": "QQQhA68mBCEDPj0PKCEClGJI9xvfFJM+ZzXamGfoHMnuoLWJUymqf3HndFz0BlkhB0t8vxVTTw0="
+},
+{
+"key": "FAFgydx6c9UuYcskRBhjHGuODSeQ",
+"value": "QQQhAs0AIQM3mgkoIQOS+9HYCaPGL33N6PJUVKFXCDCiHksBSz82Knm69BPhFSEHfdWkfc6sCg=="
+},
+{
+"key": "FAFodIr21AVQojU1xRzDbgy4d/II",
+"value": "QQQhAu0AIQM5TQwAIQA="
+},
+{
+"key": "FAFs4eB3C1xtFAVGzykei/KQQhMN",
+"value": "QQQhAUIhA6TEAwAhAA=="
+},
+{
+"key": "FAGBze2nl5TNChdyY4xsXYx1iLZ4",
+"value": "QQQhAWQhA6x5CyghA5L70dgJo8Yvfc3o8lRUoVcIMKIeSwFLPzYqebr0E+EVIQdgJ50iHMkL"
+},
+{
+"key": "FAGDQTcJqRs1Ddmx5UcC2oPySkHy",
+"value": "QQQhAocAIQNdwQMAIQA="
+},
+{
+"key": "FAGMgi8hTO7TGXKEtVvVhwm3zam2",
+"value": "QQQhASchAwAxDgAhAA=="
+},
+{
+"key": "FAGTmyJOC+2hKBtfUj8afTqb8hi4",
+"value": "QQQhATkhAzqgAgAhAA=="
+},
+{
+"key": "FAGd5BpWBWeCoaUBoXAVc5a7aW4y",
+"value": "QQQhAlMhIQOoNA8AIQA="
+},
+{
+"key": "FAGjKfpVqTSEzDrhf4zDBtEz69Ti",
+"value": "QQQhAQUhA+k0BgAhAA=="
+},
+{
+"key": "FAGy6QOsuTHkHUxo48hLzR4ZjDrM",
+"value": "QQQhAi8BIQO1AQMAIQA="
+},
+{
+"key": "FAG1/B4Q2prkJ/vz40xd+RShFeP4",
+"value": "QQQhAQchA/syCAAhAA=="
+},
+{
+"key": "FAHH4R2PTd+LgIUviBl7Z9z4NV1l",
+"value": "QQQhAS0hA4HnByghAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbIQfpIOy0+pgB"
+},
+{
+"key": "FAHJm/quSdV+55z5A1aB8CmoXo6y",
+"value": "QQQhAuMLIQNowAwoIQOyCf1PU6cXDqRETgywprtqU8K9AWkmmJz4X5sPuhenDCEHv0OcrOzKAg=="
+},
+{
+"key": "FAHKSaYJRjXOqIbMbYChoUaYlv0H",
+"value": "QQQhAQMhA7oYCCghA/0E3pg/TgTJYpqzz8g/Qb50Mblr+FKpGHPDjKj3N+4sIQfa49AH95YJ"
+},
+{
+"key": "FAHM3Tu2uMpHMn5wdoBCLs+ENTu8",
+"value": "QQQhAWkhAwQtDyghA6OrqO2s2CDwtsVfC60ltzOvAGlMgZTAS3HOYowZf76YIQcvpO84vhIC"
+},
+{
+"key": "FAHM/+uu57Q8YEO1SvG/oaNongGz",
+"value": "QQQhAQEhA3WFCgAhAA=="
+},
+{
+"key": "FAHNFSDJDb0m+ZWVMH9ILbqjot1A",
+"value": "QQQhAQ8hAwUlDgAhAA=="
+},
+{
+"key": "FAHOY7Ep+yM4A7W5PiwnXUMQtOly",
+"value": "QQQhAugDIQMsQQ4oIQNdV0zGqQToLf2C1/b8nCygQtRBCkkQ7MjAegfbSdxlEyEHDbCzKt0zDQ=="
+},
+{
+"key": "FAHQGK0fTI1uCQz62rrqTVP84BB4",
+"value": "QQQhARshA/rpDAAhAA=="
+},
+{
+"key": "FAHcB64gqtO/0lnvNgc7xuUAEqAK",
+"value": "QQQhARkhA27MDgAhAA=="
+},
+{
+"key": "FAHf0ar+GNEGPr4Ce2fhlO1TrVlu",
+"value": "QQQhARkhA9tNDQAhAA=="
+},
+{
+"key": "FAHnZDktCrDLL2t94xT8bmdIf34J",
+"value": "QQQhAWQhAxahDQAhAA=="
+},
+{
+"key": "FAHo8KLmU7U/yk4cgPdUjrYNbZnE",
+"value": "QQQhAQ0hA2mHBgAhAA=="
+},
+{
+"key": "FAHr7kdj4bgAYhbiqX+jk2PRzz9R",
+"value": "QQQhATMhA1sjDCghA11XTMapBOgt/YLX9vycLKBC1EEKSRDsyMB6B9tJ3GUTIQdamPzQ0i0M"
+},
+{
+"key": "FAHwAfGJZKhkTkwkR8dWljisJVJU",
+"value": "QQQhAQ0hAzWrAwAhAA=="
+},
+{
+"key": "FAH1YABaC6p3CWuENGDcaSQuVcKd",
+"value": "QQQhAS8hA8KcBQAhAA=="
+},
+{
+"key": "FAH58a+nUiUDi/Xt2UC6Fe9iW4kq",
+"value": "QQQhARUhA7tiCAAhAA=="
+},
+{
+"key": "FAIAbq9HvFZloOjeBeuH6t5ZiOmP",
+"value": "QQQhAQUhAz5bDgAhAA=="
+},
+{
+"key": "FAIHOlFcqUnU9SejAge2/lsajna+",
+"value": "QQQhAWUhA1P6CAAhAA=="
+},
+{
+"key": "FAIJKm3bmoEu8NvZVwLvxJ0zpJj7",
+"value": "QQQhAvIAIQPdKAQAIQA="
+},
+{
+"key": "FAIMndD40wpV1kDMwuIgNMurmnDq",
+"value": "QQQhATIhA3/6CQAhAA=="
+},
+{
+"key": "FAIQX53pKdXfUHWd9L3QBdW7B3dN",
+"value": "QQQhARYhA1Q6CwAhAA=="
+},
+{
+"key": "FAISI83Do6CF3OyK6OB4vMGJPg/8",
+"value": "QQQhAQ0hA2yKCAAhAA=="
+},
+{
+"key": "FAIX7h+J/o50EuvN1P3oJ+RwZ+an",
+"value": "QQQhATshA13PAwAhAA=="
+},
+{
+"key": "FAIak8gb8I6lzfWB6rUY85hhKkxK",
+"value": "QQQhAR4hA8t/DgAhAA=="
+},
+{
+"key": "FAId6V6EjhySwdanK+RjgFsOkb/U",
+"value": "QQQhATIhA0EwBwAhAA=="
+},
+{
+"key": "FAIeVZ4yyK0xTDhfKLgzf41S599P",
+"value": "QQQhA9vWACEDcPkOKCECI3MJoGM/+TDVGFbbAdF8gppbLlzCY46cA7TPqOnJ+XEhBzJjW3cbLgs="
+},
+{
+"key": "FAIfwNToiVMUCVIJ+Sl8yaccE5rL",
+"value": "QQQhAVQhA7SSDgAhAA=="
+},
+{
+"key": "FAIpNJqHYpLRU8tn0XbxltIm5vMf",
+"value": "QQQhArUAIQNo0AQAIQA="
+},
+{
+"key": "FAIqjRnRGI6LqlYXxAv1UyHxyY/s",
+"value": "QQQhAvQBIQNkOwsAIQA="
+},
+{
+"key": "FAIvI3l5MhE0nCJFkJ9P2x/UOS9H",
+"value": "QQQhApcAIQNfDAUAIQA="
+},
+{
+"key": "FAIxim+3EgDRuzjb10YmCgr7KFge",
+"value": "QQQhAjkBIQNQTAkAIQA="
+},
+{
+"key": "FAI1P3s8CW9IySYTT2cIRN+JBUHQ",
+"value": "QQQhAhQMIQPqlgIAIQA="
+},
+{
+"key": "FAI19mBtBupHm0DTw2sjU5QIUigG",
+"value": "QQQhAQohAwSUAgAhAA=="
+},
+{
+"key": "FAI7tVofP9EYNY3Wy+Knq+WYdQHI",
+"value": "QQQhAvQBIQMbQw4oIQOS+9HYCaPGL33N6PJUVKFXCDCiHksBSz82Knm69BPhFSEHsakl5zJGDQ=="
+},
+{
+"key": "FAJORhuG9HnkNOgKnDK++CshR8eU",
+"value": "QQQhAQohA0N7CQAhAA=="
+},
+{
+"key": "FAJUe15HxELtoeGH1+UDbMRJhQrq",
+"value": "QQQhAR8hA/56DQAhAA=="
+},
+{
+"key": "FAJfHC0tGTu/v3sViZswyeEb/CZe",
+"value": "QQQhAhoBIQO2PQwAIQA="
+},
+{
+"key": "FAJfKakzm4ZQ1Ym6yY1uXdFAOH1y",
+"value": "QQQhARIhA99TBQAhAA=="
+},
+{
+"key": "FAJgzQRMez24c5zMkuNwNexXBvj8",
+"value": "QQQhAuIAIQNZ5QcoIQP9BN6YP04EyWKas8/IP0G+dDG5a/hSqRhzw4yo9zfuLCEH+v7nxjJyCQ=="
+}
+],
+"truncated": true
+}
+},
+"http": 200
+},
 "[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\",\"\",1]]": {
 "body": {
 "id": 1,
@@ -845,12 +1382,59 @@
 },
 "http": 200
 },
+"[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\",\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToBytes(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid params - Invalid Base64-encoded bytes: \"zz\" -    at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToBytes(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"Cw==\",\"Cw==\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"results": [],
+"truncated": false
+}
+},
+"http": 200
+},
 "[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"Cw==\",\"DQ==\"]]": {
 "body": {
 "error": {
 "code": -2146233079,
 "data": "   at Neo.Cryptography.MPTTrie.Trie.Find(ReadOnlySpan`1 prefix, Byte[] from)\n   at Neo.Plugins.StateService.StatePlugin.FindStates(UInt256 rootHash, UInt160 scriptHash, Byte[] prefix, Byte[] key, Int32 count)\n   at InvokeStub_Func`6.Invoke(Object, Span`1)\n   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)",
 "message": "invalid from key -    at Neo.Cryptography.MPTTrie.Trie.Find(ReadOnlySpan`1 prefix, Byte[] from)\n   at Neo.Plugins.StateService.StatePlugin.FindStates(UInt256 rootHash, UInt160 scriptHash, Byte[] prefix, Byte[] key, Int32 count)\n   at InvokeStub_Func`6.Invoke(Object, Span`1)\n   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"findstorage\",[\"0xcc5e4edd9f5f8dba8bb65734541df7a1c081c67b\",\"Cg==\",\"Cg==\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.ParameterConverter.ToNumeric[T](JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid params - Invalid System.Int32 value: \"Cg==\" -    at Neo.Plugins.RpcServer.ParameterConverter.ToNumeric[T](JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"findstorage\",[\"0xcc5e4edd9f5f8dba8bb65734541df7a1c081c67b\",\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.RpcServer.RpcServer.FindStorage(ContractNameOrHashOrId contractNameOrHashOrId, String base64KeyPrefix, Int32 start)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)",
+"message": "Invalid params - Invalid Base64 string: zz -    at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.RpcServer.RpcServer.FindStorage(ContractNameOrHashOrId contractNameOrHashOrId, String base64KeyPrefix, Int32 start)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)"
 },
 "id": 1,
 "jsonrpc": "2.0"
@@ -880,6 +1464,514 @@
 },
 "http": 200
 },
+"[\"getapplicationlog\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",\"All\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"blockhash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"executions": []
+}
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",\"Application\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"blockhash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"executions": []
+}
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",\"Bogus\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"blockhash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"executions": [
+{
+"gasconsumed": "0",
+"notifications": [
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "eIgtv7rryQI17Ldq48mV4vwgoLg="
+},
+{
+"type": "Any"
+},
+{
+"type": "Integer",
+"value": "16922837"
+}
+]
+}
+},
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "Any"
+},
+{
+"type": "ByteString",
+"value": "UDiCgEgZdLrr634iF9YNyKdJeLo="
+},
+{
+"type": "Integer",
+"value": "130052"
+}
+]
+}
+}
+],
+"stack": [],
+"trigger": "OnPersist",
+"vmstate": "HALT"
+},
+{
+"gasconsumed": "0",
+"notifications": [
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "Any"
+},
+{
+"type": "ByteString",
+"value": "lpSe1ILnxgqu7GkVUPGz1ZkUYZQ="
+},
+{
+"type": "Integer",
+"value": "50000000"
+}
+]
+}
+}
+],
+"stack": [],
+"trigger": "PostPersist",
+"vmstate": "HALT"
+}
+]
+}
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",\"OnPersist\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"blockhash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"executions": [
+{
+"gasconsumed": "0",
+"notifications": [
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "eIgtv7rryQI17Ldq48mV4vwgoLg="
+},
+{
+"type": "Any"
+},
+{
+"type": "Integer",
+"value": "16922837"
+}
+]
+}
+},
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "Any"
+},
+{
+"type": "ByteString",
+"value": "UDiCgEgZdLrr634iF9YNyKdJeLo="
+},
+{
+"type": "Integer",
+"value": "130052"
+}
+]
+}
+}
+],
+"stack": [],
+"trigger": "OnPersist",
+"vmstate": "HALT"
+}
+]
+}
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",\"System\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"blockhash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"executions": []
+}
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",\"onpersist\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"blockhash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"executions": [
+{
+"gasconsumed": "0",
+"notifications": [
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "eIgtv7rryQI17Ldq48mV4vwgoLg="
+},
+{
+"type": "Any"
+},
+{
+"type": "Integer",
+"value": "16922837"
+}
+]
+}
+},
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "Any"
+},
+{
+"type": "ByteString",
+"value": "UDiCgEgZdLrr634iF9YNyKdJeLo="
+},
+{
+"type": "Integer",
+"value": "130052"
+}
+]
+}
+}
+],
+"stack": [],
+"trigger": "OnPersist",
+"vmstate": "HALT"
+}
+]
+}
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"blockhash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"executions": [
+{
+"gasconsumed": "0",
+"notifications": [
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "eIgtv7rryQI17Ldq48mV4vwgoLg="
+},
+{
+"type": "Any"
+},
+{
+"type": "Integer",
+"value": "16922837"
+}
+]
+}
+},
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "Any"
+},
+{
+"type": "ByteString",
+"value": "UDiCgEgZdLrr634iF9YNyKdJeLo="
+},
+{
+"type": "Integer",
+"value": "130052"
+}
+]
+}
+}
+],
+"stack": [],
+"trigger": "OnPersist",
+"vmstate": "HALT"
+},
+{
+"gasconsumed": "0",
+"notifications": [
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "Any"
+},
+{
+"type": "ByteString",
+"value": "lpSe1ILnxgqu7GkVUPGz1ZkUYZQ="
+},
+{
+"type": "Integer",
+"value": "50000000"
+}
+]
+}
+}
+],
+"stack": [],
+"trigger": "PostPersist",
+"vmstate": "HALT"
+}
+]
+}
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.ParameterConverter.ToUInt256(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid params - Invalid UInt256: \"zz\" -    at Neo.Plugins.RpcServer.ParameterConverter.ToUInt256(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getblock\",[\"0X7339B8A32E6FF7E8AFFBBB7A7BE62D95F09C7A9426F2BEA582D910F2228FDED0\",true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"confirmations": 14739892,
+"hash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"index": 1000000,
+"merkleroot": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"nextblockhash": "0x499ed7cdef6a276035c6ee58ee40b595f7b99c5a7cd33b76c6d3b40352fbfcb1",
+"nextconsensus": "NSiVJYZej4XsxG5CUpdwn7VRQk8iiiDMPM",
+"nonce": "F6EB0BE2759EC31B",
+"previousblockhash": "0xa1b416c14198261ab596996eb76ca5906b701b1a7ac48d53ba717e6f19a02a7f",
+"primary": 1,
+"size": 1014,
+"time": 1643652240769,
+"tx": [
+{
+"attributes": [],
+"hash": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"netfee": "130052",
+"nonce": 1380947213,
+"script": "A+U1U7F+AQAADBQqTJpNQCJniwPvG74INPlmRg3ESAwUKKsYdNpHqtgsnLNRiFUngVIfFfAMFCDwvqRQrae5A7iXSdfJu8FgsUjNE8AQAoDZnzgMFHiILb+668kCNey3auPJleL8IKC4FcAfDBZzd2FwVG9rZW5JbkZvclRva2VuT3V0DBQjT9cljMNddyG4Mje2ZdfszPRw+UFifVtS",
+"sender": "NWuHQdxabXPdC6vVwJhxjYELDQPqc1d4TG",
+"signers": [
+{
+"account": "0xb8a020fce295c9e36ab7ec3502c9ebbabf2d8878",
+"scopes": "Global"
+}
+],
+"size": 317,
+"sysfee": "16792785",
+"validuntilblock": 1005758,
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECHJ7eC3Ay1ykPzz1a6CMqrsbQdAOBB7qyGocON+yJ1pt1p9EpCSBrBsMAJLnXEXnTOtUVgZoNHftefRlYNa7wX",
+"verification": "DCECQrIu3IhB/8EOac44LJu7HFUZm/uo8P6NCYnFAoFXywNBVuezJw=="
+}
+]
+}
+],
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECwVxETF8qrPmMlIv9DiEY00nPaxeM4wfRrSpT22LYzurc9CA3pe+ezCAtkhJAxGA/R65ILWTddWsJn5VLCtl+MDEAq5VAJksSDKb+VK91ZByxZjP+hxG83Xp4xe1jVvuksimFpjzM/fV/O1fxqzcIWn5cBG4wyGTb8ZyB/DCuQJE5JDED7zm3/wd36cpFFAmP+sAQLuafRrENxRn3f0IMhQIa5vy0TLDR4X6LquSoBvfYFU5W0WZG0Vjr1+Ur9j4r/c3EyDEBrx1gt2Vfcyz2Jx78grfCklQKWVfV7i67935teMNlTGUxhdZF8tKjQA50zKaBhS5JGRDyAJq/vSqhuPfc0cM4nDEBrCrjPUHVMggzeWDJubudh/Dq6yfJnJI+a6jEkSwvpxwch7QwIAuTQPTy8PjSIRcI9iLKRuEhrvqHGtY1UTPPX",
+"verification": "FQwhAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbDCECSG/RVwLESQomcDESpcwdCSP9aXozQGvVocAOABOwmnAMIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5ngwhA7IJ/U9TpxcOpERODLCmu2pTwr0BaSaYnPhfmw+6F6cMDCEDuNnVdx2PUTqghpucyNUJhkA7eMbaNokGOMPUalrc4EoMIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVAwhA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuF0Ge0Nw6"
+}
+]
+}
+},
+"http": 200
+},
+"[\"getblock\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",false]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": "AAAAAH8qoBlvfnG6U43EehobcGuQpWy3bpmWtRommEHBFrShCVkfX92ASnsyyyXh1t/bS0FJ5SafhD9jv3aVn+FW9WCB1U6xfgEAABvDnnXiC+v2QEIPAAFKnQeGZYQVgX99hOUQYsa9PsosaAH9SgEMQLBXERMXyqs+YyUi/0OIRjTSc9rF4zjB9GtKlPbYtjO6tz0IDel757MIC2SEkDEYD9HrkgtZN11awmflUsK2X4wMQCrlUAmSxIMpv5Ur3VkHLFmM/6HEbzdenjF7WNW+6SyKYWmPMz99X87V/GrNwhaflwEbjDIZNvxnIH8MK5AkTkkMQPvObf/B3fpykUUCY/6wBAu5p9GsQ3FGfd/QgyFAhrm/LRMsNHhfouq5KgG99gVTlbRZkbRWOvX5Sv2Piv9zcTIMQGvHWC3ZV9zLPYnHvyCt8KSVApZV9XuLrv3fm14w2VMZTGF1kXy0qNADnTMpoGFLkkZEPIAmr+9KqG499zRwzicMQGsKuM9QdUyCDN5YMm5u52H8OrrJ8mckj5rqMSRLC+nHByHtDAgC5NA9PLw+NIhFwj2IspG4SGu+oca1jVRM89f8FQwhAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbDCECSG/RVwLESQomcDESpcwdCSP9aXozQGvVocAOABOwmnAMIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5ngwhA7IJ/U9TpxcOpERODLCmu2pTwr0BaSaYnPhfmw+6F6cMDCEDuNnVdx2PUTqghpucyNUJhkA7eMbaNokGOMPUalrc4EoMIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVAwhA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuF0Ge0Nw6AQANlU9S0TwAAQAAAAAE/AEAAAAAAL5YDwABeIgtv7rryQI17Ldq48mV4vwgoLiAAJ8D5TVTsX4BAAAMFCpMmk1AImeLA+8bvgg0+WZGDcRIDBQoqxh02keq2Cycs1GIVSeBUh8V8AwUIPC+pFCtp7kDuJdJ18m7wWCxSM0TwBACgNmfOAwUeIgtv7rryQI17Ldq48mV4vwgoLgVwB8MFnN3YXBUb2tlbkluRm9yVG9rZW5PdXQMFCNP1yWMw113IbgyN7Zl1+zM9HD5QWJ9W1IBQgxAhye3gtwMtcpD889WugjKq7G0HQDgQe6shqHDjfsidabdafRKQkgawbDACS51xF50zrVFYGaDR37Xn0ZWDWu8FygMIQJCsi7ciEH/wQ5pzjgsm7scVRmb+6jw/o0JicUCgVfLA0FW57Mn"
+},
+"http": 200
+},
+"[\"getblock\",[\"1000000\",true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"confirmations": 14739892,
+"hash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"index": 1000000,
+"merkleroot": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"nextblockhash": "0x499ed7cdef6a276035c6ee58ee40b595f7b99c5a7cd33b76c6d3b40352fbfcb1",
+"nextconsensus": "NSiVJYZej4XsxG5CUpdwn7VRQk8iiiDMPM",
+"nonce": "F6EB0BE2759EC31B",
+"previousblockhash": "0xa1b416c14198261ab596996eb76ca5906b701b1a7ac48d53ba717e6f19a02a7f",
+"primary": 1,
+"size": 1014,
+"time": 1643652240769,
+"tx": [
+{
+"attributes": [],
+"hash": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"netfee": "130052",
+"nonce": 1380947213,
+"script": "A+U1U7F+AQAADBQqTJpNQCJniwPvG74INPlmRg3ESAwUKKsYdNpHqtgsnLNRiFUngVIfFfAMFCDwvqRQrae5A7iXSdfJu8FgsUjNE8AQAoDZnzgMFHiILb+668kCNey3auPJleL8IKC4FcAfDBZzd2FwVG9rZW5JbkZvclRva2VuT3V0DBQjT9cljMNddyG4Mje2ZdfszPRw+UFifVtS",
+"sender": "NWuHQdxabXPdC6vVwJhxjYELDQPqc1d4TG",
+"signers": [
+{
+"account": "0xb8a020fce295c9e36ab7ec3502c9ebbabf2d8878",
+"scopes": "Global"
+}
+],
+"size": 317,
+"sysfee": "16792785",
+"validuntilblock": 1005758,
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECHJ7eC3Ay1ykPzz1a6CMqrsbQdAOBB7qyGocON+yJ1pt1p9EpCSBrBsMAJLnXEXnTOtUVgZoNHftefRlYNa7wX",
+"verification": "DCECQrIu3IhB/8EOac44LJu7HFUZm/uo8P6NCYnFAoFXywNBVuezJw=="
+}
+]
+}
+],
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECwVxETF8qrPmMlIv9DiEY00nPaxeM4wfRrSpT22LYzurc9CA3pe+ezCAtkhJAxGA/R65ILWTddWsJn5VLCtl+MDEAq5VAJksSDKb+VK91ZByxZjP+hxG83Xp4xe1jVvuksimFpjzM/fV/O1fxqzcIWn5cBG4wyGTb8ZyB/DCuQJE5JDED7zm3/wd36cpFFAmP+sAQLuafRrENxRn3f0IMhQIa5vy0TLDR4X6LquSoBvfYFU5W0WZG0Vjr1+Ur9j4r/c3EyDEBrx1gt2Vfcyz2Jx78grfCklQKWVfV7i67935teMNlTGUxhdZF8tKjQA50zKaBhS5JGRDyAJq/vSqhuPfc0cM4nDEBrCrjPUHVMggzeWDJubudh/Dq6yfJnJI+a6jEkSwvpxwch7QwIAuTQPTy8PjSIRcI9iLKRuEhrvqHGtY1UTPPX",
+"verification": "FQwhAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbDCECSG/RVwLESQomcDESpcwdCSP9aXozQGvVocAOABOwmnAMIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5ngwhA7IJ/U9TpxcOpERODLCmu2pTwr0BaSaYnPhfmw+6F6cMDCEDuNnVdx2PUTqghpucyNUJhkA7eMbaNokGOMPUalrc4EoMIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVAwhA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuF0Ge0Nw6"
+}
+]
+}
+},
+"http": 200
+},
+"[\"getblock\",[\"7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"confirmations": 14739891,
+"hash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"index": 1000000,
+"merkleroot": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"nextblockhash": "0x499ed7cdef6a276035c6ee58ee40b595f7b99c5a7cd33b76c6d3b40352fbfcb1",
+"nextconsensus": "NSiVJYZej4XsxG5CUpdwn7VRQk8iiiDMPM",
+"nonce": "F6EB0BE2759EC31B",
+"previousblockhash": "0xa1b416c14198261ab596996eb76ca5906b701b1a7ac48d53ba717e6f19a02a7f",
+"primary": 1,
+"size": 1014,
+"time": 1643652240769,
+"tx": [
+{
+"attributes": [],
+"hash": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"netfee": "130052",
+"nonce": 1380947213,
+"script": "A+U1U7F+AQAADBQqTJpNQCJniwPvG74INPlmRg3ESAwUKKsYdNpHqtgsnLNRiFUngVIfFfAMFCDwvqRQrae5A7iXSdfJu8FgsUjNE8AQAoDZnzgMFHiILb+668kCNey3auPJleL8IKC4FcAfDBZzd2FwVG9rZW5JbkZvclRva2VuT3V0DBQjT9cljMNddyG4Mje2ZdfszPRw+UFifVtS",
+"sender": "NWuHQdxabXPdC6vVwJhxjYELDQPqc1d4TG",
+"signers": [
+{
+"account": "0xb8a020fce295c9e36ab7ec3502c9ebbabf2d8878",
+"scopes": "Global"
+}
+],
+"size": 317,
+"sysfee": "16792785",
+"validuntilblock": 1005758,
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECHJ7eC3Ay1ykPzz1a6CMqrsbQdAOBB7qyGocON+yJ1pt1p9EpCSBrBsMAJLnXEXnTOtUVgZoNHftefRlYNa7wX",
+"verification": "DCECQrIu3IhB/8EOac44LJu7HFUZm/uo8P6NCYnFAoFXywNBVuezJw=="
+}
+]
+}
+],
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECwVxETF8qrPmMlIv9DiEY00nPaxeM4wfRrSpT22LYzurc9CA3pe+ezCAtkhJAxGA/R65ILWTddWsJn5VLCtl+MDEAq5VAJksSDKb+VK91ZByxZjP+hxG83Xp4xe1jVvuksimFpjzM/fV/O1fxqzcIWn5cBG4wyGTb8ZyB/DCuQJE5JDED7zm3/wd36cpFFAmP+sAQLuafRrENxRn3f0IMhQIa5vy0TLDR4X6LquSoBvfYFU5W0WZG0Vjr1+Ur9j4r/c3EyDEBrx1gt2Vfcyz2Jx78grfCklQKWVfV7i67935teMNlTGUxhdZF8tKjQA50zKaBhS5JGRDyAJq/vSqhuPfc0cM4nDEBrCrjPUHVMggzeWDJubudh/Dq6yfJnJI+a6jEkSwvpxwch7QwIAuTQPTy8PjSIRcI9iLKRuEhrvqHGtY1UTPPX",
+"verification": "FQwhAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbDCECSG/RVwLESQomcDESpcwdCSP9aXozQGvVocAOABOwmnAMIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5ngwhA7IJ/U9TpxcOpERODLCmu2pTwr0BaSaYnPhfmw+6F6cMDCEDuNnVdx2PUTqghpucyNUJhkA7eMbaNokGOMPUalrc4EoMIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVAwhA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuF0Ge0Nw6"
+}
+]
+}
+},
+"http": 200
+},
 "[\"getblock\",[-1,true]]": {
 "body": {
 "error": {
@@ -892,12 +1984,117 @@
 },
 "http": 200
 },
+"[\"getblock\",[0,true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"confirmations": 15739890,
+"hash": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15",
+"index": 0,
+"merkleroot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+"nextblockhash": "0x5f3fbb43d1e516fe07771e2e873ebc9e2810662401acf603a775aace486220bd",
+"nextconsensus": "NVg7LjGcUSrgxgjX3zEgqaksfMaiS8Z6e1",
+"nonce": "000000007C2BAC1D",
+"previousblockhash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+"primary": 0,
+"size": 114,
+"time": 1468595301000,
+"tx": [],
+"version": 0,
+"witnesses": [
+{
+"invocation": "",
+"verification": "EQ=="
+}
+]
+}
+},
+"http": 200
+},
+"[\"getblock\",[1.5,true]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.ParameterConverter.ToBlockHashOrIndex(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid params - Invalid block hash or index format: 1.5 -    at Neo.Plugins.RpcServer.ParameterConverter.ToBlockHashOrIndex(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getblock\",[1000000,1]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"confirmations": 14739895,
+"hash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"index": 1000000,
+"merkleroot": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"nextblockhash": "0x499ed7cdef6a276035c6ee58ee40b595f7b99c5a7cd33b76c6d3b40352fbfcb1",
+"nextconsensus": "NSiVJYZej4XsxG5CUpdwn7VRQk8iiiDMPM",
+"nonce": "F6EB0BE2759EC31B",
+"previousblockhash": "0xa1b416c14198261ab596996eb76ca5906b701b1a7ac48d53ba717e6f19a02a7f",
+"primary": 1,
+"size": 1014,
+"time": 1643652240769,
+"tx": [
+{
+"attributes": [],
+"hash": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"netfee": "130052",
+"nonce": 1380947213,
+"script": "A+U1U7F+AQAADBQqTJpNQCJniwPvG74INPlmRg3ESAwUKKsYdNpHqtgsnLNRiFUngVIfFfAMFCDwvqRQrae5A7iXSdfJu8FgsUjNE8AQAoDZnzgMFHiILb+668kCNey3auPJleL8IKC4FcAfDBZzd2FwVG9rZW5JbkZvclRva2VuT3V0DBQjT9cljMNddyG4Mje2ZdfszPRw+UFifVtS",
+"sender": "NWuHQdxabXPdC6vVwJhxjYELDQPqc1d4TG",
+"signers": [
+{
+"account": "0xb8a020fce295c9e36ab7ec3502c9ebbabf2d8878",
+"scopes": "Global"
+}
+],
+"size": 317,
+"sysfee": "16792785",
+"validuntilblock": 1005758,
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECHJ7eC3Ay1ykPzz1a6CMqrsbQdAOBB7qyGocON+yJ1pt1p9EpCSBrBsMAJLnXEXnTOtUVgZoNHftefRlYNa7wX",
+"verification": "DCECQrIu3IhB/8EOac44LJu7HFUZm/uo8P6NCYnFAoFXywNBVuezJw=="
+}
+]
+}
+],
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECwVxETF8qrPmMlIv9DiEY00nPaxeM4wfRrSpT22LYzurc9CA3pe+ezCAtkhJAxGA/R65ILWTddWsJn5VLCtl+MDEAq5VAJksSDKb+VK91ZByxZjP+hxG83Xp4xe1jVvuksimFpjzM/fV/O1fxqzcIWn5cBG4wyGTb8ZyB/DCuQJE5JDED7zm3/wd36cpFFAmP+sAQLuafRrENxRn3f0IMhQIa5vy0TLDR4X6LquSoBvfYFU5W0WZG0Vjr1+Ur9j4r/c3EyDEBrx1gt2Vfcyz2Jx78grfCklQKWVfV7i67935teMNlTGUxhdZF8tKjQA50zKaBhS5JGRDyAJq/vSqhuPfc0cM4nDEBrCrjPUHVMggzeWDJubudh/Dq6yfJnJI+a6jEkSwvpxwch7QwIAuTQPTy8PjSIRcI9iLKRuEhrvqHGtY1UTPPX",
+"verification": "FQwhAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbDCECSG/RVwLESQomcDESpcwdCSP9aXozQGvVocAOABOwmnAMIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5ngwhA7IJ/U9TpxcOpERODLCmu2pTwr0BaSaYnPhfmw+6F6cMDCEDuNnVdx2PUTqghpucyNUJhkA7eMbaNokGOMPUalrc4EoMIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVAwhA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuF0Ge0Nw6"
+}
+]
+}
+},
+"http": 200
+},
 "[\"getblock\",[4000000000,true]]": {
 "body": {
 "error": {
 "code": -101,
 "data": "   at Neo.Plugins.RpcServer.Result.NotNull_Or[T](T result, RpcError err)\n   at Neo.Plugins.RpcServer.RpcServer.GetBlock(BlockHashOrIndex blockHashOrIndex, Boolean verbose)\n   at InvokeStub_Func`3.Invoke(Object, Span`1)\n   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)",
 "message": "Unknown block -    at Neo.Plugins.RpcServer.Result.NotNull_Or[T](T result, RpcError err)\n   at Neo.Plugins.RpcServer.RpcServer.GetBlock(BlockHashOrIndex blockHashOrIndex, Boolean verbose)\n   at InvokeStub_Func`3.Invoke(Object, Span`1)\n   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getblockhash\",[-1]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.ParameterConverter.ToNumeric[T](JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid params - Invalid System.UInt32 value: -1 -    at Neo.Plugins.RpcServer.ParameterConverter.ToNumeric[T](JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
 },
 "id": 1,
 "jsonrpc": "2.0"
@@ -932,6 +2129,68 @@
 },
 "http": 200
 },
+"[\"getblockheader\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"confirmations": 14739890,
+"hash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"index": 1000000,
+"merkleroot": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"nextblockhash": "0x499ed7cdef6a276035c6ee58ee40b595f7b99c5a7cd33b76c6d3b40352fbfcb1",
+"nextconsensus": "NSiVJYZej4XsxG5CUpdwn7VRQk8iiiDMPM",
+"nonce": "F6EB0BE2759EC31B",
+"previousblockhash": "0xa1b416c14198261ab596996eb76ca5906b701b1a7ac48d53ba717e6f19a02a7f",
+"primary": 1,
+"size": 696,
+"time": 1643652240769,
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECwVxETF8qrPmMlIv9DiEY00nPaxeM4wfRrSpT22LYzurc9CA3pe+ezCAtkhJAxGA/R65ILWTddWsJn5VLCtl+MDEAq5VAJksSDKb+VK91ZByxZjP+hxG83Xp4xe1jVvuksimFpjzM/fV/O1fxqzcIWn5cBG4wyGTb8ZyB/DCuQJE5JDED7zm3/wd36cpFFAmP+sAQLuafRrENxRn3f0IMhQIa5vy0TLDR4X6LquSoBvfYFU5W0WZG0Vjr1+Ur9j4r/c3EyDEBrx1gt2Vfcyz2Jx78grfCklQKWVfV7i67935teMNlTGUxhdZF8tKjQA50zKaBhS5JGRDyAJq/vSqhuPfc0cM4nDEBrCrjPUHVMggzeWDJubudh/Dq6yfJnJI+a6jEkSwvpxwch7QwIAuTQPTy8PjSIRcI9iLKRuEhrvqHGtY1UTPPX",
+"verification": "FQwhAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbDCECSG/RVwLESQomcDESpcwdCSP9aXozQGvVocAOABOwmnAMIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5ngwhA7IJ/U9TpxcOpERODLCmu2pTwr0BaSaYnPhfmw+6F6cMDCEDuNnVdx2PUTqghpucyNUJhkA7eMbaNokGOMPUalrc4EoMIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVAwhA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuF0Ge0Nw6"
+}
+]
+}
+},
+"http": 200
+},
+"[\"getblockheader\",[0,true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"confirmations": 15739889,
+"hash": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15",
+"index": 0,
+"merkleroot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+"nextblockhash": "0x5f3fbb43d1e516fe07771e2e873ebc9e2810662401acf603a775aace486220bd",
+"nextconsensus": "NVg7LjGcUSrgxgjX3zEgqaksfMaiS8Z6e1",
+"nonce": "000000007C2BAC1D",
+"previousblockhash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+"primary": 0,
+"size": 113,
+"time": 1468595301000,
+"version": 0,
+"witnesses": [
+{
+"invocation": "",
+"verification": "EQ=="
+}
+]
+}
+},
+"http": 200
+},
+"[\"getblockheader\",[1000000,false]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": "AAAAAH8qoBlvfnG6U43EehobcGuQpWy3bpmWtRommEHBFrShCVkfX92ASnsyyyXh1t/bS0FJ5SafhD9jv3aVn+FW9WCB1U6xfgEAABvDnnXiC+v2QEIPAAFKnQeGZYQVgX99hOUQYsa9PsosaAH9SgEMQLBXERMXyqs+YyUi/0OIRjTSc9rF4zjB9GtKlPbYtjO6tz0IDel757MIC2SEkDEYD9HrkgtZN11awmflUsK2X4wMQCrlUAmSxIMpv5Ur3VkHLFmM/6HEbzdenjF7WNW+6SyKYWmPMz99X87V/GrNwhaflwEbjDIZNvxnIH8MK5AkTkkMQPvObf/B3fpykUUCY/6wBAu5p9GsQ3FGfd/QgyFAhrm/LRMsNHhfouq5KgG99gVTlbRZkbRWOvX5Sv2Piv9zcTIMQGvHWC3ZV9zLPYnHvyCt8KSVApZV9XuLrv3fm14w2VMZTGF1kXy0qNADnTMpoGFLkkZEPIAmr+9KqG499zRwzicMQGsKuM9QdUyCDN5YMm5u52H8OrrJ8mckj5rqMSRLC+nHByHtDAgC5NA9PLw+NIhFwj2IspG4SGu+oca1jVRM89f8FQwhAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbDCECSG/RVwLESQomcDESpcwdCSP9aXozQGvVocAOABOwmnAMIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5ngwhA7IJ/U9TpxcOpERODLCmu2pTwr0BaSaYnPhfmw+6F6cMDCEDuNnVdx2PUTqghpucyNUJhkA7eMbaNokGOMPUalrc4EoMIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVAwhA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuF0Ge0Nw6"
+},
+"http": 200
+},
 "[\"getblockheader\",[4000000000,true]]": {
 "body": {
 "error": {
@@ -941,6 +2200,367 @@
 },
 "id": 1,
 "jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getblockheader\",[]]": {
+"body": {
+"error": {
+"code": -2147024809,
+"data": "   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Required parameter 'blockHashOrIndex' is missing -    at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getblockheadercount\",[]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": 15739894
+},
+"http": 200
+},
+"[\"getcontractstate\",[\"neotoken\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"hash": "0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5",
+"id": -5,
+"manifest": {
+"abi": {
+"events": [
+{
+"name": "Transfer",
+"parameters": [
+{
+"name": "from",
+"type": "Hash160"
+},
+{
+"name": "to",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+}
+]
+},
+{
+"name": "CandidateStateChanged",
+"parameters": [
+{
+"name": "pubkey",
+"type": "PublicKey"
+},
+{
+"name": "registered",
+"type": "Boolean"
+},
+{
+"name": "votes",
+"type": "Integer"
+}
+]
+},
+{
+"name": "Vote",
+"parameters": [
+{
+"name": "account",
+"type": "Hash160"
+},
+{
+"name": "from",
+"type": "PublicKey"
+},
+{
+"name": "to",
+"type": "PublicKey"
+},
+{
+"name": "amount",
+"type": "Integer"
+}
+]
+},
+{
+"name": "CommitteeChanged",
+"parameters": [
+{
+"name": "old",
+"type": "Array"
+},
+{
+"name": "new",
+"type": "Array"
+}
+]
+}
+],
+"methods": [
+{
+"name": "balanceOf",
+"offset": 0,
+"parameters": [
+{
+"name": "account",
+"type": "Hash160"
+}
+],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "decimals",
+"offset": 7,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "getAccountState",
+"offset": 14,
+"parameters": [
+{
+"name": "account",
+"type": "Hash160"
+}
+],
+"returntype": "Array",
+"safe": true
+},
+{
+"name": "getAllCandidates",
+"offset": 21,
+"parameters": [],
+"returntype": "InteropInterface",
+"safe": true
+},
+{
+"name": "getCandidateVote",
+"offset": 28,
+"parameters": [
+{
+"name": "pubKey",
+"type": "PublicKey"
+}
+],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "getCandidates",
+"offset": 35,
+"parameters": [],
+"returntype": "Array",
+"safe": true
+},
+{
+"name": "getCommittee",
+"offset": 42,
+"parameters": [],
+"returntype": "Array",
+"safe": true
+},
+{
+"name": "getCommitteeAddress",
+"offset": 49,
+"parameters": [],
+"returntype": "Hash160",
+"safe": true
+},
+{
+"name": "getGasPerBlock",
+"offset": 56,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "getNextBlockValidators",
+"offset": 63,
+"parameters": [],
+"returntype": "Array",
+"safe": true
+},
+{
+"name": "getRegisterPrice",
+"offset": 70,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "onNEP17Payment",
+"offset": 77,
+"parameters": [
+{
+"name": "from",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+},
+{
+"name": "data",
+"type": "Any"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "registerCandidate",
+"offset": 84,
+"parameters": [
+{
+"name": "pubkey",
+"type": "PublicKey"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "setGasPerBlock",
+"offset": 91,
+"parameters": [
+{
+"name": "gasPerBlock",
+"type": "Integer"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "setRegisterPrice",
+"offset": 98,
+"parameters": [
+{
+"name": "registerPrice",
+"type": "Integer"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "symbol",
+"offset": 105,
+"parameters": [],
+"returntype": "String",
+"safe": true
+},
+{
+"name": "totalSupply",
+"offset": 112,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "transfer",
+"offset": 119,
+"parameters": [
+{
+"name": "from",
+"type": "Hash160"
+},
+{
+"name": "to",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+},
+{
+"name": "data",
+"type": "Any"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "unclaimedGas",
+"offset": 126,
+"parameters": [
+{
+"name": "account",
+"type": "Hash160"
+},
+{
+"name": "end",
+"type": "Integer"
+}
+],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "unregisterCandidate",
+"offset": 133,
+"parameters": [
+{
+"name": "pubkey",
+"type": "PublicKey"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "vote",
+"offset": 140,
+"parameters": [
+{
+"name": "account",
+"type": "Hash160"
+},
+{
+"name": "voteTo",
+"type": "PublicKey"
+}
+],
+"returntype": "Boolean",
+"safe": false
+}
+]
+},
+"extra": null,
+"features": {},
+"groups": [],
+"name": "NeoToken",
+"permissions": [
+{
+"contract": "*",
+"methods": "*"
+}
+],
+"supportedstandards": [
+"NEP-17",
+"NEP-27"
+],
+"trusts": []
+},
+"nef": {
+"checksum": 1991619121,
+"compiler": "neo-core-v3.0",
+"magic": 860243278,
+"script": "EEEa93tnQBBBGvd7Z0AQQRr3e2dAEEEa93tnQBBBGvd7Z0AQQRr3e2dAEEEa93tnQBBBGvd7Z0AQQRr3e2dAEEEa93tnQBBBGvd7Z0AQQRr3e2dAEEEa93tnQBBBGvd7Z0AQQRr3e2dAEEEa93tnQBBBGvd7Z0AQQRr3e2dAEEEa93tnQBBBGvd7Z0AQQRr3e2dA",
+"source": "",
+"tokens": []
+},
+"updatecounter": 2
+}
 },
 "http": 200
 },
@@ -956,6 +2576,246 @@
 },
 "http": 200
 },
+"[\"getcontractstate\",[1]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"hash": "0xb776afb6ad0c11565e70f8ee1dd898da43e51be1",
+"id": 1,
+"manifest": {
+"abi": {
+"events": [],
+"methods": [
+{
+"name": "verify",
+"offset": 0,
+"parameters": [],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "getAdmin",
+"offset": 14,
+"parameters": [],
+"returntype": "Hash160",
+"safe": false
+},
+{
+"name": "setAdmin",
+"offset": 92,
+"parameters": [
+{
+"name": "admin",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "update",
+"offset": 168,
+"parameters": [
+{
+"name": "nefFile",
+"type": "ByteArray"
+},
+{
+"name": "manifest",
+"type": "String"
+},
+{
+"name": "data",
+"type": "Any"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "setInfo",
+"offset": 224,
+"parameters": [
+{
+"name": "sender",
+"type": "Hash160"
+},
+{
+"name": "name",
+"type": "String"
+},
+{
+"name": "location",
+"type": "String"
+},
+{
+"name": "website",
+"type": "String"
+},
+{
+"name": "email",
+"type": "String"
+},
+{
+"name": "github",
+"type": "String"
+},
+{
+"name": "telegram",
+"type": "String"
+},
+{
+"name": "twitter",
+"type": "String"
+},
+{
+"name": "description",
+"type": "String"
+},
+{
+"name": "logo",
+"type": "String"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "getInfo",
+"offset": 448,
+"parameters": [
+{
+"name": "candidate",
+"type": "Hash160"
+}
+],
+"returntype": "Any",
+"safe": false
+},
+{
+"name": "getAllInfo",
+"offset": 507,
+"parameters": [],
+"returntype": "Array",
+"safe": false
+},
+{
+"name": "deleteInfo",
+"offset": 589,
+"parameters": [
+{
+"name": "candidate",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "_initialize",
+"offset": 694,
+"parameters": [],
+"returntype": "Void",
+"safe": false
+}
+]
+},
+"extra": {
+"Author": "NEO",
+"Description": "This is a Neo3 Contract",
+"Email": "developer@neo.org"
+},
+"features": {},
+"groups": [],
+"name": "CommitteeInfoContract",
+"permissions": [
+{
+"contract": "0x726cb6e0cd8628a1350a611384688911ab75f51b",
+"methods": [
+"ripemd160",
+"sha256"
+]
+},
+{
+"contract": "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0",
+"methods": [
+"deserialize",
+"serialize"
+]
+},
+{
+"contract": "0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5",
+"methods": [
+"getCandidates"
+]
+},
+{
+"contract": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"methods": [
+"update"
+]
+}
+],
+"supportedstandards": [],
+"trusts": []
+},
+"nef": {
+"checksum": 3038242458,
+"compiler": "Neo.Compiler.CSharp 3.0.0",
+"magic": 860243278,
+"script": "NA5B+CfsjEBB+CfsjEBXAQAMCnN1cGVyQWRtaW40IHBoStgkA8oAFJcmEGhK2CQJSsoAFCgDOiIDWCICQFcAAXhBm/ZnzkGSXegxIgJAQZJd6DFAQZv2Z85AykBXAAEMCUZvcmJpZGRlbjSkQfgn7Iw0F3gMCnN1cGVyQWRtaW40EhHbICICQFcAAniqJgR5OkBXAAJ5eEGb9mfOQeY/GIRAQeY/GIRAVwADNVX///+qJhYMEU5vIGF1dGhvcml6YXRpb24uOnp5eDcAAEA3AABAVwABWXjbMItAi0DbMEBXCAoMCUZvcmJpZGRlbnhB+CfsjDSUNwEAcBDbIHFoSnLKcxB0Ih9qbM7BRXV2bTRhdwd4bweXJgoR2yBKcUUiCWycdGxrMOEMF1NlbmRlciBpcyBub3QgQ2FuZGlkYXRlaTVG////fwl/CH8Hfn18e3p5eBrASjRLcmo3BAB4NXP///80QhHbICICQDcBAEBXAgFaeNswi1uLcGjbKDcDADcCAHFpStgkCUrKABQoAzoiAkDbMEA3AgBANwMAQNsoQFcAAUBXAAJ5eEGb9mfOQeY/GIRAQeY/GIRANwQAQFcBAXg1Dv///zQXcGhK2CQDyhC3JghoNwUAIgULIgJAVwABeEGb9mfOQZJd6DEiAkBBkl3oMUA3BQBAVwMAWTQocBDEAHFoQZwI7ZwmF2hB81S/HXJqEc4LmCYHaWoRzs8i5WkiAkBXAAEaeEGb9mfOQd8wuJoiAkBB3zC4mkBBnAjtnEBB81S/HUDPQFcCAQwJRm9yYmlkZGVueEH4J+yMJgcR2yAiBzWY/f//NRv+//94NV/+//9weDVY/v//NWH///9xaUrYJAPKELcmCmg0DRHbICIHENsgIgJAVwABeNsoQZv2Z85BL1jF7UBBL1jF7UDPQFYEDBTARUMMYSJWDL3Fhow6TOAvAt28wWAMAgwh2zBiDAVBVuezJ9swYwwBd9swYUA=",
+"source": "",
+"tokens": [
+{
+"callflags": "All",
+"hash": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"hasreturnvalue": false,
+"method": "update",
+"paramcount": 3
+},
+{
+"callflags": "All",
+"hash": "0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5",
+"hasreturnvalue": true,
+"method": "getCandidates",
+"paramcount": 0
+},
+{
+"callflags": "All",
+"hash": "0x726cb6e0cd8628a1350a611384688911ab75f51b",
+"hasreturnvalue": true,
+"method": "ripemd160",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0x726cb6e0cd8628a1350a611384688911ab75f51b",
+"hasreturnvalue": true,
+"method": "sha256",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0",
+"hasreturnvalue": true,
+"method": "serialize",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0",
+"hasreturnvalue": true,
+"method": "deserialize",
+"paramcount": 1
+}
+]
+},
+"updatecounter": 0
+}
+},
+"http": 200
+},
 "[\"getcontractstate\",[99999]]": {
 "body": {
 "error": {
@@ -968,7 +2828,27 @@
 },
 "http": 200
 },
+"[\"getcontractstate\",[]]": {
+"body": {
+"error": {
+"code": -2147024809,
+"data": "   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Required parameter 'contractNameOrHashOrId' is missing -    at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
 "[\"getnep11properties\",[\"0x0000000000000000000000000000000000000000\",\"00\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {}
+},
+"http": 200
+},
+"[\"getnep11properties\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\"]]": {
 "body": {
 "id": 1,
 "jsonrpc": "2.0",
@@ -1029,6 +2909,30 @@
 },
 "http": 200
 },
+"[\"getnep11transfers\",[\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.RpcServer.ParameterConverter.AddressToScriptHash(String address, Byte version)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToAddress(JToken token, Byte version)\n   at Neo.Plugins.RpcServer.RpcServer.<>c__DisplayClass30_0.<.ctor>b__1(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.<>c__DisplayClass2_0`1.<RegisterConversion>b__0(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid params - Invalid Address: zz -    at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.RpcServer.ParameterConverter.AddressToScriptHash(String address, Byte version)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToAddress(JToken token, Byte version)\n   at Neo.Plugins.RpcServer.RpcServer.<>c__DisplayClass30_0.<.ctor>b__1(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.<>c__DisplayClass2_0`1.<RegisterConversion>b__0(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getnep17balances\",[]]": {
+"body": {
+"error": {
+"code": -2147024809,
+"data": "   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Required parameter 'address' is missing -    at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
 "[\"getnep17transfers\",[\"Nc5V8hQzU7fNKkFcbVAeyho11jaTQWyeck\",1797313572705,1797313692705]]": {
 "body": {
 "id": 1,
@@ -1051,6 +2955,18 @@
 },
 "http": 200
 },
+"[\"getnep17transfers\",[\"Nj39M97Rk2e23JiULBBMQmvpcnKaRHqxFf\",18446744073709551616]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.ParameterConverter.ToNumeric[T](JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid params - Invalid System.UInt64 value: 1.8446744073709552E+19 -    at Neo.Plugins.RpcServer.ParameterConverter.ToNumeric[T](JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
 "[\"getproof\",[\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"Cw==\"]]": {
 "body": {
 "error": {
@@ -1063,12 +2979,72 @@
 },
 "http": 200
 },
+"[\"getproof\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\"]]": {
+"body": {
+"error": {
+"code": -104,
+"data": "   at Neo.Plugins.RpcServer.Result.True_Or(Boolean result, RpcError err)\n   at Neo.Plugins.StateService.StatePlugin.GetProof(Trie trie, StorageKey skey)\n   at Neo.Plugins.StateService.StatePlugin.GetProof(Trie trie, Int32 contractId, Byte[] key)\n   at Neo.Plugins.StateService.StatePlugin.GetProof(UInt256 rootHash, UInt160 scriptHash, Byte[] key)\n   at Neo.Plugins.StateService.StatePlugin.GetProof(UInt256 rootHash, UInt160 scriptHash, String key)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)",
+"message": "Unknown storage item -    at Neo.Plugins.RpcServer.Result.True_Or(Boolean result, RpcError err)\n   at Neo.Plugins.StateService.StatePlugin.GetProof(Trie trie, StorageKey skey)\n   at Neo.Plugins.StateService.StatePlugin.GetProof(Trie trie, Int32 contractId, Byte[] key)\n   at Neo.Plugins.StateService.StatePlugin.GetProof(UInt256 rootHash, UInt160 scriptHash, Byte[] key)\n   at Neo.Plugins.StateService.StatePlugin.GetProof(UInt256 rootHash, UInt160 scriptHash, String key)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getproof\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.StateService.StatePlugin.GetProof(UInt256 rootHash, UInt160 scriptHash, String key)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)",
+"message": "Invalid params - Invalid key: zz -    at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.StateService.StatePlugin.GetProof(UInt256 rootHash, UInt160 scriptHash, String key)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getrawmempool\",[true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"height": 15739892,
+"unverified": [],
+"verified": []
+}
+},
+"http": 200
+},
 "[\"getrawtransaction\",[\"0x0000000000000000000000000000000000000000000000000000000000000000\",true]]": {
 "body": {
 "error": {
 "code": -103,
 "data": "   at Neo.Plugins.RpcServer.Result.NotNull_Or[T](T result, RpcError err)\n   at Neo.Plugins.RpcServer.RpcServer.GetRawTransaction(UInt256 hash, Boolean verbose)\n   at InvokeStub_Func`3.Invoke(Object, Span`1)\n   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)",
 "message": "Unknown transaction -    at Neo.Plugins.RpcServer.Result.NotNull_Or[T](T result, RpcError err)\n   at Neo.Plugins.RpcServer.RpcServer.GetRawTransaction(UInt256 hash, Boolean verbose)\n   at InvokeStub_Func`3.Invoke(Object, Span`1)\n   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getrawtransaction\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",true]]": {
+"body": {
+"error": {
+"code": -103,
+"data": "   at Neo.Plugins.RpcServer.Result.NotNull_Or[T](T result, RpcError err)\n   at Neo.Plugins.RpcServer.RpcServer.GetRawTransaction(UInt256 hash, Boolean verbose)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)",
+"message": "Unknown transaction -    at Neo.Plugins.RpcServer.Result.NotNull_Or[T](T result, RpcError err)\n   at Neo.Plugins.RpcServer.RpcServer.GetRawTransaction(UInt256 hash, Boolean verbose)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getrawtransaction\",[\"zz\",true]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.ParameterConverter.ToUInt256(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid params - Invalid UInt256: \"zz\" -    at Neo.Plugins.RpcServer.ParameterConverter.ToUInt256(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
 },
 "id": 1,
 "jsonrpc": "2.0"
@@ -1093,6 +3069,18 @@
 "code": -102,
 "data": "   at Neo.Plugins.RpcServer.Result.NotNull_Or[T](T result, RpcError err)\n   at Neo.Plugins.StateService.StatePlugin.GetState(UInt256 rootHash, UInt160 scriptHash, Byte[] key)\n   at InvokeStub_Func`4.Invoke(Object, Span`1)\n   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)",
 "message": "Unknown contract -    at Neo.Plugins.RpcServer.Result.NotNull_Or[T](T result, RpcError err)\n   at Neo.Plugins.StateService.StatePlugin.GetState(UInt256 rootHash, UInt160 scriptHash, Byte[] key)\n   at InvokeStub_Func`4.Invoke(Object, Span`1)\n   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getstate\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\"]]": {
+"body": {
+"error": {
+"code": -2146232969,
+"data": "   at Neo.Cryptography.MPTTrie.Trie.get_Item(Byte[] key)\n   at Neo.Plugins.StateService.StatePlugin.GetState(UInt256 rootHash, UInt160 scriptHash, Byte[] key)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)",
+"message": "The given key was not present in the dictionary. -    at Neo.Cryptography.MPTTrie.Trie.get_Item(Byte[] key)\n   at Neo.Plugins.StateService.StatePlugin.GetState(UInt256 rootHash, UInt160 scriptHash, Byte[] key)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)"
 },
 "id": 1,
 "jsonrpc": "2.0"
@@ -1135,6 +3123,18 @@
 },
 "http": 200
 },
+"[\"getstateroot\",[-1]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.ParameterConverter.ToNumeric[T](JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid params - Invalid System.UInt32 value: -1 -    at Neo.Plugins.RpcServer.ParameterConverter.ToNumeric[T](JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
 "[\"getstateroot\",[1000000]]": {
 "body": {
 "id": 1,
@@ -1145,6 +3145,18 @@
 "version": 0,
 "witnesses": []
 }
+},
+"http": 200
+},
+"[\"getstateroot\",[4000000000]]": {
+"body": {
+"error": {
+"code": -106,
+"data": "   at Neo.Plugins.RpcServer.Result.NotNull_Or[T](T result, RpcError err)\n   at Neo.Plugins.StateService.StatePlugin.GetStateRoot(UInt32 index)\n   at InvokeStub_Func`2.Invoke(Object, Span`1)\n   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)",
+"message": "Unknown state root -    at Neo.Plugins.RpcServer.Result.NotNull_Or[T](T result, RpcError err)\n   at Neo.Plugins.StateService.StatePlugin.GetStateRoot(UInt32 index)\n   at InvokeStub_Func`2.Invoke(Object, Span`1)\n   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)"
+},
+"id": 1,
+"jsonrpc": "2.0"
 },
 "http": 200
 },
@@ -1172,12 +3184,36 @@
 },
 "http": 200
 },
+"[\"getstorage\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"zz\"]]": {
+"body": {
+"error": {
+"code": -2146233033,
+"data": "   at System.Convert.FromBase64String(String s)\n   at Neo.Plugins.RpcServer.RpcServer.GetStorage(ContractNameOrHashOrId contractNameOrHashOrId, String base64Key)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)",
+"message": "The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding characters. -    at System.Convert.FromBase64String(String s)\n   at Neo.Plugins.RpcServer.RpcServer.GetStorage(ContractNameOrHashOrId contractNameOrHashOrId, String base64Key)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
 "[\"gettransactionheight\",[\"0x0000000000000000000000000000000000000000000000000000000000000000\"]]": {
 "body": {
 "error": {
 "code": -103,
 "data": "   at Neo.Plugins.RpcServer.RpcServer.GetTransactionHeight(UInt256 hash)\n   at InvokeStub_Func`2.Invoke(Object, Span`1)\n   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)",
 "message": "Unknown transaction -    at Neo.Plugins.RpcServer.RpcServer.GetTransactionHeight(UInt256 hash)\n   at InvokeStub_Func`2.Invoke(Object, Span`1)\n   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"gettransactionheight\",[\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.ParameterConverter.ToUInt256(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid params - Invalid UInt256: \"zz\" -    at Neo.Plugins.RpcServer.ParameterConverter.ToUInt256(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
 },
 "id": 1,
 "jsonrpc": "2.0"
@@ -1295,6 +3331,368 @@
 },
 "http": 200
 },
+"[\"invokecontractverify\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\"]]": {
+"body": {
+"error": {
+"code": -512,
+"data": "   at Neo.Plugins.RpcServer.Result.NotNull_Or[T](T result, RpcError err)\n   at Neo.Plugins.RpcServer.RpcServer.GetVerificationResult(UInt160 scriptHash, ContractParameter[] args, Signer[] signers, Witness[] witnesses)\n   at Neo.Plugins.RpcServer.RpcServer.InvokeContractVerify(UInt160 scriptHash, ContractParameter[] args, SignersAndWitnesses signersAndWitnesses)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)",
+"message": "Invalid contract verification function - The smart contract 0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5 haven't got verify method with 0 input parameters. -    at Neo.Plugins.RpcServer.Result.NotNull_Or[T](T result, RpcError err)\n   at Neo.Plugins.RpcServer.RpcServer.GetVerificationResult(UInt160 scriptHash, ContractParameter[] args, Signer[] signers, Witness[] witnesses)\n   at Neo.Plugins.RpcServer.RpcServer.InvokeContractVerify(UInt160 scriptHash, ContractParameter[] args, SignersAndWitnesses signersAndWitnesses)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": "Method \"\" with 0 parameter(s) doesn't exist in the contract 0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5.",
+"gasconsumed": "32801",
+"notifications": [],
+"script": "wh8MAAwU9WPqQLwoPU0OBcSOowWz8qBzQO9BYn1bUg==",
+"stack": [],
+"state": "FAULT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Any\"}]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": "The argument `account` can't be null.",
+"gasconsumed": "67604",
+"notifications": [],
+"script": "CxHAHwwJYmFsYW5jZU9mDBT1Y+pAvCg9TQ4FxI6jBbPyoHNA70FifVtS",
+"stack": [],
+"state": "FAULT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Array\",\"value\":\"x\"}]]]": {
+"body": {
+"error": {
+"code": -2147024809,
+"data": "   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid value for parameter 'args' -    at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Bogus\",\"value\":\"1\"}]]]": {
+"body": {
+"error": {
+"code": -2147024809,
+"data": "   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid value for parameter 'args' -    at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Boolean\",\"value\":\"yes\"}]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": "Invalid UInt160 length: expected 20 bytes, but got 1 bytes. UInt160 values must be exactly 20 bytes long.",
+"gasconsumed": "67604",
+"notifications": [],
+"script": "CBHAHwwJYmFsYW5jZU9mDBT1Y+pAvCg9TQ4FxI6jBbPyoHNA70FifVtS",
+"stack": [],
+"state": "FAULT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"ByteArray\",\"value\":\"!!\"}]]]": {
+"body": {
+"error": {
+"code": -2147024809,
+"data": "   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid value for parameter 'args' -    at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Hash160\",\"value\":\"Nj39M97Rk2e23JiULBBMQmvpcnKaRHqxFf\"}]]]": {
+"body": {
+"error": {
+"code": -2147024809,
+"data": "   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid value for parameter 'args' -    at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Hash160\",\"value\":\"zz\"}]]]": {
+"body": {
+"error": {
+"code": -2147024809,
+"data": "   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid value for parameter 'args' -    at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Integer\",\"value\":\"115792089237316195423570985008687907853269984665640564039457584007913129639936\"}]]]": {
+"body": {
+"error": {
+"code": -2146233086,
+"data": "   at Neo.VM.ScriptBuilder.EmitPush(BigInteger value)\n   at Neo.Extensions.ScriptBuilderExtensions.EmitPush(ScriptBuilder builder, ContractParameter parameter)\n   at Neo.Extensions.ScriptBuilderExtensions.EmitPush(ScriptBuilder builder, Object obj)\n   at Neo.Extensions.ScriptBuilderExtensions.EmitDynamicCall(ScriptBuilder builder, UInt160 scriptHash, String method, Object[] args)\n   at Neo.Plugins.RpcServer.RpcServer.InvokeFunction(UInt160 scriptHash, String operation, ContractParameter[] args, SignersAndWitnesses signersAndWitnesses, Boolean useDiagnostic)\n   at InvokeStub_Func`6.Invoke(Object, Span`1)\n   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)",
+"message": "Specified argument was out of the range of valid values. (Parameter 'value') -    at Neo.VM.ScriptBuilder.EmitPush(BigInteger value)\n   at Neo.Extensions.ScriptBuilderExtensions.EmitPush(ScriptBuilder builder, ContractParameter parameter)\n   at Neo.Extensions.ScriptBuilderExtensions.EmitPush(ScriptBuilder builder, Object obj)\n   at Neo.Extensions.ScriptBuilderExtensions.EmitDynamicCall(ScriptBuilder builder, UInt160 scriptHash, String method, Object[] args)\n   at Neo.Plugins.RpcServer.RpcServer.InvokeFunction(UInt160 scriptHash, String operation, ContractParameter[] args, SignersAndWitnesses signersAndWitnesses, Boolean useDiagnostic)\n   at InvokeStub_Func`6.Invoke(Object, Span`1)\n   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Integer\",\"value\":\"1e3\"}]]]": {
+"body": {
+"error": {
+"code": -2147024809,
+"data": "   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid value for parameter 'args' -    at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"InteropInterface\"}]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": "The argument `account` can't be null.",
+"gasconsumed": "67604",
+"notifications": [],
+"script": "CxHAHwwJYmFsYW5jZU9mDBT1Y+pAvCg9TQ4FxI6jBbPyoHNA70FifVtS",
+"stack": [],
+"state": "FAULT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"PublicKey\",\"value\":\"zz\"}]]]": {
+"body": {
+"error": {
+"code": -2147024809,
+"data": "   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid value for parameter 'args' -    at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Signature\",\"value\":\"AA==\"}]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": "Invalid UInt160 length: expected 20 bytes, but got 1 bytes. UInt160 values must be exactly 20 bytes long.",
+"gasconsumed": "67611",
+"notifications": [],
+"script": "DAEAEcAfDAliYWxhbmNlT2YMFPVj6kC8KD1NDgXEjqMFs/Kgc0DvQWJ9W1I=",
+"stack": [],
+"state": "FAULT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\",[],[],true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"diagnostics": {
+"invokedcontracts": {
+"call": [
+{
+"hash": "0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5"
+}
+],
+"hash": "0x9debb930138344b0fe6cb05c1a4b153be29a0773"
+},
+"storagechanges": [],
+"traces": {
+"calls": [
+{
+"args": [],
+"calls": [],
+"hash": "0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5",
+"isNative": true,
+"method": "symbol",
+"return": {
+"type": "ByteString",
+"value": "TkVP"
+},
+"type": "invocation"
+}
+],
+"type": "root"
+}
+},
+"exception": null,
+"gasconsumed": "32802",
+"notifications": [],
+"script": "wh8MBnN5bWJvbAwU9WPqQLwoPU0OBcSOowWz8qBzQO9BYn1bUg==",
+"stack": [
+{
+"type": "ByteString",
+"value": "TkVP"
+}
+],
+"state": "HALT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\",[],[{\"account\":\"0x0000000000000000000000000000000000000000\",\"scopes\":\"Bogus\"}]]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToSigner(JToken json, Byte addressVersion)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToSigners(JArray json, Byte addressVersion)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToSignersAndWitnesses(JToken json, Byte addressVersion)\n   at Neo.Plugins.RpcServer.RpcServer.<>c__DisplayClass30_0.<.ctor>b__0(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.<>c__DisplayClass2_0`1.<RegisterConversion>b__0(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid params - Invalid 'scopes' in Signer. -    at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToSigner(JToken json, Byte addressVersion)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToSigners(JArray json, Byte addressVersion)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToSignersAndWitnesses(JToken json, Byte addressVersion)\n   at Neo.Plugins.RpcServer.RpcServer.<>c__DisplayClass30_0.<.ctor>b__0(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.<>c__DisplayClass2_0`1.<RegisterConversion>b__0(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\",[],[{\"account\":\"0x0000000000000000000000000000000000000000\",\"scopes\":\"CalledByEntry\"},{\"account\":\"0x0000000000000000000000000000000000000000\",\"scopes\":\"CalledByEntry\"}]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": null,
+"gasconsumed": "32802",
+"notifications": [],
+"script": "wh8MBnN5bWJvbAwU9WPqQLwoPU0OBcSOowWz8qBzQO9BYn1bUg==",
+"stack": [
+{
+"type": "ByteString",
+"value": "TkVP"
+}
+],
+"state": "HALT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\",[],[{\"account\":\"0x0000000000000000000000000000000000000000\",\"scopes\":\"CustomContracts\"}]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": null,
+"gasconsumed": "32802",
+"notifications": [],
+"script": "wh8MBnN5bWJvbAwU9WPqQLwoPU0OBcSOowWz8qBzQO9BYn1bUg==",
+"stack": [
+{
+"type": "ByteString",
+"value": "TkVP"
+}
+],
+"state": "HALT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\",[],[{\"account\":\"0x0000000000000000000000000000000000000000\",\"scopes\":\"Global, CalledByEntry\"}]]]": {
+"body": {
+"error": {
+"code": -2147024809,
+"data": "   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid value for parameter 'signersAndWitnesses' -    at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\",[],[{\"account\":\"0x0000000000000000000000000000000000000000\",\"scopes\":\"WitnessRules\"}]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": null,
+"gasconsumed": "32802",
+"notifications": [],
+"script": "wh8MBnN5bWJvbAwU9WPqQLwoPU0OBcSOowWz8qBzQO9BYn1bUg==",
+"stack": [
+{
+"type": "ByteString",
+"value": "TkVP"
+}
+],
+"state": "HALT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\",[],[{\"account\":\"zz\",\"scopes\":\"CalledByEntry\"}]]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.RpcServer.ParameterConverter.AddressToScriptHash(String address, Byte version)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToSigner(JToken json, Byte addressVersion)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToSigners(JArray json, Byte addressVersion)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToSignersAndWitnesses(JToken json, Byte addressVersion)\n   at Neo.Plugins.RpcServer.RpcServer.<>c__DisplayClass30_0.<.ctor>b__0(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.<>c__DisplayClass2_0`1.<RegisterConversion>b__0(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Invalid params - Invalid Address: zz -    at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.RpcServer.ParameterConverter.AddressToScriptHash(String address, Byte version)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToSigner(JToken json, Byte addressVersion)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToSigners(JArray json, Byte addressVersion)\n   at Neo.Plugins.RpcServer.ParameterConverter.ToSignersAndWitnesses(JToken json, Byte addressVersion)\n   at Neo.Plugins.RpcServer.RpcServer.<>c__DisplayClass30_0.<.ctor>b__0(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.<>c__DisplayClass2_0`1.<RegisterConversion>b__0(JToken token)\n   at Neo.Plugins.RpcServer.ParameterConverter.AsParameter(JToken token, Type targetType)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": null,
+"gasconsumed": "32802",
+"notifications": [],
+"script": "wh8MBnN5bWJvbAwU9WPqQLwoPU0OBcSOowWz8qBzQO9BYn1bUg==",
+"stack": [
+{
+"type": "ByteString",
+"value": "TkVP"
+}
+],
+"state": "HALT"
+}
+},
+"http": 200
+},
+"[\"invokescript\",[\"\",[]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": null,
+"gasconsumed": "0",
+"notifications": [],
+"script": "",
+"stack": [],
+"state": "HALT"
+}
+},
+"http": 200
+},
 "[\"nosuchmethod\",[]]": {
 "body": {
 "error": {
@@ -1315,6 +3713,17 @@
 },
 "http": 200
 },
+"[\"validateaddress\",[\"\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"address": "",
+"isvalid": false
+}
+},
+"http": 200
+},
 "[\"validateaddress\",[\"NotAnAddress\"]]": {
 "body": {
 "id": 1,
@@ -1323,6 +3732,29 @@
 "address": "NotAnAddress",
 "isvalid": false
 }
+},
+"http": 200
+},
+"[\"validateaddress\",[123]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"address": "123",
+"isvalid": false
+}
+},
+"http": 200
+},
+"[\"validateaddress\",[]]": {
+"body": {
+"error": {
+"code": -2147024809,
+"data": "   at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)",
+"message": "Required parameter 'address' is missing -    at Neo.Plugins.RpcServer.RpcServer.ProcessParamsMethod(JArray arguments, RpcMethod rpcMethod)\n   at Neo.Plugins.RpcServer.RpcServer.ProcessRequestAsync(HttpContext context, JObject request)"
+},
+"id": 1,
+"jsonrpc": "2.0"
 },
 "http": 200
 },
@@ -1337,9 +3769,157 @@
 "jsonrpc": "2.0"
 },
 "http": 200
+},
+"[\"verifyproof\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "   at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.StateService.StatePlugin.VerifyProof(UInt256 rootHash, String proof)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)",
+"message": "Invalid params - Invalid proof: zz -    at Neo.Plugins.RpcServer.Result.Ok_Or[T](Func`1 function, RpcError err, Boolean withData)\n   at Neo.Plugins.StateService.StatePlugin.VerifyProof(UInt256 rootHash, String proof)\n   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)\n   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
 }
 },
 "b": {
+"[\"(raw)\",[\"[{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0]},{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0],\\\"id\\\":2}]\"]]": {
+"body": [
+{
+"id": null,
+"jsonrpc": "2.0",
+"result": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"
+},
+{
+"id": 2,
+"jsonrpc": "2.0",
+"result": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"
+}
+],
+"http": 200
+},
+"[\"(raw)\",[\"[{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0]},{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0]}]\"]]": {
+"body": [
+{
+"id": null,
+"jsonrpc": "2.0",
+"result": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"
+},
+{
+"id": null,
+"jsonrpc": "2.0",
+"result": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"
+}
+],
+"http": 200
+},
+"[\"(raw)\",[\"{\\\"jsonrpc\\\":\\\"1.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0],\\\"id\\\":1}\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "problem parsing JSON: invalid version, expected 2.0 got '1.0'",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "1.0"
+},
+"http": 200
+},
+"[\"(raw)\",[\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0],\\\"id\\\":1} trailing\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"
+},
+"http": 200
+},
+"[\"(raw)\",[\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0],\\\"id\\\":7}\"]]": {
+"body": {
+"id": 7,
+"jsonrpc": "2.0",
+"result": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"
+},
+"http": 200
+},
+"[\"(raw)\",[\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0]}\"]]": {
+"body": {
+"id": null,
+"jsonrpc": "2.0",
+"result": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15"
+},
+"http": 200
+},
+"[\"(raw)\",[\"{\\\"method\\\":\\\"getblockhash\\\",\\\"params\\\":[0],\\\"id\\\":1}\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "problem parsing JSON: invalid version, expected 2.0 got ''",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": ""
+},
+"http": 200
+},
+"[\"calculatenetworkfee\",[\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "illegal base64 data at input byte 0",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"calculatenetworkfee\",[]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\",\"\",\"5\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"firstProof": "Bfv///8BBvIAA9O4SRi2ZNk1AC+zchBrRo5U3hqJztGohhK4rLMiUJ3jA6XPkiuY1/J68kwObmMEnAKEpuYTdgKrwe/KaHNPZ8xEA6YtHRPH7m69tUo7az6rAV1B7zPQoMJub9W0jq8LgGejA7mLN27BKtPTynVj9lSAlAfeTOf6IusZAbUVn4Y6v61lA9+TViR9iy1Tx2aA946/m05UTdPXWJcXt+2hVD1WPTSsA4eDL7EoByregxY3ua1gfR1AyLy9vw1RkKgh9H8R2+RPBAQEBAQEBAQEA9XbpBDyEzExILfaMHWDQIRI2vM9RfCbIQN5CeKcA425BNIABAQEBAQEBANVRCmM80LNm6x5UC6F4WLJn5vbFo06QLlC7UYIkcBbtwM5chR3mISSpL71B/CNI1BQ8U47IL+fL5TA4MVZ0A3w5QPbJTrOKWK37JMkpbWD/AbvHG98aEUW4AzCGLxmbGc2DgN2nxxUbfq5zyM0/fBjvsHimRhVx2b//uZvw4OU5MM4ygMWw6Fzk9FqnmfSqi3oBdmaYO4+/J8oE2UsrUuhKAhVKwQEBAOiXG+IYAGqKJivTM4KRHfhSuco1eWj2deGay3wbW+FkwQpAQYPDw8PDw8DhDlxme07tDMNk+ohXL2gXjL0xo6GAIf3Peb2ZxDg7EVyAAOylrYy37nOmelTrVaEGpwR2HaZ8ZHjn4Drh3G87R+NbAMTx4rkhxYfwuMzLN3VVYPM03m2ph6okjOYZoqFhqunlAP60bpPbC7O1XZTfmOmU2ICX5fZwH+sYkknJXXtFKwlowQEBAQEBAQEBAQEBAQEkgAEA2VptyP56U6cJIKHCik1kUIDWKkQUPs8pg4OJqERPAKnBAQEBAQEBAQEA944RnK9vzDf9rIwJt9ByzvXip6x7ayny/3XcVX/oHlZBAOxBaJ+GB85hqJq+i5ij7zKxlDd2eeBQuk87Mphs+DK+AOpPThVzXOfZuEpRFCnQKJp82NPxy5J1Up0K51xQLP+5AQEBgIE7N44Ag==",
+"lastProof": "Gfv///8UABFGUGYVC78UQB1foM+aHH2eQXsL8gAD07hJGLZk2TUAL7NyEGtGjlTeGonO0aiGErissyJQneMDpc+SK5jX8nryTA5uYwScAoSm5hN2AqvB78poc09nzEQDpi0dE8fubr21SjtrPqsBXUHvM9Cgwm5v1bSOrwuAZ6MDuYs3bsEq09PKdWP2VICUB95M5/oi6xkBtRWfhjq/rWUD35NWJH2LLVPHZoD3jr+bTlRN09dYlxe37aFUPVY9NKwDh4MvsSgHKt6DFje5rWB9HUDIvL2/DVGQqCH0fxHb5E8EBAQEBAQEBAQD1dukEPITMTEgt9owdYNAhEja8z1F8JshA3kJ4pwDjbkE0gAEBAQEBAQEA1VEKYzzQs2brHlQLoXhYsmfm9sWjTpAuULtRgiRwFu3AzlyFHeYhJKkvvUH8I0jUFDxTjsgv58vlMDgxVnQDfDlA9slOs4pYrfskySltYP8Bu8cb3xoRRbgDMIYvGZsZzYOA3afHFRt+rnPIzT98GO+weKZGFXHZv/+5m/Dg5TkwzjKAxbDoXOT0WqeZ9KqLegF2Zpg7j78nygTZSytS6EoCFUrBAQEA6Jcb4hgAaoomK9MzgpEd+FK5yjV5aPZ14ZrLfBtb4WTBCkBBg8PDw8PDwOEOXGZ7Tu0Mw2T6iFcvaBeMvTGjoYAh/c95vZnEODsRXIAA7KWtjLfuc6Z6VOtVoQanBHYdpnxkeOfgOuHcbztH41sAxPHiuSHFh/C4zMs3dVVg8zTebamHqiSM5hmioWGq6eUA/rRuk9sLs7VdlN+Y6ZTYgJfl9nAf6xiSSclde0UrCWjBAQEBAQEBAQEBAQEBARyAAQEBAQDiUrPwqsehobhubBz0vn+hXhKFrooW6ScKaNsf3d0qH8EBAMgolLwjHkQjBr/+AfMDWMk+IK++OlX/2lVBH+NDcm9CwQEBAQEAyrq4Emy1Z2LN/lggORhANvhsV/qyzPvFLl0KKUWnKaeBAQE/RICAAOzBgQZnpao80BETI6TfulguI/Bg12J4DC3a+0HvgmP5gN68DmA+Ntf3is4TmJiFG54KRvgvhQ8glvynjCwPwz32gM00wOjAEPgB2nutE4n/1u2lM3cPbI0Y9KYL5kZmzOnbwNxTHblBudlza6+Vo0XLP4xeOH6BrV8BvbwUnzMafFrNAPX+rUjP/TMQO9tv/jSWbxSvlnxbO2fOt23v6yi+5mTxgO1y59TzeqlxqkM07oPFbyA51gXZmVv52K77NFeMaNuUgPrz+QSwReG7Ll+Z7CLW2dkfilGmSxCEULt73xAb42OUQME0EizhshfCU9cJJRw2ZF51EbDNJIXULwogj2i0gPE2gPYRn6BJFZT//wiDi03PTN8Id2xFZuUE6GnJyeBmbTm3gOMgvb/qdSTUquR/r2HtBjucLf5WAUpuChTclBMv5lfkQM7rswQnoon9TLj1BaaibtMa2G4KTFBXjO9v6xJOp47swOkrPJQKQW8Vl8fR7FvBmn85sTrrAoitTdBaifcldW49gMAMA+vUEqtRNRGN4iH6vYkfLkXR9uzMfuROHIMgP91jAMDkEbNF2c8rn8rfPHdDS06wEIPFkVFba8ZhiT9WvkR1QMXkAA4NEWMlYFFfDAon8gIgmf2dHpMDEoShMfsLYX43wNlSi8SYpQqgap334LAaWV0jlNI41b0pjnKy7Rz+0fEbwT9EgIAA9NWmELkpp3PEXRK0JceJ1w1sDvLe6fa5MKavjTkoM0GA3ynnRZQpE+hDVu8Y1tiag2G1MQfaHCOzTIY2jZ8VmaWA8tLYEPxZ8r69yCwwUc/KGSWbCqnlST2gnsDZkHXwSYsA2H2qVioyG9Nubj8qVFBW8flKrmrC7ZguDCOJ9qiKPOLAxqs1B9rtI/rkV2pgItmAwxMval+J9IJUVHy+OH7omwFA/W4ParxV4QLdKImwrin7knTaT3dqbkUnXW/BdXUNWHcA8sGxl88wWX4v73u6xrxuvPEzQ5CGRMFMGKWW1cSQ3jwA+UfoIEX1nESgs3nOBBPuYdzLPsYYTDpqR+1Z0e6TlUEA027Nhz1uuXHnbjpZMFpcm4Xz5d6t8hzl0fRQexYSo+WA7cebzAHJe61DboMNdPuxmJE8huYx41y8qjcRupLK88qAyWOfuvIXEpL5ZmO5Be4fa7ZtP5bI9W+P84HHEEbhtboA/CmDs5CgR/4EIgxRVXgiZ2/p85AyQYfpR3LvI8+UWjnA1klsrMTWt1I+W2ESVjtver+UPPIKj3Is98I5R3xUisHA/+nq+4p8HxwdGKxk3VzzVHVfeQv5B9W92K9Fn5q9pmHA3IgSCO15gJySZEjNv2M7xDZiERdxWL9tn53tJ/5/YfbA2dGcqSFs0MfwaMnICm2CqjVzMA+QbqakkyfCU5ZsYvABP3SAQAEA6OrIsBszMPQd+t70TTEBRdJo0HVT42P14tDj3xxxBKEA//oMHhoPB0YLl2lrkAZQ1mMbdtbfuUByPm98594sCKOA4Xs58ywubeEWajy/EFo44sVEuo8ycJiw8c/oJ7CM9fMAxBf5mjnia8inJmKRGhVK8H9RwrYcPNl+MF6XLjAqihaA342cRe7sYAnjm4QZ8/kBXak4O+FUO3KSTZNL+y7El3XA5ss5Ta1zdLj4G9CV/c7pkizzaNMTbp7ioRMO0YVjtqEAzOVxeAiuYtVb/ADdNmiGZnCD+LZ/5NGEdEia10TVk2dBAM8cUTVrtEf68iWLW/MYAIghWc9IE6h95wLHavSXPA6HAOZt/zST6canD2ahv+xoivj6QHah+8z0rau+Y4AeKG84QOJpeMBUyHULO8Ia0YnMOip/+7qCUSgB60iWuqDHZeiRgMEU78loSKgrfb2eRuWAXRZ1R0apKBLQi9Ilio24uGumwNSE5E4sdb6leQPDwDVZdG0CPjLjK59qxsCQJ4eGkhAfwMoITcqqk+vEHDpNzkaUENjdv+97Ue4sLa/aXjr+pr/sQOmhZerFVVr0gA4IJQ9wom8J9mAbqI2O196zfQ/iPnZBQRyAAQDgJ4ZstvvZPQ8CsXeaG+X2kDiwkVw99hlqgFPUwD/yM4EBANQ7DIooRJOeAac337hch8ixJt0XXasJedPSOu9QC7mXgQEBAQEBAQD8dFjF837oT0bRUUeDJ10lY0yKkJvrlPuiOE6vYqNLZwEBAQERwEkBAYFAAYGAQUACwsPAQQEAAENBQ8KAAwPCQoBDAcNCQ4EAQcLA/SZ5rynxNQzQdX3TJpvu16+X/F3uoIJGM2yZewS0bquDwINQQQhAW0hAzHvDAAhAA==",
+"results": [
+{
+"key": "AQ==",
+"value": "7N44Ag=="
+},
+{
+"key": "Cw==",
+"value": "AOH1BQ=="
+},
+{
+"key": "DQ==",
+"value": "AOh2SBc="
+},
+{
+"key": "Dg==",
+"value": "QBVBAighA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuIQQsi7YAQQIoIQOyCf1PU6cXDqRETgywprtqU8K9AWkmmJz4X5sPuhenDCED5AYuQQIoIQJIb9FXAsRJCiZwMRKlzB0JI/1pejNAa9WhwA4AE7CacCEDfjAfQQIoIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVCEDqAIfQQIoIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5niED1/weQQIoIQI5o3Q2ZS9Bs7gCykTLy31l06oLiMmgOAJDvb4aqlyzWyEDgPceQQIoIQO42dV3HY9ROqCGm5zI1QmGQDt4xto2iQY4w9RqWtzgSiED9u0eQQIoIQLfSPYOjz4BxI/0C5t/ExDXqLKhkxiL7+HC4990DolQkyED8oceQQIoIQNT96/wFdPSBO7NUI9Kpn9EffTRXsS6ZJ9PqRvbenijVCEDjk0PQQIoIQIvG+rpTPDSZtfSZpG0MZWMjRN2gQOrIK7YF7V1aNopPyEDd0kPQQIoIQOJugCFb1i9wrfD/Wwuc+1IKSUvOAg8HilVdMpZnpP+giEDQUIPQQIoIQLsFD8AuIUkyvNqASHC3gnu8FGd2+HHEKAPDiZjIB7kwCEDG8ULQQIoIQKUYkj3G98Ukz5nNdqYZ+gcye6gtYlTKap/ced0XPQGWSEDJCkLQQIoIQNdV0zGqQToLf2C1/b8nCygQtRBCkkQ7MjAegfbSdxlEyED+QELQQIoIQLMENDpKcp1LP00CL7doGRj4tk/1DXkwrhqiVs3kt7kyCEDnroKQQIoIQJIo34Ex6X7n9yfAyOylVqUy7IpbSrR/qzqJOx3SofEpCEDQboKQQIoIQP9BN6YP04EyWKas8/IP0G+dDG5a/hSqRhzw4yo9zfuLCEDVbQKQQIoIQOS+9HYCaPGL33N6PJUVKFXCDCiHksBSz82Knm69BPhFSEDJLMKQQIoIQIjcwmgYz/5MNUYVtsB0XyCmlsuXMJjjpwDtM+o6cn5cSEDbK4KQQIoIQLk4NuTFKQr68t+NIp+GrjUqH9Rg3FIWw1m28A2j4z1jSED+K0KQQIoIQOjq6jtrNgg8LbFXwutJbczrwBpTIGUwEtxzmKMGX++mCEDCqgK"
+},
+{
+"key": "FAARRlBmFQu/FEAdX6DPmhx9nkF7",
+"value": "QQQhAW0hAzHvDAAhAA=="
+}
+],
+"truncated": true
+}
+},
+"http": 200
+},
 "[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\",\"\",-1]]": {
 "http": 502,
 "text": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
@@ -1350,6 +3930,432 @@
 "jsonrpc": "2.0",
 "result": {
 "results": [],
+"truncated": true
+}
+},
+"http": 200
+},
+"[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\",\"\",1.5]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "invalid count: not an integer",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\",\"\",1000000]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"firstProof": "Bfv///8BBvIAA9O4SRi2ZNk1AC+zchBrRo5U3hqJztGohhK4rLMiUJ3jA6XPkiuY1/J68kwObmMEnAKEpuYTdgKrwe/KaHNPZ8xEA6YtHRPH7m69tUo7az6rAV1B7zPQoMJub9W0jq8LgGejA7mLN27BKtPTynVj9lSAlAfeTOf6IusZAbUVn4Y6v61lA9+TViR9iy1Tx2aA946/m05UTdPXWJcXt+2hVD1WPTSsA4eDL7EoByregxY3ua1gfR1AyLy9vw1RkKgh9H8R2+RPBAQEBAQEBAQEA9XbpBDyEzExILfaMHWDQIRI2vM9RfCbIQN5CeKcA425BNIABAQEBAQEBANVRCmM80LNm6x5UC6F4WLJn5vbFo06QLlC7UYIkcBbtwM5chR3mISSpL71B/CNI1BQ8U47IL+fL5TA4MVZ0A3w5QPbJTrOKWK37JMkpbWD/AbvHG98aEUW4AzCGLxmbGc2DgN2nxxUbfq5zyM0/fBjvsHimRhVx2b//uZvw4OU5MM4ygMWw6Fzk9FqnmfSqi3oBdmaYO4+/J8oE2UsrUuhKAhVKwQEBAOiXG+IYAGqKJivTM4KRHfhSuco1eWj2deGay3wbW+FkwQpAQYPDw8PDw8DhDlxme07tDMNk+ohXL2gXjL0xo6GAIf3Peb2ZxDg7EVyAAOylrYy37nOmelTrVaEGpwR2HaZ8ZHjn4Drh3G87R+NbAMTx4rkhxYfwuMzLN3VVYPM03m2ph6okjOYZoqFhqunlAP60bpPbC7O1XZTfmOmU2ICX5fZwH+sYkknJXXtFKwlowQEBAQEBAQEBAQEBAQEkgAEA2VptyP56U6cJIKHCik1kUIDWKkQUPs8pg4OJqERPAKnBAQEBAQEBAQEA944RnK9vzDf9rIwJt9ByzvXip6x7ayny/3XcVX/oHlZBAOxBaJ+GB85hqJq+i5ij7zKxlDd2eeBQuk87Mphs+DK+AOpPThVzXOfZuEpRFCnQKJp82NPxy5J1Up0K51xQLP+5AQEBgIE7N44Ag==",
+"lastProof": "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",
+"results": [
+{
+"key": "AQ==",
+"value": "7N44Ag=="
+},
+{
+"key": "Cw==",
+"value": "AOH1BQ=="
+},
+{
+"key": "DQ==",
+"value": "AOh2SBc="
+},
+{
+"key": "Dg==",
+"value": "QBVBAighA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuIQQsi7YAQQIoIQOyCf1PU6cXDqRETgywprtqU8K9AWkmmJz4X5sPuhenDCED5AYuQQIoIQJIb9FXAsRJCiZwMRKlzB0JI/1pejNAa9WhwA4AE7CacCEDfjAfQQIoIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVCEDqAIfQQIoIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5niED1/weQQIoIQI5o3Q2ZS9Bs7gCykTLy31l06oLiMmgOAJDvb4aqlyzWyEDgPceQQIoIQO42dV3HY9ROqCGm5zI1QmGQDt4xto2iQY4w9RqWtzgSiED9u0eQQIoIQLfSPYOjz4BxI/0C5t/ExDXqLKhkxiL7+HC4990DolQkyED8oceQQIoIQNT96/wFdPSBO7NUI9Kpn9EffTRXsS6ZJ9PqRvbenijVCEDjk0PQQIoIQIvG+rpTPDSZtfSZpG0MZWMjRN2gQOrIK7YF7V1aNopPyEDd0kPQQIoIQOJugCFb1i9wrfD/Wwuc+1IKSUvOAg8HilVdMpZnpP+giEDQUIPQQIoIQLsFD8AuIUkyvNqASHC3gnu8FGd2+HHEKAPDiZjIB7kwCEDG8ULQQIoIQKUYkj3G98Ukz5nNdqYZ+gcye6gtYlTKap/ced0XPQGWSEDJCkLQQIoIQNdV0zGqQToLf2C1/b8nCygQtRBCkkQ7MjAegfbSdxlEyED+QELQQIoIQLMENDpKcp1LP00CL7doGRj4tk/1DXkwrhqiVs3kt7kyCEDnroKQQIoIQJIo34Ex6X7n9yfAyOylVqUy7IpbSrR/qzqJOx3SofEpCEDQboKQQIoIQP9BN6YP04EyWKas8/IP0G+dDG5a/hSqRhzw4yo9zfuLCEDVbQKQQIoIQOS+9HYCaPGL33N6PJUVKFXCDCiHksBSz82Knm69BPhFSEDJLMKQQIoIQIjcwmgYz/5MNUYVtsB0XyCmlsuXMJjjpwDtM+o6cn5cSEDbK4KQQIoIQLk4NuTFKQr68t+NIp+GrjUqH9Rg3FIWw1m28A2j4z1jSED+K0KQQIoIQOjq6jtrNgg8LbFXwutJbczrwBpTIGUwEtxzmKMGX++mCEDCqgK"
+},
+{
+"key": "FAARRlBmFQu/FEAdX6DPmhx9nkF7",
+"value": "QQQhAW0hAzHvDAAhAA=="
+},
+{
+"key": "FAAUnUGucntODWmFic36GhgyI5Z2",
+"value": "QQQhATIhA0mIBwAhAA=="
+},
+{
+"key": "FAAcDM6zpE5oUQ1kFgSfjZ5XBM9C",
+"value": "QQQhAQohA0YOBwAhAA=="
+},
+{
+"key": "FAApzFLB4Rzhb6ZNk2NXsTcS2r/4",
+"value": "QQQhAuUCIQOb+A4oIQIjcwmgYz/5MNUYVtsB0XyCmlsuXMJjjpwDtM+o6cn5cSEHVoeErLYtCw=="
+},
+{
+"key": "FAA5y+dWZsiCBPP/7f7YRmhEnbh6",
+"value": "QQQhAQQhA2tsBwAhAA=="
+},
+{
+"key": "FAA6sI8mep/llAF5QyHZNx6Yp6lz",
+"value": "QQQhAUwhA7nhCAAhAA=="
+},
+{
+"key": "FABE/ZHDmPc3QY37N8LHzgO0+895",
+"value": "QQQhAS4hA8pkCSghApRiSPcb3xSTPmc12phn6BzJ7qC1iVMpqn9x53Rc9AZZIQfo7Tms4E4K"
+},
+{
+"key": "FABFkOMBLT4r4H3IDfb1RSfIBIc/",
+"value": "QQQhAlcWIQO6wgIAIQA="
+},
+{
+"key": "FABRg2rSrxxkY0OXxxdc/KeLGu3Y",
+"value": "QQQhAqwXIQPFqgMAIQA="
+},
+{
+"key": "FABRt4fDxypQKKd0BamiycmgGqEP",
+"value": "QQQhAQMhA5t7DgAhAA=="
+},
+{
+"key": "FABW6sqGVUdKiY1+DZs4kxRw+RVM",
+"value": "QQQhAUMhA6DbCighA/0E3pg/TgTJYpqzz8g/Qb50Mblr+FKpGHPDjKj3N+4sIQepnB49AmoL"
+},
+{
+"key": "FABhxvXcXF32PT16vfWL0z41X+BJ",
+"value": "QQQhAQUhA6nxBAAhAA=="
+},
+{
+"key": "FABmDQWWdOSBJ0DmtNdPFteVLI01",
+"value": "QQQhAoIAIQOlHg8AIQA="
+},
+{
+"key": "FABrCzX9AL2T7N9AtsMA2VZyblcO",
+"value": "QQQhAq0AIQMPDgQAIQA="
+},
+{
+"key": "FABuBRzKGalwdTCWr95c8PQR6Jku",
+"value": "QQQhAn4EIQOsOQ8oIQJIo34Ex6X7n9yfAyOylVqUy7IpbSrR/qzqJOx3SofEpCEHGr/e6Y2eDQ=="
+},
+{
+"key": "FAB13VY9VxW+5Rpt+bpvjuW4LIb5",
+"value": "QQQhAs0GIQNBsw0oIQLk4NuTFKQr68t+NIp+GrjUqH9Rg3FIWw1m28A2j4z1jSEHljxHph3aDA=="
+},
+{
+"key": "FAB6EeJv22US/zOPYN3UTgWheg8w",
+"value": "QQQhAS4hA7A/CwAhAA=="
+},
+{
+"key": "FAB8V5VYcMKL80M1qy40RQQq5pWQ",
+"value": "QQQhAW8hA3iBDAAhAA=="
+},
+{
+"key": "FACVbQ8iBayq5wAYu6UXv3zxs9Dh",
+"value": "QQQhASMhA7S2DQAhAA=="
+},
+{
+"key": "FACdmzkfknzKJEYDkgUfFNwtKmKI",
+"value": "QQQhAW8hA+Q3CgAhAA=="
+},
+{
+"key": "FACgtgzFOZ51reBvGHeWJIw5dKQq",
+"value": "QQQhAQEhAzYNDQAhAA=="
+},
+{
+"key": "FACjam4yHpWu+mvdOpFiYro7uqfV",
+"value": "QQQhATIhAxAYDyghAuTg25MUpCvry340in4auNSof1GDcUhbDWbbwDaPjPWNIQccaKQTJIcN"
+},
+{
+"key": "FAC1zVV/7Xo5edtiuhguXupCGPgi",
+"value": "QQQhAuMAIQN7pwMAIQA="
+},
+{
+"key": "FADGioIyjUxTkdgmeZtFvB6fTRjN",
+"value": "QQQhAqkAIQMf6wIAIQA="
+},
+{
+"key": "FADKJKYS+vKu123T78QGMiHTserL",
+"value": "QQQhApABIQPtqQAoIQOyCf1PU6cXDqRETgywprtqU8K9AWkmmJz4X5sPuhenDCEGVRtUsd0h"
+},
+{
+"key": "FADY20ZuSsdZg4Sxo8TuE/V6ZQkt",
+"value": "QQQhArsBIQO8rwYAIQA="
+},
+{
+"key": "FADaVo26faBI7tg+87sga+oVirYY",
+"value": "QQQhAWQhA+g1CQAhAA=="
+},
+{
+"key": "FADbAkw+bY+Af1GnbiNtgY+NTIOp",
+"value": "QQQhAUEhAzAGCAAhAA=="
+},
+{
+"key": "FADgWkvKWKpBxmzXioZ0y09dxpB4",
+"value": "QQQhAUEhA9q4BwAhAA=="
+},
+{
+"key": "FADhEhm8J1MamNOhQeUbi95gZ0Jq",
+"value": "QQQhAgABIQO9RAwoIQO42dV3HY9ROqCGm5zI1QmGQDt4xto2iQY4w9RqWtzgSiEH58/v9icEBA=="
+},
+{
+"key": "FADxO2roDbogdNKw4V9KDc9mZ9bG",
+"value": "QQQhARAhA7jtAgAhAA=="
+},
+{
+"key": "FAD2SsTAjvBtodDYLHbmzw0VtKC8",
+"value": "QQQhAu0BIQPYsQ4AIQA="
+},
+{
+"key": "FAD9CmI48euIjOLvcZByy+mkl1En",
+"value": "QQQhAQQhAy1mCgAhAA=="
+},
+{
+"key": "FAD/leMBJSDUONaCFtDbZSm6gb93",
+"value": "QQQhAWUhA92TAgAhAA=="
+},
+{
+"key": "FAEAehOvfBbzzdXRMaJUn2vucDhB",
+"value": "QQQhAQEhA87PAwAhAA=="
+},
+{
+"key": "FAEVJBEbdJ7pKpHFkbtYM4jn+UN0",
+"value": "QQQhARchA+gGDgAhAA=="
+},
+{
+"key": "FAEcOKkdt+i4LYR6tHsNNsJN0fp6",
+"value": "QQQhApoAIQP7QwQAIQA="
+},
+{
+"key": "FAErbgBzYHwBFvFq3TOTSyueKJfZ",
+"value": "QQQhATAhA64cBwAhAA=="
+},
+{
+"key": "FAE630B8jm++6iETQCeoYwdxhkQV",
+"value": "QQQhAQYhA5zrBQAhAA=="
+},
+{
+"key": "FAFBcyH9YXTx+u7w9VN/Pz/zb8S/",
+"value": "QQQhAQYhAyymDQAhAA=="
+},
+{
+"key": "FAFE7rQzveWHb4Gf11mPdJfVjaud",
+"value": "QQQhAQohA1oiAgAhAA=="
+},
+{
+"key": "FAFJgAmA0v5P+xu6W+7I0s+b8b/T",
+"value": "QQQhAQYhA3GHDQAhAA=="
+},
+{
+"key": "FAFNHDGpavFJGGpG8o5S3mA8hE0h",
+"value": "QQQhArEBIQNBogsAIQA="
+},
+{
+"key": "FAFP7z7YOYrfgfrjOxH3/z0Pj/xn",
+"value": "QQQhAR0hA75UDAAhAA=="
+},
+{
+"key": "FAFbFWbog3Wjg0gkQNpNr+fi0bkZ",
+"value": "QQQhAugDIQNvmgcAIQA="
+},
+{
+"key": "FAFfHFxbqcyDL+FJg6R/1ZQjABps",
+"value": "QQQhA68mBCEDPj0PKCEClGJI9xvfFJM+ZzXamGfoHMnuoLWJUymqf3HndFz0BlkhB0t8vxVTTw0="
+},
+{
+"key": "FAFgydx6c9UuYcskRBhjHGuODSeQ",
+"value": "QQQhAs0AIQM3mgkoIQOS+9HYCaPGL33N6PJUVKFXCDCiHksBSz82Knm69BPhFSEHfdWkfc6sCg=="
+},
+{
+"key": "FAFodIr21AVQojU1xRzDbgy4d/II",
+"value": "QQQhAu0AIQM5TQwAIQA="
+},
+{
+"key": "FAFs4eB3C1xtFAVGzykei/KQQhMN",
+"value": "QQQhAUIhA6TEAwAhAA=="
+},
+{
+"key": "FAGBze2nl5TNChdyY4xsXYx1iLZ4",
+"value": "QQQhAWQhA6x5CyghA5L70dgJo8Yvfc3o8lRUoVcIMKIeSwFLPzYqebr0E+EVIQdgJ50iHMkL"
+},
+{
+"key": "FAGDQTcJqRs1Ddmx5UcC2oPySkHy",
+"value": "QQQhAocAIQNdwQMAIQA="
+},
+{
+"key": "FAGMgi8hTO7TGXKEtVvVhwm3zam2",
+"value": "QQQhASchAwAxDgAhAA=="
+},
+{
+"key": "FAGTmyJOC+2hKBtfUj8afTqb8hi4",
+"value": "QQQhATkhAzqgAgAhAA=="
+},
+{
+"key": "FAGd5BpWBWeCoaUBoXAVc5a7aW4y",
+"value": "QQQhAlMhIQOoNA8AIQA="
+},
+{
+"key": "FAGjKfpVqTSEzDrhf4zDBtEz69Ti",
+"value": "QQQhAQUhA+k0BgAhAA=="
+},
+{
+"key": "FAGy6QOsuTHkHUxo48hLzR4ZjDrM",
+"value": "QQQhAi8BIQO1AQMAIQA="
+},
+{
+"key": "FAG1/B4Q2prkJ/vz40xd+RShFeP4",
+"value": "QQQhAQchA/syCAAhAA=="
+},
+{
+"key": "FAHH4R2PTd+LgIUviBl7Z9z4NV1l",
+"value": "QQQhAS0hA4HnByghAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbIQfpIOy0+pgB"
+},
+{
+"key": "FAHJm/quSdV+55z5A1aB8CmoXo6y",
+"value": "QQQhAuMLIQNowAwoIQOyCf1PU6cXDqRETgywprtqU8K9AWkmmJz4X5sPuhenDCEHv0OcrOzKAg=="
+},
+{
+"key": "FAHKSaYJRjXOqIbMbYChoUaYlv0H",
+"value": "QQQhAQMhA7oYCCghA/0E3pg/TgTJYpqzz8g/Qb50Mblr+FKpGHPDjKj3N+4sIQfa49AH95YJ"
+},
+{
+"key": "FAHM3Tu2uMpHMn5wdoBCLs+ENTu8",
+"value": "QQQhAWkhAwQtDyghA6OrqO2s2CDwtsVfC60ltzOvAGlMgZTAS3HOYowZf76YIQcvpO84vhIC"
+},
+{
+"key": "FAHM/+uu57Q8YEO1SvG/oaNongGz",
+"value": "QQQhAQEhA3WFCgAhAA=="
+},
+{
+"key": "FAHNFSDJDb0m+ZWVMH9ILbqjot1A",
+"value": "QQQhAQ8hAwUlDgAhAA=="
+},
+{
+"key": "FAHOY7Ep+yM4A7W5PiwnXUMQtOly",
+"value": "QQQhAugDIQMsQQ4oIQNdV0zGqQToLf2C1/b8nCygQtRBCkkQ7MjAegfbSdxlEyEHDbCzKt0zDQ=="
+},
+{
+"key": "FAHQGK0fTI1uCQz62rrqTVP84BB4",
+"value": "QQQhARshA/rpDAAhAA=="
+},
+{
+"key": "FAHcB64gqtO/0lnvNgc7xuUAEqAK",
+"value": "QQQhARkhA27MDgAhAA=="
+},
+{
+"key": "FAHf0ar+GNEGPr4Ce2fhlO1TrVlu",
+"value": "QQQhARkhA9tNDQAhAA=="
+},
+{
+"key": "FAHnZDktCrDLL2t94xT8bmdIf34J",
+"value": "QQQhAWQhAxahDQAhAA=="
+},
+{
+"key": "FAHo8KLmU7U/yk4cgPdUjrYNbZnE",
+"value": "QQQhAQ0hA2mHBgAhAA=="
+},
+{
+"key": "FAHr7kdj4bgAYhbiqX+jk2PRzz9R",
+"value": "QQQhATMhA1sjDCghA11XTMapBOgt/YLX9vycLKBC1EEKSRDsyMB6B9tJ3GUTIQdamPzQ0i0M"
+},
+{
+"key": "FAHwAfGJZKhkTkwkR8dWljisJVJU",
+"value": "QQQhAQ0hAzWrAwAhAA=="
+},
+{
+"key": "FAH1YABaC6p3CWuENGDcaSQuVcKd",
+"value": "QQQhAS8hA8KcBQAhAA=="
+},
+{
+"key": "FAH58a+nUiUDi/Xt2UC6Fe9iW4kq",
+"value": "QQQhARUhA7tiCAAhAA=="
+},
+{
+"key": "FAIAbq9HvFZloOjeBeuH6t5ZiOmP",
+"value": "QQQhAQUhAz5bDgAhAA=="
+},
+{
+"key": "FAIHOlFcqUnU9SejAge2/lsajna+",
+"value": "QQQhAWUhA1P6CAAhAA=="
+},
+{
+"key": "FAIJKm3bmoEu8NvZVwLvxJ0zpJj7",
+"value": "QQQhAvIAIQPdKAQAIQA="
+},
+{
+"key": "FAIMndD40wpV1kDMwuIgNMurmnDq",
+"value": "QQQhATIhA3/6CQAhAA=="
+},
+{
+"key": "FAIQX53pKdXfUHWd9L3QBdW7B3dN",
+"value": "QQQhARYhA1Q6CwAhAA=="
+},
+{
+"key": "FAISI83Do6CF3OyK6OB4vMGJPg/8",
+"value": "QQQhAQ0hA2yKCAAhAA=="
+},
+{
+"key": "FAIX7h+J/o50EuvN1P3oJ+RwZ+an",
+"value": "QQQhATshA13PAwAhAA=="
+},
+{
+"key": "FAIak8gb8I6lzfWB6rUY85hhKkxK",
+"value": "QQQhAR4hA8t/DgAhAA=="
+},
+{
+"key": "FAId6V6EjhySwdanK+RjgFsOkb/U",
+"value": "QQQhATIhA0EwBwAhAA=="
+},
+{
+"key": "FAIeVZ4yyK0xTDhfKLgzf41S599P",
+"value": "QQQhA9vWACEDcPkOKCECI3MJoGM/+TDVGFbbAdF8gppbLlzCY46cA7TPqOnJ+XEhBzJjW3cbLgs="
+},
+{
+"key": "FAIfwNToiVMUCVIJ+Sl8yaccE5rL",
+"value": "QQQhAVQhA7SSDgAhAA=="
+},
+{
+"key": "FAIpNJqHYpLRU8tn0XbxltIm5vMf",
+"value": "QQQhArUAIQNo0AQAIQA="
+},
+{
+"key": "FAIqjRnRGI6LqlYXxAv1UyHxyY/s",
+"value": "QQQhAvQBIQNkOwsAIQA="
+},
+{
+"key": "FAIvI3l5MhE0nCJFkJ9P2x/UOS9H",
+"value": "QQQhApcAIQNfDAUAIQA="
+},
+{
+"key": "FAIxim+3EgDRuzjb10YmCgr7KFge",
+"value": "QQQhAjkBIQNQTAkAIQA="
+},
+{
+"key": "FAI1P3s8CW9IySYTT2cIRN+JBUHQ",
+"value": "QQQhAhQMIQPqlgIAIQA="
+},
+{
+"key": "FAI19mBtBupHm0DTw2sjU5QIUigG",
+"value": "QQQhAQohAwSUAgAhAA=="
+},
+{
+"key": "FAI7tVofP9EYNY3Wy+Knq+WYdQHI",
+"value": "QQQhAvQBIQMbQw4oIQOS+9HYCaPGL33N6PJUVKFXCDCiHksBSz82Knm69BPhFSEHsakl5zJGDQ=="
+},
+{
+"key": "FAJORhuG9HnkNOgKnDK++CshR8eU",
+"value": "QQQhAQohA0N7CQAhAA=="
+},
+{
+"key": "FAJUe15HxELtoeGH1+UDbMRJhQrq",
+"value": "QQQhAR8hA/56DQAhAA=="
+},
+{
+"key": "FAJfHC0tGTu/v3sViZswyeEb/CZe",
+"value": "QQQhAhoBIQO2PQwAIQA="
+},
+{
+"key": "FAJfKakzm4ZQ1Ym6yY1uXdFAOH1y",
+"value": "QQQhARIhA99TBQAhAA=="
+},
+{
+"key": "FAJgzQRMez24c5zMkuNwNexXBvj8",
+"value": "QQQhAuIAIQNZ5QcoIQP9BN6YP04EyWKas8/IP0G+dDG5a/hSqRhzw4yo9zfuLCEH+v7nxjJyCQ=="
+}
+],
 "truncated": true
 }
 },
@@ -1372,11 +4378,58 @@
 },
 "http": 200
 },
+"[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\",\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "invalid key: illegal base64 data at input byte 0",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"Cw==\",\"Cw==\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"results": [],
+"truncated": false
+}
+},
+"http": 200
+},
 "[\"findstates\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"Cw==\",\"DQ==\"]]": {
 "body": {
 "error": {
 "code": -32602,
 "data": "key doesn't match prefix",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"findstorage\",[\"0xcc5e4edd9f5f8dba8bb65734541df7a1c081c67b\",\"Cg==\",\"Cg==\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"next": "",
+"results": [],
+"truncated": false
+}
+},
+"http": 200
+},
+"[\"findstorage\",[\"0xcc5e4edd9f5f8dba8bb65734541df7a1c081c67b\",\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "invalid prefix: illegal base64 data at input byte 0",
 "message": "Invalid params"
 },
 "id": 1,
@@ -1488,6 +4541,487 @@
 },
 "http": 200
 },
+"[\"getapplicationlog\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",\"All\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"blockhash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"executions": [
+{
+"exception": null,
+"gasconsumed": "0",
+"invocations": null,
+"notifications": [
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "eIgtv7rryQI17Ldq48mV4vwgoLg="
+},
+{
+"type": "Any"
+},
+{
+"type": "Integer",
+"value": "16922837"
+}
+]
+}
+},
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "Any"
+},
+{
+"type": "ByteString",
+"value": "UDiCgEgZdLrr634iF9YNyKdJeLo="
+},
+{
+"type": "Integer",
+"value": "130052"
+}
+]
+}
+}
+],
+"stack": [],
+"trigger": "OnPersist",
+"vmstate": "HALT"
+},
+{
+"exception": null,
+"gasconsumed": "0",
+"invocations": null,
+"notifications": [
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "Any"
+},
+{
+"type": "ByteString",
+"value": "lpSe1ILnxgqu7GkVUPGz1ZkUYZQ="
+},
+{
+"type": "Integer",
+"value": "50000000"
+}
+]
+}
+}
+],
+"stack": [],
+"trigger": "PostPersist",
+"vmstate": "HALT"
+}
+]
+}
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",\"Application\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"blockhash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"executions": []
+}
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",\"Bogus\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",\"OnPersist\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"blockhash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"executions": [
+{
+"exception": null,
+"gasconsumed": "0",
+"invocations": null,
+"notifications": [
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "eIgtv7rryQI17Ldq48mV4vwgoLg="
+},
+{
+"type": "Any"
+},
+{
+"type": "Integer",
+"value": "16922837"
+}
+]
+}
+},
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "Any"
+},
+{
+"type": "ByteString",
+"value": "UDiCgEgZdLrr634iF9YNyKdJeLo="
+},
+{
+"type": "Integer",
+"value": "130052"
+}
+]
+}
+}
+],
+"stack": [],
+"trigger": "OnPersist",
+"vmstate": "HALT"
+}
+]
+}
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",\"System\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",\"onpersist\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"blockhash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"executions": [
+{
+"exception": null,
+"gasconsumed": "0",
+"invocations": null,
+"notifications": [
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "eIgtv7rryQI17Ldq48mV4vwgoLg="
+},
+{
+"type": "Any"
+},
+{
+"type": "Integer",
+"value": "16922837"
+}
+]
+}
+},
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "Any"
+},
+{
+"type": "ByteString",
+"value": "UDiCgEgZdLrr634iF9YNyKdJeLo="
+},
+{
+"type": "Integer",
+"value": "130052"
+}
+]
+}
+}
+],
+"stack": [],
+"trigger": "OnPersist",
+"vmstate": "HALT"
+}
+]
+}
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"blockhash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"executions": [
+{
+"exception": null,
+"gasconsumed": "0",
+"invocations": null,
+"notifications": [
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "ByteString",
+"value": "eIgtv7rryQI17Ldq48mV4vwgoLg="
+},
+{
+"type": "Any"
+},
+{
+"type": "Integer",
+"value": "16922837"
+}
+]
+}
+},
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "Any"
+},
+{
+"type": "ByteString",
+"value": "UDiCgEgZdLrr634iF9YNyKdJeLo="
+},
+{
+"type": "Integer",
+"value": "130052"
+}
+]
+}
+}
+],
+"stack": [],
+"trigger": "OnPersist",
+"vmstate": "HALT"
+},
+{
+"exception": null,
+"gasconsumed": "0",
+"invocations": null,
+"notifications": [
+{
+"contract": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+"eventname": "Transfer",
+"state": {
+"type": "Array",
+"value": [
+{
+"type": "Any"
+},
+{
+"type": "ByteString",
+"value": "lpSe1ILnxgqu7GkVUPGz1ZkUYZQ="
+},
+{
+"type": "Integer",
+"value": "50000000"
+}
+]
+}
+}
+],
+"stack": [],
+"trigger": "PostPersist",
+"vmstate": "HALT"
+}
+]
+}
+},
+"http": 200
+},
+"[\"getapplicationlog\",[\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getblock\",[\"0X7339B8A32E6FF7E8AFFBBB7A7BE62D95F09C7A9426F2BEA582D910F2228FDED0\",true]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getblock\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",false]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": "AAAAAH8qoBlvfnG6U43EehobcGuQpWy3bpmWtRommEHBFrShCVkfX92ASnsyyyXh1t/bS0FJ5SafhD9jv3aVn+FW9WCB1U6xfgEAABvDnnXiC+v2QEIPAAFKnQeGZYQVgX99hOUQYsa9PsosaAH9SgEMQLBXERMXyqs+YyUi/0OIRjTSc9rF4zjB9GtKlPbYtjO6tz0IDel757MIC2SEkDEYD9HrkgtZN11awmflUsK2X4wMQCrlUAmSxIMpv5Ur3VkHLFmM/6HEbzdenjF7WNW+6SyKYWmPMz99X87V/GrNwhaflwEbjDIZNvxnIH8MK5AkTkkMQPvObf/B3fpykUUCY/6wBAu5p9GsQ3FGfd/QgyFAhrm/LRMsNHhfouq5KgG99gVTlbRZkbRWOvX5Sv2Piv9zcTIMQGvHWC3ZV9zLPYnHvyCt8KSVApZV9XuLrv3fm14w2VMZTGF1kXy0qNADnTMpoGFLkkZEPIAmr+9KqG499zRwzicMQGsKuM9QdUyCDN5YMm5u52H8OrrJ8mckj5rqMSRLC+nHByHtDAgC5NA9PLw+NIhFwj2IspG4SGu+oca1jVRM89f8FQwhAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbDCECSG/RVwLESQomcDESpcwdCSP9aXozQGvVocAOABOwmnAMIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5ngwhA7IJ/U9TpxcOpERODLCmu2pTwr0BaSaYnPhfmw+6F6cMDCEDuNnVdx2PUTqghpucyNUJhkA7eMbaNokGOMPUalrc4EoMIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVAwhA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuF0Ge0Nw6AQANlU9S0TwAAQAAAAAE/AEAAAAAAL5YDwABeIgtv7rryQI17Ldq48mV4vwgoLiAAJ8D5TVTsX4BAAAMFCpMmk1AImeLA+8bvgg0+WZGDcRIDBQoqxh02keq2Cycs1GIVSeBUh8V8AwUIPC+pFCtp7kDuJdJ18m7wWCxSM0TwBACgNmfOAwUeIgtv7rryQI17Ldq48mV4vwgoLgVwB8MFnN3YXBUb2tlbkluRm9yVG9rZW5PdXQMFCNP1yWMw113IbgyN7Zl1+zM9HD5QWJ9W1IBQgxAhye3gtwMtcpD889WugjKq7G0HQDgQe6shqHDjfsidabdafRKQkgawbDACS51xF50zrVFYGaDR37Xn0ZWDWu8FygMIQJCsi7ciEH/wQ5pzjgsm7scVRmb+6jw/o0JicUCgVfLA0FW57Mn"
+},
+"http": 200
+},
+"[\"getblock\",[\"1000000\",true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"confirmations": 14739892,
+"hash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"index": 1000000,
+"merkleroot": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"nextblockhash": "0x499ed7cdef6a276035c6ee58ee40b595f7b99c5a7cd33b76c6d3b40352fbfcb1",
+"nextconsensus": "NSiVJYZej4XsxG5CUpdwn7VRQk8iiiDMPM",
+"nonce": "F6EB0BE2759EC31B",
+"previousblockhash": "0xa1b416c14198261ab596996eb76ca5906b701b1a7ac48d53ba717e6f19a02a7f",
+"primary": 1,
+"size": 1014,
+"time": 1643652240769,
+"tx": [
+{
+"attributes": [],
+"hash": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"netfee": "130052",
+"nonce": 1380947213,
+"script": "A+U1U7F+AQAADBQqTJpNQCJniwPvG74INPlmRg3ESAwUKKsYdNpHqtgsnLNRiFUngVIfFfAMFCDwvqRQrae5A7iXSdfJu8FgsUjNE8AQAoDZnzgMFHiILb+668kCNey3auPJleL8IKC4FcAfDBZzd2FwVG9rZW5JbkZvclRva2VuT3V0DBQjT9cljMNddyG4Mje2ZdfszPRw+UFifVtS",
+"sender": "NWuHQdxabXPdC6vVwJhxjYELDQPqc1d4TG",
+"signers": [
+{
+"account": "0xb8a020fce295c9e36ab7ec3502c9ebbabf2d8878",
+"scopes": "Global"
+}
+],
+"size": 317,
+"sysfee": "16792785",
+"validuntilblock": 1005758,
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECHJ7eC3Ay1ykPzz1a6CMqrsbQdAOBB7qyGocON+yJ1pt1p9EpCSBrBsMAJLnXEXnTOtUVgZoNHftefRlYNa7wX",
+"verification": "DCECQrIu3IhB/8EOac44LJu7HFUZm/uo8P6NCYnFAoFXywNBVuezJw=="
+}
+]
+}
+],
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECwVxETF8qrPmMlIv9DiEY00nPaxeM4wfRrSpT22LYzurc9CA3pe+ezCAtkhJAxGA/R65ILWTddWsJn5VLCtl+MDEAq5VAJksSDKb+VK91ZByxZjP+hxG83Xp4xe1jVvuksimFpjzM/fV/O1fxqzcIWn5cBG4wyGTb8ZyB/DCuQJE5JDED7zm3/wd36cpFFAmP+sAQLuafRrENxRn3f0IMhQIa5vy0TLDR4X6LquSoBvfYFU5W0WZG0Vjr1+Ur9j4r/c3EyDEBrx1gt2Vfcyz2Jx78grfCklQKWVfV7i67935teMNlTGUxhdZF8tKjQA50zKaBhS5JGRDyAJq/vSqhuPfc0cM4nDEBrCrjPUHVMggzeWDJubudh/Dq6yfJnJI+a6jEkSwvpxwch7QwIAuTQPTy8PjSIRcI9iLKRuEhrvqHGtY1UTPPX",
+"verification": "FQwhAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbDCECSG/RVwLESQomcDESpcwdCSP9aXozQGvVocAOABOwmnAMIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5ngwhA7IJ/U9TpxcOpERODLCmu2pTwr0BaSaYnPhfmw+6F6cMDCEDuNnVdx2PUTqghpucyNUJhkA7eMbaNokGOMPUalrc4EoMIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVAwhA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuF0Ge0Nw6"
+}
+]
+}
+},
+"http": 200
+},
+"[\"getblock\",[\"7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"confirmations": 14739891,
+"hash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"index": 1000000,
+"merkleroot": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"nextblockhash": "0x499ed7cdef6a276035c6ee58ee40b595f7b99c5a7cd33b76c6d3b40352fbfcb1",
+"nextconsensus": "NSiVJYZej4XsxG5CUpdwn7VRQk8iiiDMPM",
+"nonce": "F6EB0BE2759EC31B",
+"previousblockhash": "0xa1b416c14198261ab596996eb76ca5906b701b1a7ac48d53ba717e6f19a02a7f",
+"primary": 1,
+"size": 1014,
+"time": 1643652240769,
+"tx": [
+{
+"attributes": [],
+"hash": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"netfee": "130052",
+"nonce": 1380947213,
+"script": "A+U1U7F+AQAADBQqTJpNQCJniwPvG74INPlmRg3ESAwUKKsYdNpHqtgsnLNRiFUngVIfFfAMFCDwvqRQrae5A7iXSdfJu8FgsUjNE8AQAoDZnzgMFHiILb+668kCNey3auPJleL8IKC4FcAfDBZzd2FwVG9rZW5JbkZvclRva2VuT3V0DBQjT9cljMNddyG4Mje2ZdfszPRw+UFifVtS",
+"sender": "NWuHQdxabXPdC6vVwJhxjYELDQPqc1d4TG",
+"signers": [
+{
+"account": "0xb8a020fce295c9e36ab7ec3502c9ebbabf2d8878",
+"scopes": "Global"
+}
+],
+"size": 317,
+"sysfee": "16792785",
+"validuntilblock": 1005758,
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECHJ7eC3Ay1ykPzz1a6CMqrsbQdAOBB7qyGocON+yJ1pt1p9EpCSBrBsMAJLnXEXnTOtUVgZoNHftefRlYNa7wX",
+"verification": "DCECQrIu3IhB/8EOac44LJu7HFUZm/uo8P6NCYnFAoFXywNBVuezJw=="
+}
+]
+}
+],
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECwVxETF8qrPmMlIv9DiEY00nPaxeM4wfRrSpT22LYzurc9CA3pe+ezCAtkhJAxGA/R65ILWTddWsJn5VLCtl+MDEAq5VAJksSDKb+VK91ZByxZjP+hxG83Xp4xe1jVvuksimFpjzM/fV/O1fxqzcIWn5cBG4wyGTb8ZyB/DCuQJE5JDED7zm3/wd36cpFFAmP+sAQLuafRrENxRn3f0IMhQIa5vy0TLDR4X6LquSoBvfYFU5W0WZG0Vjr1+Ur9j4r/c3EyDEBrx1gt2Vfcyz2Jx78grfCklQKWVfV7i67935teMNlTGUxhdZF8tKjQA50zKaBhS5JGRDyAJq/vSqhuPfc0cM4nDEBrCrjPUHVMggzeWDJubudh/Dq6yfJnJI+a6jEkSwvpxwch7QwIAuTQPTy8PjSIRcI9iLKRuEhrvqHGtY1UTPPX",
+"verification": "FQwhAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbDCECSG/RVwLESQomcDESpcwdCSP9aXozQGvVocAOABOwmnAMIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5ngwhA7IJ/U9TpxcOpERODLCmu2pTwr0BaSaYnPhfmw+6F6cMDCEDuNnVdx2PUTqghpucyNUJhkA7eMbaNokGOMPUalrc4EoMIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVAwhA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuF0Ge0Nw6"
+}
+]
+}
+},
+"http": 200
+},
 "[\"getblock\",[-1,true]]": {
 "body": {
 "error": {
@@ -1500,11 +5034,116 @@
 },
 "http": 200
 },
+"[\"getblock\",[0,true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"confirmations": 15739890,
+"hash": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15",
+"index": 0,
+"merkleroot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+"nextblockhash": "0x5f3fbb43d1e516fe07771e2e873ebc9e2810662401acf603a775aace486220bd",
+"nextconsensus": "NVg7LjGcUSrgxgjX3zEgqaksfMaiS8Z6e1",
+"nonce": "000000007C2BAC1D",
+"previousblockhash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+"primary": 0,
+"size": 114,
+"time": 1468595301000,
+"tx": [],
+"version": 0,
+"witnesses": [
+{
+"invocation": "",
+"verification": "EQ=="
+}
+]
+}
+},
+"http": 200
+},
+"[\"getblock\",[1.5,true]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getblock\",[1000000,1]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"confirmations": 14739895,
+"hash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"index": 1000000,
+"merkleroot": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"nextblockhash": "0x499ed7cdef6a276035c6ee58ee40b595f7b99c5a7cd33b76c6d3b40352fbfcb1",
+"nextconsensus": "NSiVJYZej4XsxG5CUpdwn7VRQk8iiiDMPM",
+"nonce": "F6EB0BE2759EC31B",
+"previousblockhash": "0xa1b416c14198261ab596996eb76ca5906b701b1a7ac48d53ba717e6f19a02a7f",
+"primary": 1,
+"size": 1014,
+"time": 1643652240769,
+"tx": [
+{
+"attributes": [],
+"hash": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"netfee": "130052",
+"nonce": 1380947213,
+"script": "A+U1U7F+AQAADBQqTJpNQCJniwPvG74INPlmRg3ESAwUKKsYdNpHqtgsnLNRiFUngVIfFfAMFCDwvqRQrae5A7iXSdfJu8FgsUjNE8AQAoDZnzgMFHiILb+668kCNey3auPJleL8IKC4FcAfDBZzd2FwVG9rZW5JbkZvclRva2VuT3V0DBQjT9cljMNddyG4Mje2ZdfszPRw+UFifVtS",
+"sender": "NWuHQdxabXPdC6vVwJhxjYELDQPqc1d4TG",
+"signers": [
+{
+"account": "0xb8a020fce295c9e36ab7ec3502c9ebbabf2d8878",
+"scopes": "Global"
+}
+],
+"size": 317,
+"sysfee": "16792785",
+"validuntilblock": 1005758,
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECHJ7eC3Ay1ykPzz1a6CMqrsbQdAOBB7qyGocON+yJ1pt1p9EpCSBrBsMAJLnXEXnTOtUVgZoNHftefRlYNa7wX",
+"verification": "DCECQrIu3IhB/8EOac44LJu7HFUZm/uo8P6NCYnFAoFXywNBVuezJw=="
+}
+]
+}
+],
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECwVxETF8qrPmMlIv9DiEY00nPaxeM4wfRrSpT22LYzurc9CA3pe+ezCAtkhJAxGA/R65ILWTddWsJn5VLCtl+MDEAq5VAJksSDKb+VK91ZByxZjP+hxG83Xp4xe1jVvuksimFpjzM/fV/O1fxqzcIWn5cBG4wyGTb8ZyB/DCuQJE5JDED7zm3/wd36cpFFAmP+sAQLuafRrENxRn3f0IMhQIa5vy0TLDR4X6LquSoBvfYFU5W0WZG0Vjr1+Ur9j4r/c3EyDEBrx1gt2Vfcyz2Jx78grfCklQKWVfV7i67935teMNlTGUxhdZF8tKjQA50zKaBhS5JGRDyAJq/vSqhuPfc0cM4nDEBrCrjPUHVMggzeWDJubudh/Dq6yfJnJI+a6jEkSwvpxwch7QwIAuTQPTy8PjSIRcI9iLKRuEhrvqHGtY1UTPPX",
+"verification": "FQwhAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbDCECSG/RVwLESQomcDESpcwdCSP9aXozQGvVocAOABOwmnAMIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5ngwhA7IJ/U9TpxcOpERODLCmu2pTwr0BaSaYnPhfmw+6F6cMDCEDuNnVdx2PUTqghpucyNUJhkA7eMbaNokGOMPUalrc4EoMIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVAwhA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuF0Ge0Nw6"
+}
+]
+}
+},
+"http": 200
+},
 "[\"getblock\",[4000000000,true]]": {
 "body": {
 "error": {
 "code": -109,
 "data": "param at index 0 should be greater than or equal to 0 and less than or equal to current block height, got: 4000000000",
+"message": "Unknown height"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getblockhash\",[-1]]": {
+"body": {
+"error": {
+"code": -109,
+"data": "param at index 0 should be greater than or equal to 0 and less than or equal to current block height, got: -1",
 "message": "Unknown height"
 },
 "id": 1,
@@ -1532,6 +5171,68 @@
 },
 "http": 200
 },
+"[\"getblockheader\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"confirmations": 14739890,
+"hash": "0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0",
+"index": 1000000,
+"merkleroot": "0x60f556e19f9576bf633f849f26e549414bdbdfd6e125cb327b4a80dd5f1f5909",
+"nextblockhash": "0x499ed7cdef6a276035c6ee58ee40b595f7b99c5a7cd33b76c6d3b40352fbfcb1",
+"nextconsensus": "NSiVJYZej4XsxG5CUpdwn7VRQk8iiiDMPM",
+"nonce": "F6EB0BE2759EC31B",
+"previousblockhash": "0xa1b416c14198261ab596996eb76ca5906b701b1a7ac48d53ba717e6f19a02a7f",
+"primary": 1,
+"size": 696,
+"time": 1643652240769,
+"version": 0,
+"witnesses": [
+{
+"invocation": "DECwVxETF8qrPmMlIv9DiEY00nPaxeM4wfRrSpT22LYzurc9CA3pe+ezCAtkhJAxGA/R65ILWTddWsJn5VLCtl+MDEAq5VAJksSDKb+VK91ZByxZjP+hxG83Xp4xe1jVvuksimFpjzM/fV/O1fxqzcIWn5cBG4wyGTb8ZyB/DCuQJE5JDED7zm3/wd36cpFFAmP+sAQLuafRrENxRn3f0IMhQIa5vy0TLDR4X6LquSoBvfYFU5W0WZG0Vjr1+Ur9j4r/c3EyDEBrx1gt2Vfcyz2Jx78grfCklQKWVfV7i67935teMNlTGUxhdZF8tKjQA50zKaBhS5JGRDyAJq/vSqhuPfc0cM4nDEBrCrjPUHVMggzeWDJubudh/Dq6yfJnJI+a6jEkSwvpxwch7QwIAuTQPTy8PjSIRcI9iLKRuEhrvqHGtY1UTPPX",
+"verification": "FQwhAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbDCECSG/RVwLESQomcDESpcwdCSP9aXozQGvVocAOABOwmnAMIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5ngwhA7IJ/U9TpxcOpERODLCmu2pTwr0BaSaYnPhfmw+6F6cMDCEDuNnVdx2PUTqghpucyNUJhkA7eMbaNokGOMPUalrc4EoMIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVAwhA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuF0Ge0Nw6"
+}
+]
+}
+},
+"http": 200
+},
+"[\"getblockheader\",[0,true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"confirmations": 15739889,
+"hash": "0x1f4d1defa46faa5e7b9b8d3f79a06bec777d7c26c4aa5f6f5899a291daa87c15",
+"index": 0,
+"merkleroot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+"nextblockhash": "0x5f3fbb43d1e516fe07771e2e873ebc9e2810662401acf603a775aace486220bd",
+"nextconsensus": "NVg7LjGcUSrgxgjX3zEgqaksfMaiS8Z6e1",
+"nonce": "000000007C2BAC1D",
+"previousblockhash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+"primary": 0,
+"size": 113,
+"time": 1468595301000,
+"version": 0,
+"witnesses": [
+{
+"invocation": "",
+"verification": "EQ=="
+}
+]
+}
+},
+"http": 200
+},
+"[\"getblockheader\",[1000000,false]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": "AAAAAH8qoBlvfnG6U43EehobcGuQpWy3bpmWtRommEHBFrShCVkfX92ASnsyyyXh1t/bS0FJ5SafhD9jv3aVn+FW9WCB1U6xfgEAABvDnnXiC+v2QEIPAAFKnQeGZYQVgX99hOUQYsa9PsosaAH9SgEMQLBXERMXyqs+YyUi/0OIRjTSc9rF4zjB9GtKlPbYtjO6tz0IDel757MIC2SEkDEYD9HrkgtZN11awmflUsK2X4wMQCrlUAmSxIMpv5Ur3VkHLFmM/6HEbzdenjF7WNW+6SyKYWmPMz99X87V/GrNwhaflwEbjDIZNvxnIH8MK5AkTkkMQPvObf/B3fpykUUCY/6wBAu5p9GsQ3FGfd/QgyFAhrm/LRMsNHhfouq5KgG99gVTlbRZkbRWOvX5Sv2Piv9zcTIMQGvHWC3ZV9zLPYnHvyCt8KSVApZV9XuLrv3fm14w2VMZTGF1kXy0qNADnTMpoGFLkkZEPIAmr+9KqG499zRwzicMQGsKuM9QdUyCDN5YMm5u52H8OrrJ8mckj5rqMSRLC+nHByHtDAgC5NA9PLw+NIhFwj2IspG4SGu+oca1jVRM89f8FQwhAjmjdDZlL0GzuALKRMvLfWXTqguIyaA4AkO9vhqqXLNbDCECSG/RVwLESQomcDESpcwdCSP9aXozQGvVocAOABOwmnAMIQKq7DhHD2qtAELG6HfP2Ah9Jnaw9Rb93TYoAbm9OTY5ngwhA7IJ/U9TpxcOpERODLCmu2pTwr0BaSaYnPhfmw+6F6cMDCEDuNnVdx2PUTqghpucyNUJhkA7eMbaNokGOMPUalrc4EoMIQLKDidpe5wkj28W4IX9AGHib0TahbWO6DXBEMql7DulVAwhA9nosWvZsi0zRdbUzeMb4cPh0WFTLj0MzsuV7OLrWDNuF0Ge0Nw6"
+},
+"http": 200
+},
 "[\"getblockheader\",[4000000000,true]]": {
 "body": {
 "error": {
@@ -1541,6 +5242,367 @@
 },
 "id": 1,
 "jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getblockheader\",[]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getblockheadercount\",[]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": 15739894
+},
+"http": 200
+},
+"[\"getcontractstate\",[\"neotoken\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"hash": "0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5",
+"id": -5,
+"manifest": {
+"abi": {
+"events": [
+{
+"name": "Transfer",
+"parameters": [
+{
+"name": "from",
+"type": "Hash160"
+},
+{
+"name": "to",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+}
+]
+},
+{
+"name": "CandidateStateChanged",
+"parameters": [
+{
+"name": "pubkey",
+"type": "PublicKey"
+},
+{
+"name": "registered",
+"type": "Boolean"
+},
+{
+"name": "votes",
+"type": "Integer"
+}
+]
+},
+{
+"name": "Vote",
+"parameters": [
+{
+"name": "account",
+"type": "Hash160"
+},
+{
+"name": "from",
+"type": "PublicKey"
+},
+{
+"name": "to",
+"type": "PublicKey"
+},
+{
+"name": "amount",
+"type": "Integer"
+}
+]
+},
+{
+"name": "CommitteeChanged",
+"parameters": [
+{
+"name": "old",
+"type": "Array"
+},
+{
+"name": "new",
+"type": "Array"
+}
+]
+}
+],
+"methods": [
+{
+"name": "balanceOf",
+"offset": 0,
+"parameters": [
+{
+"name": "account",
+"type": "Hash160"
+}
+],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "decimals",
+"offset": 7,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "getAccountState",
+"offset": 14,
+"parameters": [
+{
+"name": "account",
+"type": "Hash160"
+}
+],
+"returntype": "Array",
+"safe": true
+},
+{
+"name": "getAllCandidates",
+"offset": 21,
+"parameters": [],
+"returntype": "InteropInterface",
+"safe": true
+},
+{
+"name": "getCandidateVote",
+"offset": 28,
+"parameters": [
+{
+"name": "pubKey",
+"type": "PublicKey"
+}
+],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "getCandidates",
+"offset": 35,
+"parameters": [],
+"returntype": "Array",
+"safe": true
+},
+{
+"name": "getCommittee",
+"offset": 42,
+"parameters": [],
+"returntype": "Array",
+"safe": true
+},
+{
+"name": "getCommitteeAddress",
+"offset": 49,
+"parameters": [],
+"returntype": "Hash160",
+"safe": true
+},
+{
+"name": "getGasPerBlock",
+"offset": 56,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "getNextBlockValidators",
+"offset": 63,
+"parameters": [],
+"returntype": "Array",
+"safe": true
+},
+{
+"name": "getRegisterPrice",
+"offset": 70,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "onNEP17Payment",
+"offset": 77,
+"parameters": [
+{
+"name": "from",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+},
+{
+"name": "data",
+"type": "Any"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "registerCandidate",
+"offset": 84,
+"parameters": [
+{
+"name": "pubkey",
+"type": "PublicKey"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "setGasPerBlock",
+"offset": 91,
+"parameters": [
+{
+"name": "gasPerBlock",
+"type": "Integer"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "setRegisterPrice",
+"offset": 98,
+"parameters": [
+{
+"name": "registerPrice",
+"type": "Integer"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "symbol",
+"offset": 105,
+"parameters": [],
+"returntype": "String",
+"safe": true
+},
+{
+"name": "totalSupply",
+"offset": 112,
+"parameters": [],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "transfer",
+"offset": 119,
+"parameters": [
+{
+"name": "from",
+"type": "Hash160"
+},
+{
+"name": "to",
+"type": "Hash160"
+},
+{
+"name": "amount",
+"type": "Integer"
+},
+{
+"name": "data",
+"type": "Any"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "unclaimedGas",
+"offset": 126,
+"parameters": [
+{
+"name": "account",
+"type": "Hash160"
+},
+{
+"name": "end",
+"type": "Integer"
+}
+],
+"returntype": "Integer",
+"safe": true
+},
+{
+"name": "unregisterCandidate",
+"offset": 133,
+"parameters": [
+{
+"name": "pubkey",
+"type": "PublicKey"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "vote",
+"offset": 140,
+"parameters": [
+{
+"name": "account",
+"type": "Hash160"
+},
+{
+"name": "voteTo",
+"type": "PublicKey"
+}
+],
+"returntype": "Boolean",
+"safe": false
+}
+]
+},
+"extra": null,
+"features": {},
+"groups": [],
+"name": "NeoToken",
+"permissions": [
+{
+"contract": "*",
+"methods": "*"
+}
+],
+"supportedstandards": [
+"NEP-17",
+"NEP-27"
+],
+"trusts": []
+},
+"nef": {
+"checksum": 1991619121,
+"compiler": "neo-core-v3.0",
+"magic": 860243278,
+"script": "EEEa93tnQBBBGvd7Z0AQQRr3e2dAEEEa93tnQBBBGvd7Z0AQQRr3e2dAEEEa93tnQBBBGvd7Z0AQQRr3e2dAEEEa93tnQBBBGvd7Z0AQQRr3e2dAEEEa93tnQBBBGvd7Z0AQQRr3e2dAEEEa93tnQBBBGvd7Z0AQQRr3e2dAEEEa93tnQBBBGvd7Z0AQQRr3e2dA",
+"source": "",
+"tokens": []
+},
+"updatecounter": 2
+}
 },
 "http": 200
 },
@@ -1556,6 +5618,246 @@
 },
 "http": 200
 },
+"[\"getcontractstate\",[1]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"hash": "0xb776afb6ad0c11565e70f8ee1dd898da43e51be1",
+"id": 1,
+"manifest": {
+"abi": {
+"events": [],
+"methods": [
+{
+"name": "verify",
+"offset": 0,
+"parameters": [],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "getAdmin",
+"offset": 14,
+"parameters": [],
+"returntype": "Hash160",
+"safe": false
+},
+{
+"name": "setAdmin",
+"offset": 92,
+"parameters": [
+{
+"name": "admin",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "update",
+"offset": 168,
+"parameters": [
+{
+"name": "nefFile",
+"type": "ByteArray"
+},
+{
+"name": "manifest",
+"type": "String"
+},
+{
+"name": "data",
+"type": "Any"
+}
+],
+"returntype": "Void",
+"safe": false
+},
+{
+"name": "setInfo",
+"offset": 224,
+"parameters": [
+{
+"name": "sender",
+"type": "Hash160"
+},
+{
+"name": "name",
+"type": "String"
+},
+{
+"name": "location",
+"type": "String"
+},
+{
+"name": "website",
+"type": "String"
+},
+{
+"name": "email",
+"type": "String"
+},
+{
+"name": "github",
+"type": "String"
+},
+{
+"name": "telegram",
+"type": "String"
+},
+{
+"name": "twitter",
+"type": "String"
+},
+{
+"name": "description",
+"type": "String"
+},
+{
+"name": "logo",
+"type": "String"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "getInfo",
+"offset": 448,
+"parameters": [
+{
+"name": "candidate",
+"type": "Hash160"
+}
+],
+"returntype": "Any",
+"safe": false
+},
+{
+"name": "getAllInfo",
+"offset": 507,
+"parameters": [],
+"returntype": "Array",
+"safe": false
+},
+{
+"name": "deleteInfo",
+"offset": 589,
+"parameters": [
+{
+"name": "candidate",
+"type": "Hash160"
+}
+],
+"returntype": "Boolean",
+"safe": false
+},
+{
+"name": "_initialize",
+"offset": 694,
+"parameters": [],
+"returntype": "Void",
+"safe": false
+}
+]
+},
+"extra": {
+"Author": "NEO",
+"Description": "This is a Neo3 Contract",
+"Email": "developer@neo.org"
+},
+"features": {},
+"groups": [],
+"name": "CommitteeInfoContract",
+"permissions": [
+{
+"contract": "0x726cb6e0cd8628a1350a611384688911ab75f51b",
+"methods": [
+"ripemd160",
+"sha256"
+]
+},
+{
+"contract": "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0",
+"methods": [
+"deserialize",
+"serialize"
+]
+},
+{
+"contract": "0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5",
+"methods": [
+"getCandidates"
+]
+},
+{
+"contract": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"methods": [
+"update"
+]
+}
+],
+"supportedstandards": [],
+"trusts": []
+},
+"nef": {
+"checksum": 3038242458,
+"compiler": "Neo.Compiler.CSharp 3.0.0",
+"magic": 860243278,
+"script": "NA5B+CfsjEBB+CfsjEBXAQAMCnN1cGVyQWRtaW40IHBoStgkA8oAFJcmEGhK2CQJSsoAFCgDOiIDWCICQFcAAXhBm/ZnzkGSXegxIgJAQZJd6DFAQZv2Z85AykBXAAEMCUZvcmJpZGRlbjSkQfgn7Iw0F3gMCnN1cGVyQWRtaW40EhHbICICQFcAAniqJgR5OkBXAAJ5eEGb9mfOQeY/GIRAQeY/GIRAVwADNVX///+qJhYMEU5vIGF1dGhvcml6YXRpb24uOnp5eDcAAEA3AABAVwABWXjbMItAi0DbMEBXCAoMCUZvcmJpZGRlbnhB+CfsjDSUNwEAcBDbIHFoSnLKcxB0Ih9qbM7BRXV2bTRhdwd4bweXJgoR2yBKcUUiCWycdGxrMOEMF1NlbmRlciBpcyBub3QgQ2FuZGlkYXRlaTVG////fwl/CH8Hfn18e3p5eBrASjRLcmo3BAB4NXP///80QhHbICICQDcBAEBXAgFaeNswi1uLcGjbKDcDADcCAHFpStgkCUrKABQoAzoiAkDbMEA3AgBANwMAQNsoQFcAAUBXAAJ5eEGb9mfOQeY/GIRAQeY/GIRANwQAQFcBAXg1Dv///zQXcGhK2CQDyhC3JghoNwUAIgULIgJAVwABeEGb9mfOQZJd6DEiAkBBkl3oMUA3BQBAVwMAWTQocBDEAHFoQZwI7ZwmF2hB81S/HXJqEc4LmCYHaWoRzs8i5WkiAkBXAAEaeEGb9mfOQd8wuJoiAkBB3zC4mkBBnAjtnEBB81S/HUDPQFcCAQwJRm9yYmlkZGVueEH4J+yMJgcR2yAiBzWY/f//NRv+//94NV/+//9weDVY/v//NWH///9xaUrYJAPKELcmCmg0DRHbICIHENsgIgJAVwABeNsoQZv2Z85BL1jF7UBBL1jF7UDPQFYEDBTARUMMYSJWDL3Fhow6TOAvAt28wWAMAgwh2zBiDAVBVuezJ9swYwwBd9swYUA=",
+"source": "",
+"tokens": [
+{
+"callflags": "All",
+"hash": "0xfffdc93764dbaddd97c48f252a53ea4643faa3fd",
+"hasreturnvalue": false,
+"method": "update",
+"paramcount": 3
+},
+{
+"callflags": "All",
+"hash": "0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5",
+"hasreturnvalue": true,
+"method": "getCandidates",
+"paramcount": 0
+},
+{
+"callflags": "All",
+"hash": "0x726cb6e0cd8628a1350a611384688911ab75f51b",
+"hasreturnvalue": true,
+"method": "ripemd160",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0x726cb6e0cd8628a1350a611384688911ab75f51b",
+"hasreturnvalue": true,
+"method": "sha256",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0",
+"hasreturnvalue": true,
+"method": "serialize",
+"paramcount": 1
+},
+{
+"callflags": "All",
+"hash": "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0",
+"hasreturnvalue": true,
+"method": "deserialize",
+"paramcount": 1
+}
+]
+},
+"updatecounter": 0
+}
+},
+"http": 200
+},
 "[\"getcontractstate\",[99999]]": {
 "body": {
 "error": {
@@ -1567,11 +5869,35 @@
 },
 "http": 200
 },
+"[\"getcontractstate\",[]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
 "[\"getnep11properties\",[\"0x0000000000000000000000000000000000000000\",\"00\"]]": {
 "body": {
 "error": {
 "code": -608,
 "data": "Failed to get NEP-11 properties: failed to run 1 methods of 0000000000000000000000000000000000000000: at instruction 40 (SYSCALL): System.Contract.Call failed: called contract 0000000000000000000000000000000000000000 not found: key not found",
+"message": "Execution failed"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getnep11properties\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\"]]": {
+"body": {
+"error": {
+"code": -608,
+"data": "Failed to get NEP-11 properties: failed to run 1 methods of ef4073a0f2b305a38ec4050e4d3d28bc40ea63f5: at instruction 39 (SYSCALL): System.Contract.Call failed: method not found: properties/1",
 "message": "Execution failed"
 },
 "id": 1,
@@ -1615,6 +5941,30 @@
 },
 "http": 200
 },
+"[\"getnep11transfers\",[\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getnep17balances\",[]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
 "[\"getnep17transfers\",[\"Nc5V8hQzU7fNKkFcbVAeyho11jaTQWyeck\",1797313572705,1797313692705]]": {
 "body": {
 "id": 1,
@@ -1645,6 +5995,18 @@
 },
 "http": 200
 },
+"[\"getnep17transfers\",[\"Nj39M97Rk2e23JiULBBMQmvpcnKaRHqxFf\",18446744073709551616]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "malformed timestamps/limit: not an integer",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
 "[\"getproof\",[\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"Cw==\"]]": {
 "body": {
 "error": {
@@ -1657,11 +6019,69 @@
 },
 "http": 200
 },
+"[\"getproof\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\"]]": {
+"body": {
+"error": {
+"code": -104,
+"message": "Unknown storage item"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getproof\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getrawmempool\",[true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"height": 15739892,
+"unverified": [],
+"verified": []
+}
+},
+"http": 200
+},
 "[\"getrawtransaction\",[\"0x0000000000000000000000000000000000000000000000000000000000000000\",true]]": {
 "body": {
 "error": {
 "code": -103,
 "message": "Unknown transaction"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getrawtransaction\",[\"0x7339b8a32e6ff7e8affbbb7a7be62d95f09c7a9426f2bea582d910f2228fded0\",true]]": {
+"body": {
+"error": {
+"code": -103,
+"message": "Unknown transaction"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getrawtransaction\",[\"zz\",true]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
 },
 "id": 1,
 "jsonrpc": "2.0"
@@ -1686,6 +6106,18 @@
 "code": -102,
 "data": "Failed to get historical contract state: item not found",
 "message": "Unknown contract"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"getstate\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "invalid key: item not found",
+"message": "Invalid params"
 },
 "id": 1,
 "jsonrpc": "2.0"
@@ -1728,6 +6160,18 @@
 },
 "http": 200
 },
+"[\"getstateroot\",[-1]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "value should fit uint32",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
 "[\"getstateroot\",[1000000]]": {
 "body": {
 "id": 1,
@@ -1738,6 +6182,17 @@
 "version": 0,
 "witnesses": []
 }
+},
+"http": 200
+},
+"[\"getstateroot\",[4000000000]]": {
+"body": {
+"error": {
+"code": -106,
+"message": "Unknown state root"
+},
+"id": 1,
+"jsonrpc": "2.0"
 },
 "http": 200
 },
@@ -1763,11 +6218,35 @@
 },
 "http": 200
 },
+"[\"getstorage\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
 "[\"gettransactionheight\",[\"0x0000000000000000000000000000000000000000000000000000000000000000\"]]": {
 "body": {
 "error": {
 "code": -103,
 "message": "Unknown transaction"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"gettransactionheight\",[\"zz\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
 },
 "id": 1,
 "jsonrpc": "2.0"
@@ -1889,6 +6368,364 @@
 },
 "http": 200
 },
+"[\"invokecontractverify\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\"]]": {
+"body": {
+"error": {
+"code": -512,
+"data": "verification contract is missing `verify` method or `verify` method has unexpected return value",
+"message": "Invalid verification function"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": "at instruction 26 (SYSCALL): System.Contract.Call failed: method not found: /0",
+"gasconsumed": "32801",
+"notifications": [],
+"script": "wh8MAAwU9WPqQLwoPU0OBcSOowWz8qBzQO9BYn1bUg==",
+"stack": [],
+"state": "FAULT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Any\"}]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": "at instruction 1 (SYSCALL): invalid conversion: Null/ByteString",
+"gasconsumed": "67604",
+"notifications": [],
+"script": "CxHAHwwJYmFsYW5jZU9mDBT1Y+pAvCg9TQ4FxI6jBbPyoHNA70FifVtS",
+"stack": [
+{
+"type": "Any"
+}
+],
+"state": "FAULT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Array\",\"value\":\"x\"}]]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "can't create invocation script: param 0: not an array",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Bogus\",\"value\":\"1\"}]]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "can't create invocation script: bad parameter type: Bogus",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Boolean\",\"value\":\"yes\"}]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": "at instruction 1 (SYSCALL): invalid value: expected byte size of 20 got 1",
+"gasconsumed": "67604",
+"notifications": [],
+"script": "CBHAHwwJYmFsYW5jZU9mDBT1Y+pAvCg9TQ4FxI6jBbPyoHNA70FifVtS",
+"stack": [
+{
+"type": "Boolean",
+"value": true
+}
+],
+"state": "FAULT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"ByteArray\",\"value\":\"!!\"}]]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "can't create invocation script: param 0: illegal base64 data at input byte 0",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Hash160\",\"value\":\"Nj39M97Rk2e23JiULBBMQmvpcnKaRHqxFf\"}]]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "can't create invocation script: param 0: expected string size of 40 got 34",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Hash160\",\"value\":\"zz\"}]]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "can't create invocation script: param 0: expected string size of 40 got 2",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Integer\",\"value\":\"115792089237316195423570985008687907853269984665640564039457584007913129639936\"}]]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "can't create invocation script: param 0: too big: integer",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Integer\",\"value\":\"1e3\"}]]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "can't create invocation script: param 0: not an integer",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"InteropInterface\"}]]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "can't create invocation script: param 0: unsupported operation: parameter type InteropInterface",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"PublicKey\",\"value\":\"zz\"}]]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "can't create invocation script: param 0: encoding/hex: invalid byte: U+007A 'z'",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"balanceOf\",[{\"type\":\"Signature\",\"value\":\"AA==\"}]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": "at instruction 1 (SYSCALL): invalid value: expected byte size of 20 got 1",
+"gasconsumed": "67611",
+"notifications": [],
+"script": "DAEAEcAfDAliYWxhbmNlT2YMFPVj6kC8KD1NDgXEjqMFs/Kgc0DvQWJ9W1I=",
+"stack": [
+{
+"type": "ByteString",
+"value": "AA=="
+}
+],
+"state": "FAULT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\",[],[],true]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"diagnostics": {
+"invokedcontracts": [
+{
+"call": [
+{
+"hash": "0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5"
+}
+],
+"hash": "0x9debb930138344b0fe6cb05c1a4b153be29a0773"
+}
+],
+"storagechanges": []
+},
+"exception": null,
+"gasconsumed": "32802",
+"notifications": [],
+"script": "wh8MBnN5bWJvbAwU9WPqQLwoPU0OBcSOowWz8qBzQO9BYn1bUg==",
+"stack": [
+{
+"type": "ByteString",
+"value": "TkVP"
+}
+],
+"state": "HALT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\",[],[{\"account\":\"0x0000000000000000000000000000000000000000\",\"scopes\":\"Bogus\"}]]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "failed to get signers or witnesses: not a signer: failed to retrieve scopes from string: invalid witness scope: Bogus",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\",[],[{\"account\":\"0x0000000000000000000000000000000000000000\",\"scopes\":\"CalledByEntry\"},{\"account\":\"0x0000000000000000000000000000000000000000\",\"scopes\":\"CalledByEntry\"}]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": null,
+"gasconsumed": "32802",
+"notifications": [],
+"script": "wh8MBnN5bWJvbAwU9WPqQLwoPU0OBcSOowWz8qBzQO9BYn1bUg==",
+"stack": [
+{
+"type": "ByteString",
+"value": "TkVP"
+}
+],
+"state": "HALT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\",[],[{\"account\":\"0x0000000000000000000000000000000000000000\",\"scopes\":\"CustomContracts\"}]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": null,
+"gasconsumed": "32802",
+"notifications": [],
+"script": "wh8MBnN5bWJvbAwU9WPqQLwoPU0OBcSOowWz8qBzQO9BYn1bUg==",
+"stack": [
+{
+"type": "ByteString",
+"value": "TkVP"
+}
+],
+"state": "HALT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\",[],[{\"account\":\"0x0000000000000000000000000000000000000000\",\"scopes\":\"Global, CalledByEntry\"}]]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "failed to get signers or witnesses: not a signer: failed to retrieve scopes from string: 'Global' scope can not be combined with other scopes",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\",[],[{\"account\":\"0x0000000000000000000000000000000000000000\",\"scopes\":\"WitnessRules\"}]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": null,
+"gasconsumed": "32802",
+"notifications": [],
+"script": "wh8MBnN5bWJvbAwU9WPqQLwoPU0OBcSOowWz8qBzQO9BYn1bUg==",
+"stack": [
+{
+"type": "ByteString",
+"value": "TkVP"
+}
+],
+"state": "HALT"
+}
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\",[],[{\"account\":\"zz\",\"scopes\":\"CalledByEntry\"}]]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "failed to get signers or witnesses: not a signer: not a signer: invalid base-58 check string: missing checksum",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"invokefunction\",[\"0xef4073a0f2b305a38ec4050e4d3d28bc40ea63f5\",\"symbol\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": null,
+"gasconsumed": "32802",
+"notifications": [],
+"script": "wh8MBnN5bWJvbAwU9WPqQLwoPU0OBcSOowWz8qBzQO9BYn1bUg==",
+"stack": [
+{
+"type": "ByteString",
+"value": "TkVP"
+}
+],
+"state": "HALT"
+}
+},
+"http": 200
+},
+"[\"invokescript\",[\"\",[]]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"exception": null,
+"gasconsumed": "0",
+"notifications": [],
+"script": "",
+"stack": [],
+"state": "HALT"
+}
+},
+"http": 200
+},
 "[\"nosuchmethod\",[]]": {
 "body": {
 "error": {
@@ -1912,6 +6749,17 @@
 },
 "http": 200
 },
+"[\"validateaddress\",[\"\"]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"address": "",
+"isvalid": false
+}
+},
+"http": 200
+},
 "[\"validateaddress\",[\"NotAnAddress\"]]": {
 "body": {
 "id": 1,
@@ -1923,7 +6771,42 @@
 },
 "http": 200
 },
+"[\"validateaddress\",[123]]": {
+"body": {
+"id": 1,
+"jsonrpc": "2.0",
+"result": {
+"address": 123,
+"isvalid": false
+}
+},
+"http": 200
+},
+"[\"validateaddress\",[]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
 "[\"verifyproof\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"AA==\"]]": {
+"body": {
+"error": {
+"code": -32602,
+"data": "Invalid params",
+"message": "Invalid params"
+},
+"id": 1,
+"jsonrpc": "2.0"
+},
+"http": 200
+},
+"[\"verifyproof\",[\"0x21fd73be9076438a8c4f2f6505a4d8b80a52fed3d614fcfffde1e6ba4e0c6089\",\"zz\"]]": {
 "body": {
 "error": {
 "code": -32602,
