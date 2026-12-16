@@ -394,10 +394,10 @@ divergent: A1, A2, A3, A4, A5, A6, A7, A8, B, C1, C2, D1, D2, E1, E2, G, N11, S1
 
 Of the 27 divergences in the cases added in 0.8.1, 16 are more .NET HRESULT codes from the C# node (missing
 parameters, malformed invoke arguments and signers, bad base64 and keys). The others: `invokefunction` with
-diagnostics on returns `invokedcontracts` as an object on C# and as a one-element array on NeoGo (I16, <URL:neo-go-G>), `findstorage`
+diagnostics on returns `invokedcontracts` as an object on C# and as a one-element array on NeoGo (I16, https://github.com/nspcc-dev/neo-go/issues/4591), `findstorage`
 with `start` equal to the prefix gives `next` `"Cg=="` against `""` (S3), `getnep11properties` on a non-NEP-11
-contract is `{}` on C# (K4, as C1), trigger `All` and `System` filter out every execution on C# (L6, L8, as G), and
-the JSON-RPC envelope cases J1-J6 (<URL:neo-go-JK>).
+contract is `{}` on C# (K4, as C1), trigger `All` and `System` filter out every execution on C# (L6, L8, as G) while NeoGo rejects `System` (https://github.com/nspcc-dev/neo-go/issues/4593), and
+the JSON-RPC envelope cases J1-J6 (https://github.com/nspcc-dev/neo-go/issues/4592).
 
 Cases F, G and H compare what indexers and wallets read, transfer history and application logs, at fixed mainnet
 blocks. F and H are tied to mainnet accounts and are skipped on other networks; G takes its block hash from node a.
@@ -466,7 +466,7 @@ notifications (never an empty array).
 
 The built-in J1-J7 are such cases. The C# node keeps these rules; NeoGo 0.124.0 answers notifications, also inside
 a batch, returns -32602 for a missing or non-`"2.0"` `jsonrpc` and echoes the client's value back, and runs a body
-with bytes after the JSON value instead of returning -32700 (<URL:neo-go-JK>). A C# node answers a request without `jsonrpc` as if it
+with bytes after the JSON value instead of returning -32700 (https://github.com/nspcc-dev/neo-go/issues/4592). A C# node answers a request without `jsonrpc` as if it
 were there; J4 and J5 accept that (`"expect": ["result", -32600]`). Testnet, 2026-12-15:
 
 ```
