@@ -8,7 +8,7 @@ from n3conform.codec import hash_to_le
 from n3conform.nef import MethodToken, Nef
 from n3conform.report import FAIL, INFO, PASS, WARN
 from n3conform import static
-from n3conform.vm import emit_contract_call
+from n3conform.vm import SYSCALLS, emit_contract_call
 
 GAS = "0xd2a4cff31913016155e38e474a2c06d08be276cf"
 STDLIB = "0xacce6fd80d44e1796aa0c2c625e9e4e0ce39efc0"
@@ -107,6 +107,22 @@ class SafeAndPermissions(unittest.TestCase):
         s = emit_contract_call(hash_to_le(STDLIB), "serialize", [1]) + asm("RET")
         f, _ = run(s, [method("ser", 0)], permissions=[])
         self.assertEqual(codes(f), ["nef.compiler"])
+
+    def test_huyao_native_methods(self):
+        policy, temporary = "0xcc5e4edd9f5f8dba8bb65734541df7a1c081c67b", "0x93463501fc72d6a55ba38ead9c8b1ae91b15c2bb"
+        for target, name, safe in ((policy, "getHardforkActivationHeight", True), (policy, "getTemporaryStorageMaxTTL", True),
+                                   (policy, "activateHardfork", False), (temporary, "get", True), (temporary, "find", True),
+                                   (temporary, "getExpiration", True), (temporary, "put", False)):
+            with self.subTest(name):
+                s = emit_contract_call(hash_to_le(target), name, [1]) + asm("RET")
+                f, _ = run(s, [method("q", 0)], permissions=[])
+                self.assertEqual(codes(f, FAIL) + codes(f, WARN), [] if safe else ["permission.missing"])
+                self.assertEqual(codes(f, FAIL), [] if safe else ["permission.missing"])
+        self.assertEqual(static.native_name(temporary), "TemporaryStorage")
+
+    def test_huyao_syscalls_are_named(self):
+        self.assertEqual(SYSCALLS.get(bytes.fromhex("50b33294")), "System.Storage.FindWithStart")
+        self.assertEqual(SYSCALLS.get(bytes.fromhex("a48b8008")), "System.Storage.Local.FindWithStart")
 
     def test_unknown_target_is_a_warning_until_resolved(self):
         s = emit_contract_call(hash_to_le(OTHER), "price", []) + asm("RET")

@@ -29,6 +29,7 @@ NATIVE_NAMES = {
     "0xfe924b7cfe89ddd271abaf7210a80a7e11178758": "OracleContract",
     "0xc1e14f19c3e60d0b9244d06dd7ba9b113135ec3b": "Notary",
     "0x156326f25b1b5d839a4d326aeaa75383c9563ac1": "Treasury",
+    "0x93463501fc72d6a55ba38ead9c8b1ae91b15c2bb": "TemporaryStorage",  # from the Huyao hardfork
 }
 
 WRITES = {"System.Storage.Put", "System.Storage.Delete", "System.Storage.Local.Put", "System.Storage.Local.Delete"}
@@ -51,13 +52,15 @@ NATIVE_SAFE = {
                                                   "totalSupply unclaimedGas",
     "0xd2a4cff31913016155e38e474a2c06d08be276cf": "balanceOf decimals symbol totalSupply",
     "0xcc5e4edd9f5f8dba8bb65734541df7a1c081c67b": "getAttributeFee getBlockedAccounts getExecFeeFactor "
-                                                  "getExecPicoFeeFactor getFeePerByte getMaxTraceableBlocks "
+                                                  "getExecPicoFeeFactor getFeePerByte getHardforkActivationHeight "
+                                                  "getMaxTraceableBlocks getTemporaryStorageMaxTTL "
                                                   "getMaxValidUntilBlockIncrement getMillisecondsPerBlock "
                                                   "getStoragePrice getWhitelistFeeContracts isBlocked",
     "0x49cf4e5378ffcd4dec034fd98a174c5491e395e2": "getDesignatedByRole",
     "0xfe924b7cfe89ddd271abaf7210a80a7e11178758": "getPrice verify",
     "0xc1e14f19c3e60d0b9244d06dd7ba9b113135ec3b": "balanceOf expirationOf getMaxNotValidBeforeDelta verify",
     "0x156326f25b1b5d839a4d326aeaa75383c9563ac1": "*",
+    "0x93463501fc72d6a55ba38ead9c8b1ae91b15c2bb": "find get getExpiration",
 }
 
 
