@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.8.2 (2026-12-22)
+
+- `check` knows what the Huyao hardfork adds: the safe PolicyContract methods `getHardforkActivationHeight` and
+  `getTemporaryStorageMaxTTL` no longer give a wrong `permission.missing` FAIL, the native `TemporaryStorage` is named and
+  its safe methods need no permission, and `System.Storage.FindWithStart` and `System.Storage.Local.FindWithStart`
+  are named in listings. Checked against the neo v3.11.6 source, not on a chain with Huyao active.
+
 ## 0.8.1 (2026-12-16)
 
 - `diff`: raw requests. A case with `raw` sends that exact request body, so the JSON-RPC 2.0 envelope can be

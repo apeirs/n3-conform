@@ -240,7 +240,7 @@ Exit code 1 stops the pipeline.
 ### As a GitHub Action
 
 ```yaml
-- uses: apeirs/n3-conform@v0.8.1
+- uses: apeirs/n3-conform@v0.8.2
   with:
     nef: bin/sc/Token.nef
     manifest: bin/sc/Token.manifest.json
