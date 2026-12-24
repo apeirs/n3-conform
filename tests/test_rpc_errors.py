@@ -5,6 +5,7 @@ note "findstorage not available", and every signed transfer probe was skipped wh
 """
 
 import json
+import tempfile
 import unittest
 
 from helpers import fixture_path, replay, run_cli
@@ -75,8 +76,22 @@ class AbsentAnswers(unittest.TestCase):
             class Node:
                 def call(self, method, params=(), answer=answer):
                     return answer
-            with self.assertRaisesRegex(RpcError, "holds no manifest"):
+            with self.assertRaisesRegex(RpcError, "has no manifest"):
                 manifest_lookup(Node())("0x" + "00" * 20)
+
+    def test_check_and_scan_without_a_part_of_the_state(self):
+        with open(fixture_path("gas.json"), encoding="utf-8") as fh:
+            tape = json.load(fh)
+        for part in (None, "manifest", "nef"):
+            broken = {k: ((None if part is None else {x: y for x, y in v.items() if x != part})
+                          if "getcontractstate" in k else v) for k, v in tape.items()}
+            with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8") as fh:
+                json.dump(broken, fh)
+                fh.flush()
+                for argv in (("check", "gas"), ("scan", "--ids", "-6")):
+                    code, out, err = run_cli(*argv, "--replay", fh.name)
+                    self.assertEqual((code, out), (2, ""), argv)
+                    self.assertIn(f"has no {part or 'manifest'}", err)
 
     def test_findstorage_without_results(self):
         rpc = Failing("gas.json", "none")
@@ -119,7 +134,7 @@ class ScanErrors(unittest.TestCase):
         rpc.tape[json.dumps(["getcontractstate", [5]], sort_keys=True, separators=(",", ":"))] = None
         code, out, err = self.run_scan(rpc)
         self.assertEqual((code, out), (2, ""))
-        self.assertIn("holds no contract state", err)
+        self.assertIn("the node's answer has no manifest", err)
 
     def test_skipped_probes_are_named(self):
         import n3conform.cli as cli

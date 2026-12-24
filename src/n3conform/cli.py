@@ -10,7 +10,7 @@ from collections import Counter
 from typing import Any
 
 from . import __version__, diff
-from .conform import Result, analyse_state, check_deployed, check_local, manifest_lookup, sort_key
+from .conform import Result, analyse_state, check_deployed, check_local, contract_state, manifest_lookup, sort_key
 from .codec import to_hash
 from .nef import Nef, NefError
 from .report import FAIL, INFO, PASS, WARN, counts, verdict
@@ -152,9 +152,7 @@ def scan_ids(rpc: Any, ids: list[int], tokens: bool = False, probe: bool = False
                 if isinstance(st, RpcError):
                     missing += 1
                     continue
-                if not isinstance(st, dict):  # nodes answer an id without a contract with an error, never with null
-                    raise RpcError(f"getcontractstate {cid}: the node's answer holds no contract state")
-                manifest = st["manifest"]
+                manifest = contract_state(st, cid)["manifest"]
                 nef = Nef.from_json(st["nef"])
                 findings, toks, _calls = analyse_state(nef, manifest, lookup=lookup)
                 if tokens and not toks:
