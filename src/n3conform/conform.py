@@ -75,13 +75,15 @@ def manifest_lookup(rpc: Any) -> Any:
     def lookup(h: str) -> Any:
         if h not in cache:
             try:
-                cache[h] = rpc.call("getcontractstate", [h]).get("manifest")
+                st = rpc.call("getcontractstate", [h])
             except RpcError as exc:
                 if not exc.unknown_contract:
                     raise  # a node error is not "not deployed": that would change the permission findings
                 cache[h] = None
-            except AttributeError:
-                cache[h] = None
+            else:
+                if not isinstance(st, dict) or not isinstance(st.get("manifest"), dict):
+                    raise RpcError(f"getcontractstate {h}: the node's answer holds no manifest")
+                cache[h] = st["manifest"]
         return cache[h]
     return lookup
 

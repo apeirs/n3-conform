@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- `diff`: when neither node answered a request (two timeouts), the pair was counted as `same` ("both None") and the run could
+  exit 0. It is now a divergence, "neither node gave an answer".
+- `scan`: a node that answered `null` for a contract id had it counted as "not found (destroyed or not yet deployed)".
+  That is now an error (exit 2), and so is a `null` state for a contract named in a permission, or a
+  `findstorage` answer without a result list.
+- `scan --probe`: a token for which no holder or token id was found kept its verdict without a hint that its transfer probes
+  were skipped (`check` did say so). The totals now list those ids, and the JSON rows have `probes_skipped`.
+
 ## 0.8.2 (2026-12-22)
 
 - `check` knows what the Huyao hardfork adds: the safe PolicyContract methods `getHardforkActivationHeight` and
