@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- C# nodes on neo-cli 3.11.6 refuse JSON-RPC batches of more than 10 requests, so `scan` over more than 10 ids stopped with
+  "batch refused" there. The batch is now sent again in the size the node names. NeoGo nodes are not affected, and
+  `check` and `diff` send no such batches.
+
 ## 0.8.2 (2026-12-22)
 
 - `check` knows what the Huyao hardfork adds: the safe PolicyContract methods `getHardforkActivationHeight` and
