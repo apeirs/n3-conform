@@ -68,6 +68,14 @@ def holder_hash(ref: str | None) -> str | None:
     return to_hash(ref)
 
 
+def contract_state(st: Any, ref: Any) -> dict[str, Any]:
+    """The getcontractstate answer, or an RpcError when it lacks a part. A node answers an unknown contract with an error."""
+    for part in ("manifest", "nef"):
+        if not isinstance(st, dict) or not isinstance(st.get(part), dict):
+            raise RpcError(f"getcontractstate {ref}: the node's answer has no {part}")
+    return st
+
+
 def manifest_lookup(rpc: Any) -> Any:
     """lookup(hash) -> manifest of a deployed contract, cached; None when it is not deployed. Node errors raise."""
     cache: dict[str, Any] = {}
@@ -75,13 +83,13 @@ def manifest_lookup(rpc: Any) -> Any:
     def lookup(h: str) -> Any:
         if h not in cache:
             try:
-                cache[h] = rpc.call("getcontractstate", [h]).get("manifest")
+                st = rpc.call("getcontractstate", [h])
             except RpcError as exc:
                 if not exc.unknown_contract:
                     raise  # a node error is not "not deployed": that would change the permission findings
                 cache[h] = None
-            except AttributeError:
-                cache[h] = None
+            else:
+                cache[h] = contract_state(st, h)["manifest"]
         return cache[h]
     return lookup
 
@@ -95,7 +103,7 @@ def analyse_state(nef: Nef, manifest: dict[str, Any], local: bool = False,
 
 
 def check_deployed(rpc: Any, ref: str, probe: bool = True, holder: str | None = None) -> Result:
-    st = rpc.call("getcontractstate", [resolve(ref)])
+    st = contract_state(rpc.call("getcontractstate", [resolve(ref)]), ref)
     nef = Nef.from_json(st["nef"])
     manifest = st["manifest"]
     res = Result(manifest.get("name", "?"), st.get("hash"), st.get("id"), st.get("updatecounter"), nef.compiler,

@@ -283,6 +283,8 @@ def classify(case: dict[str, Any], a: Answer, b: Answer) -> tuple[str, str]:
         what = {"result": "a result", "error": "an error", "none": "no reply", "batch": "a batch",
                 "broken": "no answer"}
         return DIVERGENCE, f"a returns {what[a.kind]}, b {what[b.kind]}"
+    if a.kind == "broken":  # two timeouts are not the same answer
+        return DIVERGENCE, "neither node gave an answer"
     if a.kind == "none":
         return SAME, "no reply from either"
     if a.kind in ("result", "batch"):

@@ -290,7 +290,9 @@ class Prober:
                     raise
                 self.notes.append(f"findstorage not available on this node ({exc}); pass --holder to run transfer probes")
                 break
-            for item in res.get("results") or []:
+            if not isinstance(res, dict) or not isinstance(res.get("results"), list):
+                raise RpcError("findstorage: the node's answer holds no list of results")
+            for item in res["results"]:
                 key = b64d(item.get("key") or "")
                 for raw in ((key[-20:],) if len(key) >= 20 else ()) + ((key[1:21],) if len(key) >= 21 else ()):
                     h = le_to_hash(raw)

@@ -240,7 +240,7 @@ Exit code 1 stops the pipeline.
 ### As a GitHub Action
 
 ```yaml
-- uses: apeirs/n3-conform@v0.8.2
+- uses: apeirs/n3-conform@v0.8.3
   with:
     nef: bin/sc/Token.nef
     manifest: bin/sc/Token.manifest.json
@@ -340,7 +340,7 @@ from the keys in the first 3 pages of the token's storage (up to 120) and uses t
 `diff` sends the same JSON-RPC requests to two nodes, for example a C# node and a NeoGo node, and puts each pair
 of answers in one of three classes:
 
-- **same**: equal results, or errors with the same code.
+- **same**: equal results, or errors with the same code. Two nodes that both give no answer are a divergence.
 - **variance**: different error codes that NEP-23 allows. Either its table lists both codes for the method
   (`getblock` beyond the tip: -101 or -109), or the case lists them in `allow`.
 - **divergence**: everything else. That covers a result against an error, results that differ (the first
@@ -357,7 +357,7 @@ testnet. Exit code 1 means at least one divergence, and 2 means a node did not a
 
 ```
 $ n3-conform diff --a http://seed1t5.neo.org:20332 --b https://rpc.t5.n3.nspcc.ru:20331
-n3-conform 0.8.2 diff
+n3-conform 0.8.3 diff
   a: http://seed1t5.neo.org:20332  /Neo:3.11.3/
   b: https://rpc.t5.n3.nspcc.ru:20331  /NEO-GO:0.124.0/
   cases: built-in (114)
@@ -611,7 +611,7 @@ None is a NeoGo extension, and no RPC session is opened. Run on mainnet on 2026-
 - "A witness check is reachable" means a `CheckWitness`/`CheckSig`/caller check is on some path from the method.
   It does not mean the check guards the right account.
 - The probes need a holder with a balance (NEP-17) or a token found through `tokens()`/`tokensOf()` (NEP-11). If
-  none is found, the tool says so and skips those probes.
+  none is found, the tool says so and skips those probes; `scan --probe` lists the ids below its totals.
 - Iterators are read inside the VM with `invokescript`, not through RPC sessions, so no node needs sessions enabled.
   `ownerOf` and `tokensOf` are read up to 16 items, and the co-owner check after a transfer up to 64.
 - Native contracts are checked through their manifest and the probes only.

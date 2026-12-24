@@ -1,6 +1,19 @@
 # Changelog
 
-## Unreleased
+## 0.8.3 (2026-12-24)
+
+- `diff` (since 0.6.0): when neither node answered a request (two timeouts), the pair was counted as `same` and the run
+  could exit 0. It is now a divergence, "neither node gave an answer", exit 1.
+- `scan`: a node that answered `null` for a contract id had it counted as "not found (destroyed or not yet deployed)", exit 0.
+  That is now an error (exit 2).
+- `scan --probe`: a token for which no holder or token id was found kept its verdict without a hint that its transfer probes
+  were skipped (`check` did say so). The totals now list those ids, and the JSON rows have `probes_skipped`.
+- `check` and `scan` stop with an error (exit 2) when the node's answer lacks the contract state, the manifest or the NEF,
+  also for a contract named in a permission, or when a `findstorage` answer has no result list. A permission target
+  without a manifest was read as "not deployed"; the other cases ended in a traceback.
+- C# nodes on neo-cli 3.11.6 refuse JSON-RPC batches of more than 10 requests, so `scan` over more than 10 ids stopped with
+  "batch refused" there. The batch is now sent again in the size the node names. NeoGo nodes are not affected, and
+  `check` and `diff` send no such batches.
 
 ## 0.8.2 (2026-12-22)
 

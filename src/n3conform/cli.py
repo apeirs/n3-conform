@@ -10,7 +10,7 @@ from collections import Counter
 from typing import Any
 
 from . import __version__, diff
-from .conform import Result, analyse_state, check_deployed, check_local, manifest_lookup, sort_key
+from .conform import Result, analyse_state, check_deployed, check_local, contract_state, manifest_lookup, sort_key
 from .codec import to_hash
 from .nef import Nef, NefError
 from .report import FAIL, INFO, PASS, WARN, counts, verdict
@@ -149,19 +149,22 @@ def scan_ids(rpc: Any, ids: list[int], tokens: bool = False, probe: bool = False
             for cid, st in zip(chunk, states):
                 if isinstance(st, RpcError) and not st.unknown_contract:
                     raise st  # a node error is not "not found"
-                if isinstance(st, Exception) or not isinstance(st, dict):
+                if isinstance(st, RpcError):
                     missing += 1
                     continue
-                manifest = st["manifest"]
+                manifest = contract_state(st, cid)["manifest"]
                 nef = Nef.from_json(st["nef"])
                 findings, toks, _calls = analyse_state(nef, manifest, lookup=lookup)
                 if tokens and not toks:
                     continue
+                skipped: list[str] = []
                 if probe and toks:  # a node error stops the scan (exit 2), never a probe-less verdict
                     if sys.stderr.isatty():
                         done = start + chunk.index(cid) + 1
                         print(f"\rprobing id {cid} ({done}/{len(ids)})", end="", file=sys.stderr, flush=True)
-                    findings = check_deployed(rpc, str(cid), probe=True).findings
+                    res = check_deployed(rpc, str(cid), probe=True)
+                    findings = res.findings
+                    skipped = [n for n in res.notes if "probe" in n and "skipped" in n]
                 rows.append({
                     "id": cid, "hash": st.get("hash"), "name": manifest.get("name"),
                     "compiler": nef.compiler, "supportedstandards": manifest.get("supportedstandards") or [],
@@ -169,6 +172,7 @@ def scan_ids(rpc: Any, ids: list[int], tokens: bool = False, probe: bool = False
                     "fail": sorted({f.code for f in findings if f.level == FAIL}),
                     "warn": sorted({f.code for f in findings if f.level == WARN}),
                     "first_fail": next((f.message for f in sorted(findings, key=sort_key) if f.level == FAIL), None),
+                    **({"probes_skipped": skipped} if skipped else {}),
                 })
     finally:
         if probe and sys.stderr.isatty():
@@ -226,6 +230,10 @@ def scan_totals(rows: list[dict[str, Any]], missing: int) -> str:
     if total_warn:
         out.append("most common warnings:")
         out += [f"  {n:>4}  {code}" for code, n in total_warn.most_common(8)]
+    unprobed = [str(r["id"]) for r in rows if r.get("probes_skipped")]
+    if unprobed:
+        out.append(f"{len(unprobed)} token(s) without transfer probes, no holder or token id was found (see `check ID`): "
+                   + ", ".join(unprobed))
     return "\n".join(out) + "\n"
 
 

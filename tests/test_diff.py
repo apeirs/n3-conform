@@ -117,6 +117,10 @@ class Classify(unittest.TestCase):
         classify({"method": "m", "expect": "result"}, a, result(1))
         self.assertIn("a result is expected", a.problems)
 
+    def test_no_answer_from_either_is_not_the_same_answer(self):
+        silent = lambda: read({"fail": "timed out"})
+        self.assertEqual(classify({"method": "getblockhash"}, silent(), silent()), (DIVERGENCE, "neither node gave an answer"))
+
     def test_broken_answer(self):
         broken = read({"http": 502, "text": "<title>502 Bad Gateway</title>"})
         self.assertEqual(self.cls(result({}), broken, method="findstates", expect=[-32602]), DIVERGENCE)
