@@ -9,6 +9,9 @@
   `findstorage` answer without a result list.
 - `scan --probe`: a token for which no holder or token id was found kept its verdict without a hint that its transfer probes
   were skipped (`check` did say so). The totals now list those ids, and the JSON rows have `probes_skipped`.
+- C# nodes on neo-cli 3.11.6 refuse JSON-RPC batches of more than 10 requests, so `scan` over more than 10 ids stopped with
+  "batch refused" there. The batch is now sent again in the size the node names. NeoGo nodes are not affected, and
+  `check` and `diff` send no such batches.
 
 ## 0.8.2 (2026-12-22)
 
