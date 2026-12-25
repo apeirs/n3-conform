@@ -159,8 +159,9 @@ def render(name: str, cur: dict[str, Any], prev_name: str | None, prev: dict[str
             continue
         out += ["| code | contracts |", "|---|---|"] + [f"| `{c}` | {n} |" for c, n in codes] + [""]
         if key == "fail_codes":
-            out += ["What each code means: [README, \"What each finding means\"]"
-                    "(../README.md#what-each-finding-means).", ""]
+            out += ["`n3-conform check ID --json` prints each finding of a contract with its code and what is wrong; "
+                    "[README, \"What each finding means\"](../README.md#what-each-finding-means) explains the "
+                    "levels.", ""]
     out += ["## Tokens that do not conform", "", "| id | name | standards | failures |", "|---|---|---|---|"]
     out += [f"| {r['id']} | {_cell(r['name'])} | {_std(r)} | {_codes(r['fail'])} |" for r in toks
             if r["verdict"] == DNC]
