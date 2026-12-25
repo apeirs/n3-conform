@@ -392,9 +392,16 @@ variance    m12   getblock [4000000000,true]
 divergent: A1, A2, A3, A4, A5, A6, A7, A8, B, C1, C2, D1, D2, E1, E2, G, N11, S1, S3, S5, T10, I2, I3, I4, I7, I12, I14, I16, I17, I19, I21, F2, K3, K4, U3, L6, L8, J1, J2, J3, J4, J5, J6
 ```
 
+The same command on 2026-12-25, against C# neo-cli 3.11.6 and NeoGo 0.125.0, gave 92 same, 7 variance and 15 divergence.
+One of the 15 (N16) was only a block arriving between the two requests. The .NET error codes and the empty
+`getnep11properties` answers are gone from the C# node, apart from a new code in I3
+(https://github.com/neo-project/neo-node/pull/1194), and NeoGo answers `findstates` with count 0 and -1
+(https://github.com/nspcc-dev/neo-go/pull/4580). The remaining ones are E1, E2, G, S3, I3, I16, L6, L8 and J1-J6. The rest of
+this section describes the versions of 2026-12-15 unless it says otherwise.
+
 Of the 27 divergences in the cases added in 0.8.1, 16 are more .NET HRESULT codes from the C# node (missing
 parameters, malformed invoke arguments and signers, bad base64 and keys). The others: `invokefunction` with
-diagnostics on returns `invokedcontracts` as an object on C# and as a one-element array on NeoGo (I16, https://github.com/nspcc-dev/neo-go/issues/4591), `findstorage`
+diagnostics on returns `invokedcontracts` as an object on C# and as a one-element array on NeoGo (I16, https://github.com/nspcc-dev/neo-go/issues/4591; the public C# testnet node now refuses diagnostics with -600), `findstorage`
 with `start` equal to the prefix gives `next` `"Cg=="` against `""` (S3), `getnep11properties` on a non-NEP-11
 contract is `{}` on C# (K4, as C1), trigger `All` and `System` filter out every execution on C# (L6, L8, as G) while NeoGo rejects `System` (https://github.com/nspcc-dev/neo-go/issues/4593), and
 the JSON-RPC envelope cases J1-J6 (https://github.com/nspcc-dev/neo-go/issues/4592).
@@ -404,7 +411,9 @@ blocks. F and H are tied to mainnet accounts and are skipped on other networks; 
 
 - **F**: neo-cli's TokensTracker leaves out transfers made outside a transaction (fees burnt in OnPersist, GAS
   rewards in PostPersist), so the `getnep17transfers` history does not add up to `getnep17balances` (https://github.com/neo-project/neo-node/issues/1196).
-- **G**: neo-cli's `getapplicationlog` with trigger `All` or `System` returns no executions (https://github.com/neo-project/neo-node/issues/1197).
+- **G**: neo-cli's `getapplicationlog` with trigger `All` or `System` returned no executions (https://github.com/neo-project/neo-node/issues/1197).
+  Fixed in 3.11.6: both nodes return both executions, and G, L6 differ only because NeoGo adds `exception` and
+  `invocations` as null.
 - **H**: NeoGo's transfer logs leave out transfers by a contract deployed in the same block, such as the NNS mints
   in its deploy transaction (https://github.com/nspcc-dev/neo-go/issues/4583).
 
