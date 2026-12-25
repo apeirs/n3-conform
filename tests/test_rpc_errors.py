@@ -4,15 +4,18 @@
 note "findstorage not available", and every signed transfer probe was skipped while the verdict still printed.
 """
 
+import http.client
+import io
 import json
 import tempfile
 import unittest
+from unittest import mock
 
 from helpers import fixture_path, replay, run_cli
 
 from n3conform.conform import check_deployed, manifest_lookup
 from n3conform.probes import Prober
-from n3conform.rpc import ReplayRpc, RpcError
+from n3conform.rpc import ReplayRpc, Rpc, RpcError
 
 GAS = "0xd2a4cff31913016155e38e474a2c06d08be276cf"
 INTERNAL = (-32603, "Internal error")
@@ -188,6 +191,17 @@ class CliErrors(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertEqual(out, "")
         self.assertIn("Internal error", err)
+
+
+class CutOffAnswer(unittest.TestCase):
+    def test_next_node_is_tried(self):
+        def urlopen(req, timeout):
+            if req.full_url == "http://a":
+                raise http.client.IncompleteRead(b"{")
+            return io.BytesIO(b'{"jsonrpc":"2.0","id":1,"result":5}')
+
+        with mock.patch("urllib.request.urlopen", urlopen):
+            self.assertEqual(Rpc(["http://a", "http://b"]).call("getblockcount"), 5)
 
 
 if __name__ == "__main__":
